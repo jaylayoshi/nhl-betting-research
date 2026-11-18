@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
+import json
 from pathlib import Path
 from typing import Callable
 
@@ -15,19 +16,38 @@ COMPLETED_STATES = {"FINAL", "OFF"}
 MAX_RANGE_DAYS = 31
 
 
+def _archived_snapshot_keys(archive_dir: str | Path) -> set[tuple[str, str]]:
+    """Read source URL and payload hash pairs already preserved in the JSON archive."""
+    root = Path(archive_dir)
+    keys: set[tuple[str, str]] = set()
+    if not root.exists():
+        return keys
+    for path in sorted(root.rglob("*.json")):
+        try:
+            document = json.loads(path.read_text(encoding="utf-8"))
+            source_url = document["source_url"]
+            digest = document["payload_sha256"]
+            if not isinstance(source_url, str) or not isinstance(digest, str):
+                raise ValueError("source_url and payload_sha256 must be strings")
+            keys.add((source_url, digest))
+        except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"Cannot safely inspect existing archive file {path}: {exc}") from exc
+    return keys
+
+
 def ingest_completed_games(
     start_date: str,
     end_date: str,
     *,
     database_path: str | Path = "data/database/nhl_research.sqlite3",
+    archive_dir: str | Path = "archive/raw",
     schedule_fetcher: Callable = fetch_schedule,
     boxscore_fetcher: Callable = fetch_boxscore,
 ) -> dict[str, int]:
-    """Capture completed games in an inclusive date range.
+    """Capture completed games, deduplicating against both SQLite and the durable JSON archive.
 
     Schedule requests are made at seven-day intervals because the NHL schedule
     endpoint returns a week window. Game IDs are deduplicated across windows.
-    Identical boxscore payloads already stored are not inserted again.
     """
     try:
         start = date.fromisoformat(start_date)
@@ -59,8 +79,8 @@ def ingest_completed_games(
                     raise ValueError("Schedule contains a game without an integer ID.")
                 if game.get("gameState") in COMPLETED_STATES:
                     discovered[game["id"]] = game_day.isoformat()
-        cursor += timedelta(days=7)
 
+    archived_keys = _archived_snapshot_keys(archive_dir)
     connection = connect(database_path)
     inserted = 0
     unchanged = 0
@@ -68,11 +88,12 @@ def ingest_completed_games(
         for game_id in sorted(discovered):
             payload, retrieved_at, source_url = boxscore_fetcher(game_id)
             digest = payload_sha256(payload)
-            exists = connection.execute(
+            key = (source_url, digest)
+            exists_in_database = connection.execute(
                 "SELECT 1 FROM raw_snapshots WHERE source_url = ? AND payload_sha256 = ? LIMIT 1",
-                (source_url, digest),
+                key,
             ).fetchone()
-            if exists:
+            if exists_in_database or key in archived_keys:
                 unchanged += 1
                 continue
             save_snapshot(
@@ -84,6 +105,7 @@ def ingest_completed_games(
                 event_id=str(game_id),
             )
             inserted += 1
+            archived_keys.add(key)
     finally:
         connection.close()
 
