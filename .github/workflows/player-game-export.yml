@@ -35,6 +35,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nhl-player-games-${{ github.run_id }}
-          path: |\n            data/processed/player_games.csv\n            data/processed/player_games_quality.json
+          path: |
+            data/processed/player_games.csv
+            data/processed/player_games_quality.json
           if-no-files-found: error
           retention-days: 90
