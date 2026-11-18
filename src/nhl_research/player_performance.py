@@ -1,0 +1,218 @@
+"""Descriptive NHL player profiles, recent form, venue splits, and threshold rates.
+
+These outputs are descriptive summaries only. They are not probabilities of future
+outcomes and must not be interpreted as betting recommendations.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import json
+import math
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+SKATER_STATS = ("goals", "assists", "points", "shots_on_goal", "hits", "blocked_shots", "plus_minus")
+GOALIE_STATS = ("saves", "shots_against", "goals_against")
+WINDOWS = (5, 10, 20)
+THRESHOLDS = {"goals": 1, "points": 1, "shots_on_goal": 2, "hits": 2, "blocked_shots": 1, "saves": 25}
+REQUIRED = {
+    "game_id", "game_date", "season", "game_type", "team_side", "team_abbrev",
+    "player_id", "player_name", "position_group", "played", "toi", *SKATER_STATS,
+    *GOALIE_STATS, "save_pctg",
+}
+
+
+def _number(value: str, field: str, row_number: int) -> float | None:
+    if value == "":
+        return None
+    try:
+        result = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Row {row_number}: {field} must be numeric.") from exc
+    if not math.isfinite(result):
+        raise ValueError(f"Row {row_number}: {field} must be finite.")
+    return result
+
+
+def _toi_seconds(value: str, row_number: int) -> int | None:
+    if not value:
+        return None
+    parts = value.split(":")
+    try:
+        nums = [int(part) for part in parts]
+    except ValueError as exc:
+        raise ValueError(f"Row {row_number}: invalid toi {value!r}.") from exc
+    if len(nums) == 2 and nums[0] >= 0 and 0 <= nums[1] <= 59:
+        return nums[0] * 60 + nums[1]
+    if len(nums) == 3 and nums[0] >= 0 and 0 <= nums[1] <= 59 and 0 <= nums[2] <= 59:
+        return nums[0] * 3600 + nums[1] * 60 + nums[2]
+    raise ValueError(f"Row {row_number}: invalid toi {value!r}.")
+
+
+def _load_games(csv_path: str | Path) -> list[dict[str, Any]]:
+    path = Path(csv_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"Player-game CSV not found: {path}")
+    with path.open("r", newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        absent = sorted(REQUIRED - set(reader.fieldnames or []))
+        if absent:
+            raise ValueError(f"Player-game CSV is missing required columns: {', '.join(absent)}")
+        rows: list[dict[str, Any]] = []
+        seen: set[tuple[str, str]] = set()
+        for row_number, source in enumerate(reader, start=2):
+            if source["played"].strip().lower() != "true":
+                continue
+            key = (source["game_id"].strip(), source["player_id"].strip())
+            if key in seen:
+                raise ValueError(f"Row {row_number}: duplicate player-game record {key}.")
+            seen.add(key)
+            try:
+                game_date = date.fromisoformat(source["game_date"])
+                season, game_type = int(source["season"]), int(source["game_type"])
+                player_id, game_id = int(source["player_id"]), int(source["game_id"])
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"Row {row_number}: invalid date or identifier.") from exc
+            group = source["position_group"].strip()
+            if group not in {"forwards", "defense", "goalies"}:
+                raise ValueError(f"Row {row_number}: invalid position_group {group!r}.")
+            stats = {}
+            fields = SKATER_STATS if group in {"forwards", "defense"} else GOALIE_STATS
+            for field in fields:
+                stats[field] = _number((source.get(field) or "").strip(), field, row_number)
+            stats["toi_seconds"] = _toi_seconds((source.get("toi") or "").strip(), row_number)
+            if group == "goalies":
+                stats["save_pctg"] = _number((source.get("save_pctg") or "").strip(), "save_pctg", row_number)
+            rows.append({
+                "game_id": game_id, "game_date": game_date.isoformat(), "season": season,
+                "game_type": game_type, "team_side": source["team_side"].strip(),
+                "team_abbrev": source["team_abbrev"].strip(), "player_id": player_id,
+                "player_name": source["player_name"].strip(), "position_group": group, "stats": stats,
+            })
+    return rows
+
+
+def _stat_fields(group: str) -> tuple[str, ...]:
+    return SKATER_STATS if group in {"forwards", "defense"} else GOALIE_STATS
+
+
+def _summary(rows: list[dict[str, Any]], group: str) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for field in _stat_fields(group):
+        values = [row["stats"].get(field) for row in rows if row["stats"].get(field) is not None]
+        result[f"stat_games_{field}"] = len(values)
+        result[f"avg_{field}"] = sum(values) / len(values) if values else None
+        result[f"total_{field}"] = sum(values) if values else None
+        if field in THRESHOLDS:
+            threshold = THRESHOLDS[field]
+            result[f"hit_rate_{field}_{threshold}plus"] = (
+                sum(value >= threshold for value in values) / len(values) if values else None
+            )
+    toi = [row["stats"]["toi_seconds"] for row in rows if row["stats"]["toi_seconds"] is not None]
+    result["stat_games_toi"] = len(toi)
+    result["avg_toi_seconds"] = sum(toi) / len(toi) if toi else None
+    result["total_toi_seconds"] = sum(toi) if toi else None
+    if group == "goalies":
+        saves = [row["stats"].get("saves") for row in rows if row["stats"].get("saves") is not None]
+        shots = [row["stats"].get("shots_against") for row in rows if row["stats"].get("shots_against") is not None]
+        result["avg_save_pctg_weighted"] = sum(saves) / sum(shots) if saves and shots and sum(shots) else None
+        result["stat_games_save_pctg"] = min(len(saves), len(shots))
+    return result
+
+
+def _identity(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    latest = rows[-1]
+    return {
+        "player_id": latest["player_id"], "player_name": latest["player_name"],
+        "position_group": latest["position_group"], "season": latest["season"],
+        "game_type": latest["game_type"],
+        "team_abbrevs": ";".join(sorted({row["team_abbrev"] for row in rows if row["team_abbrev"]})),
+    }
+
+
+def build_performance_reports(input_csv: str | Path, output_dir: str | Path) -> dict[str, Any]:
+    rows = _load_games(input_csv)
+    rows.sort(key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
+    grouped: dict[tuple[int, int, int], list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        grouped[(row["player_id"], row["season"], row["game_type"])].append(row)
+
+    profiles, recent, venues = [], [], []
+    for key in sorted(grouped):
+        player_rows = grouped[key]
+        group = player_rows[0]["position_group"]
+        identity = _identity(player_rows)
+        profiles.append({
+            **identity, "games_played": len(player_rows),
+            "first_game_date": player_rows[0]["game_date"],
+            "last_game_date": player_rows[-1]["game_date"], **_summary(player_rows, group),
+        })
+        for window in WINDOWS:
+            selected = player_rows[-window:]
+            recent.append({
+                **identity, "window_games_requested": window, "games_in_window": len(selected),
+                "first_game_date": selected[0]["game_date"], "last_game_date": selected[-1]["game_date"],
+                **_summary(selected, group),
+            })
+        for side in ("home", "away"):
+            selected = [row for row in player_rows if row["team_side"] == side]
+            if selected:
+                venues.append({
+                    **identity, "venue": side, "games_played": len(selected),
+                    "first_game_date": selected[0]["game_date"], "last_game_date": selected[-1]["game_date"],
+                    **_summary(selected, group),
+                })
+
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    outputs = {
+        "player_profiles.csv": profiles, "recent_form.csv": recent, "venue_splits.csv": venues,
+    }
+    for filename, records in outputs.items():
+        fieldnames = list(dict.fromkeys(field for record in records for field in record)) or ["player_id"]
+        with (out / filename).open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(records)
+
+    metadata = {
+        "input_csv": str(input_csv), "played_player_game_rows": len(rows),
+        "unique_player_season_groups": len(grouped), "recent_windows": list(WINDOWS),
+        "thresholds": THRESHOLDS,
+        "threshold_note": "Descriptive checkpoints only; not sportsbook lines or betting recommendations.",
+        "limitations": [
+            "Outputs summarize observed post-game results; they do not estimate future probabilities.",
+            "Historical archive coverage is limited and may not represent a full season.",
+            "Missing values remain missing and are excluded from the relevant statistic denominator.",
+            "Recent windows count each player's most recent games played, not calendar days or team games missed.",
+            "Goalie save percentage is weighted as total saves divided by total shots against.",
+        ],
+        "betting_status": "NO_BET",
+    }
+    (out / "performance_report.json").write_text(
+        json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return {
+        "played_player_game_rows": len(rows), "unique_player_season_groups": len(grouped),
+        "player_profiles": len(profiles), "recent_form_rows": len(recent), "venue_split_rows": len(venues),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build descriptive NHL player performance reports.")
+    parser.add_argument("--input", default="data/processed/player_games.csv")
+    parser.add_argument("--output-dir", default="data/processed/performance")
+    args = parser.parse_args()
+    result = build_performance_reports(args.input, args.output_dir)
+    print("Player performance reports complete.")
+    for key, value in result.items():
+        print(f"{key}: {value}")
+    print("These are descriptive summaries, not predictions or betting recommendations.")
+    print("Betting status: NO_BET")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
