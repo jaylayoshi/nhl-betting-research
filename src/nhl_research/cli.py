@@ -16,6 +16,7 @@ def main() -> int:
     parser.add_argument("--date", default="now", help="'now' or YYYY-MM-DD")
     parser.add_argument("--start-date", help="Inclusive start date for history ingestion.")
     parser.add_argument("--end-date", help="Inclusive end date for history ingestion.")
+    parser.add_argument("--archive-dir", default="archive/raw", help="Existing JSON archive used for historical deduplication.")
     parser.add_argument("--game-id", type=int, help="Required for boxscore capture.")
     parser.add_argument(
         "--database",
@@ -33,6 +34,7 @@ def main() -> int:
             args.start_date,
             args.end_date,
             database_path=args.database,
+            archive_dir=args.archive_dir,
         )
         print("Historical NHL boxscore ingestion complete.")
         for key, value in result.items():
