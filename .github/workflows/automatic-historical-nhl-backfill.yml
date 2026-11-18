@@ -1,0 +1,127 @@
+name: Automatic historical NHL backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Inclusive start date (YYYY-MM-DD)"
+        required: true
+        default: "2024-10-04"
+        type: string
+      end_date:
+        description: "Inclusive end date (YYYY-MM-DD)"
+        required: true
+        default: "2026-11-18"
+        type: string
+      chunk_days:
+        description: "Days per checkpoint (1–31; 7 recommended)"
+        required: true
+        default: "7"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: automatic-historical-nhl-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONPATH: src
+      TZ: UTC
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate date range and chunk size
+        id: range
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "${{ inputs.start_date }}" "${{ inputs.end_date }}" "${{ inputs.chunk_days }}" <<'PY'
+          import sys
+          from datetime import date
+          start, end = date.fromisoformat(sys.argv[1]), date.fromisoformat(sys.argv[2])
+          days = int(sys.argv[3])
+          if end < start:
+              raise SystemExit("end_date must be on or after start_date")
+          if not 1 <= days <= 31:
+              raise SystemExit("chunk_days must be between 1 and 31")
+          print(f"Validated {start} through {end}, in chunks of {days} days.")
+          PY
+
+      - name: Initialize database
+        run: python -c "from nhl_research.storage import connect; db = connect('data/database/nhl_research.sqlite3'); db.close()"
+
+      - name: Process historical range in saved checkpoints
+        shell: bash
+        env:
+          START_DATE: ${{ inputs.start_date }}
+          END_DATE: ${{ inputs.end_date }}
+          CHUNK_DAYS: ${{ inputs.chunk_days }}
+        run: |
+          set -euo pipefail
+          current="$START_DATE"
+          while [[ "$current" < "$END_DATE" || "$current" == "$END_DATE" ]]; do
+            chunk_end=$(python - "$current" "$END_DATE" "$CHUNK_DAYS" <<'PY'
+          import sys
+          from datetime import date, timedelta
+          start, end = date.fromisoformat(sys.argv[1]), date.fromisoformat(sys.argv[2])
+          candidate = start + timedelta(days=int(sys.argv[3]) - 1)
+          print(min(candidate, end).isoformat())
+          PY
+            )
+
+            echo "::group::Historical chunk $current through $chunk_end"
+            python -m nhl_research.cli history \
+              --start-date "$current" \
+              --end-date "$chunk_end" \
+              --archive-dir archive/raw
+
+            python -m nhl_research.archive \
+              --database data/database/nhl_research.sqlite3 \
+              --output archive/raw
+
+            git pull --rebase origin main
+            git add archive/raw
+            if git diff --cached --quiet; then
+              echo "No new archive files to commit for $current through $chunk_end."
+            else
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "Backfill NHL snapshots $current through $chunk_end [skip ci]"
+              git push origin HEAD:main
+            fi
+            echo "::endgroup::"
+
+            current=$(python - "$chunk_end" <<'PY'
+          import sys
+          from datetime import date, timedelta
+          print((date.fromisoformat(sys.argv[1]) + timedelta(days=1)).isoformat())
+          PY
+            )
+          done
+
+      - name: Upload final historical database
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-automatic-historical-backfill-${{ github.run_id }}
+          path: data/database/nhl_research.sqlite3
+          if-no-files-found: error
+          retention-days: 90
