@@ -1,6 +1,6 @@
 """Deterministic extraction of player-game rows from archived NHL boxscores."""
 from __future__ import annotations
-import argparse, csv, json, math
+import argparse, csv, json, math, re
 from pathlib import Path
 from typing import Any
 
@@ -67,10 +67,19 @@ def export_player_games(archive_dir: str | Path, output_path: str | Path) -> dic
     root=Path(archive_dir)
     if not root.is_dir(): raise FileNotFoundError(f"Archive directory not found: {root}")
     files=sorted(root.rglob("*.json")); rows=[]; games={}
+    non_boxscore_skipped=0
+    boxscore_files=0
     for path in files:
         try: document=json.loads(path.read_text(encoding="utf-8"))
         except (OSError,json.JSONDecodeError) as exc: raise ValueError(f"Cannot read archive file {path}: {exc}") from exc
         if not isinstance(document,dict): raise ValueError(f"{path}: archive document must be an object")
+        source_url=document.get("source_url")
+        if not isinstance(source_url,str):
+            raise ValueError(f"{path}: archive document is missing source_url")
+        if not re.search(r"/gamecenter/\\d+/boxscore(?:$|[?#])",source_url):
+            non_boxscore_skipped+=1
+            continue
+        boxscore_files+=1
         extracted=_rows_from_document(document,path)
         ids={row["game_id"] for row in extracted}
         if len(ids)!=1: raise ValueError(f"{path}: expected rows from exactly one game")
@@ -83,7 +92,7 @@ def export_player_games(archive_dir: str | Path, output_path: str | Path) -> dic
     destination=Path(output_path); destination.parent.mkdir(parents=True,exist_ok=True)
     with destination.open("w",newline="",encoding="utf-8") as handle:
         writer=csv.DictWriter(handle,fieldnames=COLUMNS,extrasaction="raise"); writer.writeheader(); writer.writerows(rows)
-    return {"archive_files_scanned":len(files),"unique_games_exported":len(games),"player_game_rows_exported":len(rows)}
+    return {"archive_files_scanned":len(files),"boxscore_snapshots_processed":boxscore_files,"non_boxscore_snapshots_skipped":non_boxscore_skipped,"unique_games_exported":len(games),"player_game_rows_exported":len(rows)}
 
 def main() -> int:
     parser=argparse.ArgumentParser(description="Export player-game rows from archived NHL boxscores.")
