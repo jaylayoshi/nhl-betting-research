@@ -6,7 +6,7 @@ from nhl_research.dataset_quality import audit_player_games
 FIELDS = [
     "game_id", "game_date", "season", "game_type", "team_side", "team_abbrev",
     "player_id", "player_name", "position_group", "played", "goals", "assists", "points",
-    "shots_on_goal", "hits", "blocked_shots", "plus_minus", "toi", "saves",
+    "shots_on_goal", "hits", "blocked_shots", "plus_minus", "toi", "saves", "saves_method",
     "shots_against", "save_pctg", "goals_against",
 ]
 
