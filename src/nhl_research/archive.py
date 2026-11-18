@@ -11,7 +11,7 @@ import sqlite3
 
 
 def export_snapshots(database_path: str | Path, output_dir: str | Path) -> list[Path]:
-    """Export every valid snapshot without overwriting an existing archive file."""
+    """Export valid snapshots, safely skipping identical existing archive files."""
     database = Path(database_path)
     if not database.is_file():
         raise FileNotFoundError(f"Snapshot database not found: {database}")
@@ -53,10 +53,14 @@ def export_snapshots(database_path: str | Path, output_dir: str | Path) -> list[
             "validation_status": status,
             "payload": json.loads(payload_json),
         }
+        serialized = json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\\n"
+        if destination.exists():
+            if destination.read_text(encoding="utf-8") == serialized:
+                continue
+            raise FileExistsError(f"Existing archive file differs from snapshot {snapshot_id}: {destination}")
         # Exclusive creation makes accidental replacement impossible.
         with destination.open("x", encoding="utf-8") as handle:
-            json.dump(document, handle, ensure_ascii=False, sort_keys=True, indent=2)
-            handle.write("\n")
+            handle.write(serialized)
         written.append(destination)
     return written
 
@@ -67,7 +71,7 @@ def main() -> int:
     parser.add_argument("--output", default="archive/raw")
     args = parser.parse_args()
     paths = export_snapshots(args.database, args.output)
-    print(f"Exported {len(paths)} snapshot(s).")
+    print(f"Exported {len(paths)} new snapshot(s); identical existing files were skipped.")
     for path in paths:
         print(path)
     return 0
