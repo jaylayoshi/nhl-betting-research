@@ -82,3 +82,27 @@ before scaling collection volume.
 ## Status
 
 Initial foundation phase. No predictive model has been validated and no betting edge is claimed.
+
+
+## Player performance reports
+
+The manual **Build NHL player performance reports** workflow rebuilds and audits the
+player-game CSV before producing descriptive outputs:
+
+- `player_profiles.csv`: season/game-type totals, per-game averages, games with each
+  available statistic, and descriptive threshold hit rates.
+- `recent_form.csv`: each player's last 5, 10, and 20 games played.
+- `venue_splits.csv`: home and away performance summaries.
+- `performance_report.json`: run metadata, coverage counts, limitations, and the
+  explicit `NO_BET` status.
+
+Threshold checkpoints (goals 1+, points 1+, shots 2+, hits 2+, blocks 1+, goalie
+saves 25+) are descriptive reference points only. They are not sportsbook lines,
+future probabilities, or betting recommendations. Missing statistics are excluded
+from that statistic's denominator rather than treated as zero. Goalie save percentage
+is calculated as total saves divided by total shots against.
+
+Recent windows count each player's most recent games played. They are not calendar-day
+windows. These reports describe observed post-game boxscores and do not establish
+pregame predictive value. The current historical sample is limited; model building,
+betting decisions, and parlays remain disabled pending broader data and validation.
