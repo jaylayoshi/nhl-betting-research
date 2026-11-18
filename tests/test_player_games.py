@@ -1,0 +1,40 @@
+import csv, json
+import pytest
+from nhl_research.player_games import export_player_games
+
+def _document(game_id=2024020001, goals=1):
+    player={"playerId":8470001,"name":{"default":"Example Player"},"position":"C","goals":goals,"assists":2,"points":goals+2,"sog":4,"hits":1,"blockedShots":0,"plusMinus":1,"toi":"18:42"}
+    empty={"forwards":[],"defense":[],"goalies":[]}
+    return {"payload":{"id":game_id,"gameDate":"2024-10-04","season":20242025,"gameType":2,
+      "homeTeam":{"abbrev":"BUF"},"awayTeam":{"abbrev":"NJD"},
+      "playerByGameStats":{"homeTeam":{"forwards":[player],"defense":[],"goalies":[]},"awayTeam":empty}}}
+
+def test_export_creates_player_game_csv_and_maps_core_stats(tmp_path):
+    archive=tmp_path/"archive"; archive.mkdir()
+    (archive/"game.json").write_text(json.dumps(_document()),encoding="utf-8")
+    output=tmp_path/"processed"/"players.csv"
+    result=export_player_games(archive,output)
+    assert result=={"archive_files_scanned":1,"unique_games_exported":1,"player_game_rows_exported":1}
+    with output.open(encoding="utf-8",newline="") as handle: rows=list(csv.DictReader(handle))
+    assert rows[0]["player_id"]=="8470001"
+    assert rows[0]["player_name"]=="Example Player"
+    assert rows[0]["shots_on_goal"]=="4"
+    assert rows[0]["toi"]=="18:42"
+
+def test_export_deduplicates_identical_snapshots_for_same_game(tmp_path):
+    archive=tmp_path/"archive"; archive.mkdir(); document=json.dumps(_document())
+    (archive/"a.json").write_text(document,encoding="utf-8"); (archive/"b.json").write_text(document,encoding="utf-8")
+    result=export_player_games(archive,tmp_path/"players.csv")
+    assert result["archive_files_scanned"]==2 and result["unique_games_exported"]==1 and result["player_game_rows_exported"]==1
+
+def test_export_rejects_conflicting_boxscore_versions_for_same_game(tmp_path):
+    archive=tmp_path/"archive"; archive.mkdir()
+    (archive/"a.json").write_text(json.dumps(_document(goals=1)),encoding="utf-8")
+    (archive/"b.json").write_text(json.dumps(_document(goals=2)),encoding="utf-8")
+    with pytest.raises(ValueError,match="Conflicting archived boxscore versions"):
+        export_player_games(archive,tmp_path/"players.csv")
+
+def test_export_fails_on_malformed_archive_json(tmp_path):
+    archive=tmp_path/"archive"; archive.mkdir(); (archive/"bad.json").write_text("{bad",encoding="utf-8")
+    with pytest.raises(ValueError,match="Cannot read archive file"):
+        export_player_games(archive,tmp_path/"players.csv")
