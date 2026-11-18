@@ -1,2 +1,71 @@
-# nhl-betting-research
-Just a betting sim
+# NHL Betting Research
+
+An auditable research and model-validation platform for NHL markets. The system is designed as a deterministic research and audit tool—not a pick generator.
+
+## Current phase
+
+**Phase 1: foundations and data integrity.** No betting recommendations are produced. Market evaluation and parlays remain disabled until source reliability, historical snapshots, model calibration, and out-of-sample validation have been demonstrated.
+
+## Non-negotiable safeguards
+
+- Default decision: `NO_BET`.
+- Never invent odds, statistics, lineups, injuries, timestamps, or API responses.
+- Preserve raw source responses and retrieval timestamps; never overwrite historical snapshots.
+- Keep retrieval time separate from event time and market-observation time.
+- Reject malformed, duplicate, stale, or incomplete records rather than silently filling them.
+- Prevent hindsight leakage: historical decisions may only use information available at decision time.
+- Treat unavailable data as unavailable—not as zero.
+- Validate individual probabilities before considering parlays.
+- Account for dependence between parlay legs; do not assume independence without evidence.
+- Keep model versions, configuration, and evaluation results auditable.
+
+## Planned architecture
+
+1. Source collectors with explicit timeouts and provenance.
+2. Data validation and freshness checks.
+3. Immutable raw snapshots and SQLite metadata.
+4. NHL player/team feature engineering.
+5. Probability models and market benchmarks.
+6. Walk-forward backtesting, calibration, and CLV evaluation.
+7. Decision audit: `DATA_SOURCE_FAILURE`, `INSUFFICIENT_DATA`, `NO_BET`, `MODEL_FAILURE`, `PENDING_VALIDATION`, or `QUALIFIED_BET`.
+8. Parlay analysis only after individual markets pass validation.
+
+## Repository layout
+
+```
+src/nhl_research/   Core Python package
+tests/              Automated tests
+data/raw/           Local raw snapshots (git-ignored)
+data/processed/     Local derived data (git-ignored)
+data/database/      Local SQLite database (git-ignored)
+.github/workflows/  CI workflows
+```
+
+## Setup
+
+Requires Python 3.11 or newer.
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"  # Windows PowerShell
+python -m pytest
+```
+
+## Data policy
+
+- Do not commit API keys, credentials, sportsbook account data, or private personal information.
+- Do not scrape authenticated sportsbook pages or bypass access controls.
+- Confirm each data provider's terms and permitted use before integrating it.
+- Store source URL, retrieval time (UTC), event identifier, and a content hash with each captured response.
+- A current endpoint response is not automatically a valid historical pregame snapshot.
+- External data may be delayed, revised, incomplete, or unavailable. Every collector must fail visibly.
+
+## Status
+
+Initial foundation phase. No predictive model has been validated and no betting edge is claimed.
