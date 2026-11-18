@@ -1,0 +1,38 @@
+name: Build NHL player-game dataset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: player-game-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: src
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Export player-game dataset
+        run: python -m nhl_research.player_games --archive-dir archive/raw --output data/processed/player_games.csv
+      - name: Upload player-game dataset
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-player-games-${{ github.run_id }}
+          path: data/processed/player_games.csv
+          if-no-files-found: error
+          retention-days: 90
