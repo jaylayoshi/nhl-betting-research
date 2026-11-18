@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .collectors import fetch_json, SourceFetchError
+from .collectors import fetch_json
 
 BASE_URL = "https://api-web.nhle.com/v1"
 
@@ -36,6 +36,36 @@ def _validate_game_collection(
             raise NHLResponseError(f"{endpoint}: game at index {index} is missing team objects.")
 
 
+def _validate_boxscore(payload: dict[str, Any], game_id: int) -> None:
+    if not isinstance(payload, dict):
+        raise NHLResponseError("Boxscore response did not return an object.")
+    if payload.get("id") != game_id:
+        raise NHLResponseError("Boxscore response game ID does not match the requested game.")
+    if not isinstance(payload.get("gameDate"), str):
+        raise NHLResponseError("Boxscore response is missing gameDate.")
+    if not isinstance(payload.get("season"), int) or not isinstance(payload.get("gameType"), int):
+        raise NHLResponseError("Boxscore response is missing valid season or gameType.")
+    for side in ("homeTeam", "awayTeam"):
+        if not isinstance(payload.get(side), dict):
+            raise NHLResponseError(f"Boxscore response is missing {side}.")
+    player_stats = payload.get("playerByGameStats")
+    if not isinstance(player_stats, dict):
+        raise NHLResponseError("Boxscore response is missing playerByGameStats.")
+    for side in ("homeTeam", "awayTeam"):
+        team_stats = player_stats.get(side)
+        if not isinstance(team_stats, dict):
+            raise NHLResponseError(f"Boxscore player statistics are missing {side}.")
+        for group in ("forwards", "defense", "goalies"):
+            players = team_stats.get(group)
+            if not isinstance(players, list):
+                raise NHLResponseError(f"Boxscore {side} {group} must be an array.")
+            for index, player in enumerate(players):
+                if not isinstance(player, dict) or not isinstance(player.get("playerId"), int):
+                    raise NHLResponseError(
+                        f"Boxscore {side} {group} player at index {index} has no integer playerId."
+                    )
+
+
 def fetch_schedule(date: str = "now") -> tuple[dict[str, Any], str, str]:
     """Fetch the NHL schedule for 'now' or a YYYY-MM-DD date."""
     if date != "now":
@@ -48,15 +78,11 @@ def fetch_schedule(date: str = "now") -> tuple[dict[str, Any], str, str]:
     payload, retrieved_at = fetch_json(url)
     if not isinstance(payload, dict):
         raise NHLResponseError("Schedule endpoint did not return an object.")
-    # Schedule responses are organized into gameWeek entries rather than
-    # guaranteeing a top-level 'games' field across API revisions.
     if not isinstance(payload.get("gameWeek"), list):
         raise NHLResponseError("Schedule response missing gameWeek array.")
     for day in payload["gameWeek"]:
         if not isinstance(day, dict) or not isinstance(day.get("games"), list):
             raise NHLResponseError("Schedule gameWeek entry has an invalid games array.")
-        # The schedule API places the calendar date on the gameWeek day,
-        # not necessarily on each nested game object.
         day_date = day.get("date")
         if not isinstance(day_date, str):
             raise NHLResponseError("Schedule gameWeek entry is missing its date.")
@@ -84,4 +110,14 @@ def fetch_scoreboard(date: str = "now") -> tuple[dict[str, Any], str, str]:
     if not isinstance(payload, dict):
         raise NHLResponseError("Scoreboard endpoint did not return an object.")
     _validate_game_collection(payload, endpoint="scoreboard")
+    return payload, retrieved_at, url
+
+
+def fetch_boxscore(game_id: int) -> tuple[dict[str, Any], str, str]:
+    """Fetch and validate one completed or in-progress NHL game boxscore."""
+    if isinstance(game_id, bool) or not isinstance(game_id, int) or game_id <= 0:
+        raise ValueError("game_id must be a positive integer.")
+    url = f"{BASE_URL}/gamecenter/{game_id}/boxscore"
+    payload, retrieved_at = fetch_json(url)
+    _validate_boxscore(payload, game_id)
     return payload, retrieved_at, url
