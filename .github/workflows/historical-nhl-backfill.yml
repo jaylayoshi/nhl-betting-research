@@ -47,6 +47,7 @@ jobs:
           python -m nhl_research.cli history
           --start-date "${{ inputs.start_date }}"
           --end-date "${{ inputs.end_date }}"
+          --archive-dir archive/raw
 
       - name: Export immutable raw snapshots
         run: python -m nhl_research.archive --database data/database/nhl_research.sqlite3 --output archive/raw
