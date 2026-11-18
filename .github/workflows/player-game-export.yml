@@ -29,10 +29,12 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Export player-game dataset
         run: python -m nhl_research.player_games --archive-dir archive/raw --output data/processed/player_games.csv
-      - name: Upload player-game dataset
+      - name: Audit player-game dataset
+        run: python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
+      - name: Upload player-game dataset and quality report
         uses: actions/upload-artifact@v4
         with:
           name: nhl-player-games-${{ github.run_id }}
-          path: data/processed/player_games.csv
+          path: |\n            data/processed/player_games.csv\n            data/processed/player_games_quality.json
           if-no-files-found: error
           retention-days: 90
