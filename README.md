@@ -4,7 +4,7 @@ An auditable research and model-validation platform for NHL markets. The system 
 
 ## Current phase
 
-**Phase 1: foundations and data integrity.** No betting recommendations are produced. Market evaluation and parlays remain disabled until source reliability, historical snapshots, model calibration, and out-of-sample validation have been demonstrated.
+**Phase 2: descriptive player performance analysis.** The data foundation and quality gates are in place, and the system now builds season profiles, last-5/10/20 form, venue splits, and descriptive threshold hit rates. No betting recommendations are produced. Market evaluation and parlays remain disabled until broader historical coverage, model calibration, and out-of-sample validation have been demonstrated.
 
 ## Non-negotiable safeguards
 
