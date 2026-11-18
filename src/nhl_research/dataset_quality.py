@@ -24,7 +24,7 @@ COUNT_FIELDS = (
 )
 SIGNED_FIELDS = ("plus_minus",)
 PERCENT_FIELDS = ("save_pctg",)
-TOI_PATTERN = re.compile(r"^(?:\d{1,2}:)?[0-5]?\d:[0-5]\d$")
+TOI_PATTERN = re.compile(r"^(?:\d+:)?\d{1,2}:[0-5]\d$")
 
 
 def _integer(value: str, field: str, row_number: int, errors: list[str]) -> int | None:
