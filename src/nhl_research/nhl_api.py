@@ -17,7 +17,9 @@ class NHLResponseError(ValueError):
     """Raised when an NHL API response does not match expected structure."""
 
 
-def _validate_game_collection(payload: dict[str, Any], *, endpoint: str) -> None:
+def _validate_game_collection(
+    payload: dict[str, Any], *, endpoint: str, require_game_date: bool = True
+) -> None:
     if not isinstance(payload, dict):
         raise NHLResponseError(f"{endpoint}: expected a JSON object.")
     games = payload.get("games")
@@ -28,7 +30,7 @@ def _validate_game_collection(payload: dict[str, Any], *, endpoint: str) -> None
             raise NHLResponseError(f"{endpoint}: game at index {index} is not an object.")
         if not isinstance(game.get("id"), int):
             raise NHLResponseError(f"{endpoint}: game at index {index} has no integer id.")
-        if not isinstance(game.get("gameDate"), str):
+        if require_game_date and not isinstance(game.get("gameDate"), str):
             raise NHLResponseError(f"{endpoint}: game at index {index} has no gameDate.")
         if not isinstance(game.get("homeTeam"), dict) or not isinstance(game.get("awayTeam"), dict):
             raise NHLResponseError(f"{endpoint}: game at index {index} is missing team objects.")
@@ -53,7 +55,19 @@ def fetch_schedule(date: str = "now") -> tuple[dict[str, Any], str, str]:
     for day in payload["gameWeek"]:
         if not isinstance(day, dict) or not isinstance(day.get("games"), list):
             raise NHLResponseError("Schedule gameWeek entry has an invalid games array.")
-        _validate_game_collection({"games": day["games"]}, endpoint="schedule")
+        # The schedule API places the calendar date on the gameWeek day,
+        # not necessarily on each nested game object.
+        day_date = day.get("date")
+        if not isinstance(day_date, str):
+            raise NHLResponseError("Schedule gameWeek entry is missing its date.")
+        from datetime import date as date_type
+        try:
+            date_type.fromisoformat(day_date)
+        except ValueError as exc:
+            raise NHLResponseError("Schedule gameWeek entry has an invalid date.") from exc
+        _validate_game_collection(
+            {"games": day["games"]}, endpoint="schedule", require_game_date=False
+        )
     return payload, retrieved_at, url
 
 
