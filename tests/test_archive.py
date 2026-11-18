@@ -26,7 +26,7 @@ def test_export_writes_timestamped_json_without_overwriting(tmp_path):
     assert paths[0].parts[-4:-1] == ("2026", "11", "18")
     record = json.loads(paths[0].read_text(encoding="utf-8"))
     assert record["source"] == "nhl_api"
-    assert record["retrieved_at"] == "2026-11-18T12:00:00Z"
+    assert record["retrieved_at"] == "2026-11-18T12:00:00+00:00"
     assert record["payload"] == {"games": []}
 
     with pytest.raises(FileExistsError):
