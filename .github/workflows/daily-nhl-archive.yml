@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: daily-nhl-data-archive
@@ -78,6 +78,24 @@ jobs:
           if any(row[0] != "nhl_api" or len(row[3]) != 64 or row[4] != "VALID" for row in rows):
               raise SystemExit("Snapshot audit failed: invalid source, hash, or status.")
           PY
+
+      - name: Export immutable raw snapshots
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.archive --database data/database/nhl_research.sqlite3 --output archive/raw
+
+      - name: Commit permanent raw snapshot archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/raw
+          if git diff --cached --quiet; then
+            echo "No new archive files to commit."
+          else
+            git commit -m "Archive NHL raw snapshots [skip ci]"
+            git push origin HEAD:main
+          fi
 
       - name: Upload daily database artifact
         if: always()
