@@ -134,6 +134,8 @@ def _identity(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 def build_performance_reports(input_csv: str | Path, output_dir: str | Path) -> dict[str, Any]:
     rows = _load_games(input_csv)
+    if not rows:
+        raise ValueError("No played player-game rows are available for performance analysis.")
     rows.sort(key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
     grouped: dict[tuple[int, int, int], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
