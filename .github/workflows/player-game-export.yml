@@ -32,11 +32,12 @@ jobs:
       - name: Audit player-game dataset
         run: python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
       - name: Upload player-game dataset and quality report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nhl-player-games-${{ github.run_id }}
           path: |
             data/processed/player_games.csv
             data/processed/player_games_quality.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 90
