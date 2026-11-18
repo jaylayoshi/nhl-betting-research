@@ -79,6 +79,7 @@ def ingest_completed_games(
                     raise ValueError("Schedule contains a game without an integer ID.")
                 if game.get("gameState") in COMPLETED_STATES:
                     discovered[game["id"]] = game_day.isoformat()
+        cursor += timedelta(days=7)
 
     archived_keys = _archived_snapshot_keys(archive_dir)
     connection = connect(database_path)
