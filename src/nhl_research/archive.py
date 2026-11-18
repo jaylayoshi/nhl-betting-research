@@ -53,7 +53,7 @@ def export_snapshots(database_path: str | Path, output_dir: str | Path) -> list[
             "validation_status": status,
             "payload": json.loads(payload_json),
         }
-        serialized = json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\\n"
+        serialized = json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
         if destination.exists():
             if destination.read_text(encoding="utf-8") == serialized:
                 continue
