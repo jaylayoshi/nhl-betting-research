@@ -5,14 +5,17 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from .history import ingest_completed_games
 from .nhl_api import fetch_boxscore, fetch_schedule, fetch_scoreboard
 from .storage import connect, save_snapshot
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Capture and archive NHL public API data.")
-    parser.add_argument("feed", choices=("schedule", "scoreboard", "boxscore"))
+    parser.add_argument("feed", choices=("schedule", "scoreboard", "boxscore", "history"))
     parser.add_argument("--date", default="now", help="'now' or YYYY-MM-DD")
+    parser.add_argument("--start-date", help="Inclusive start date for history ingestion.")
+    parser.add_argument("--end-date", help="Inclusive end date for history ingestion.")
     parser.add_argument("--game-id", type=int, help="Required for boxscore capture.")
     parser.add_argument(
         "--database",
@@ -20,6 +23,25 @@ def main() -> int:
         help="SQLite database path (local data is git-ignored).",
     )
     args = parser.parse_args()
+
+    if args.feed == "history":
+        if args.start_date is None or args.end_date is None:
+            parser.error("--start-date and --end-date are required when feed is history.")
+        if args.game_id is not None or args.date != "now":
+            parser.error("--game-id and --date cannot be used with history.")
+        result = ingest_completed_games(
+            args.start_date,
+            args.end_date,
+            database_path=args.database,
+        )
+        print("Historical NHL boxscore ingestion complete.")
+        for key, value in result.items():
+            print(f"{key}: {value}")
+        print("Historical boxscores are post-game observations, not historical pregame snapshots.")
+        return 0
+
+    if args.start_date is not None or args.end_date is not None:
+        parser.error("--start-date and --end-date are only valid with history.")
 
     if args.feed == "boxscore":
         if args.game_id is None:
