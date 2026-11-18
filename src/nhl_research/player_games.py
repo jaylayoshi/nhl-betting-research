@@ -76,7 +76,7 @@ def export_player_games(archive_dir: str | Path, output_path: str | Path) -> dic
         source_url=document.get("source_url")
         if not isinstance(source_url,str):
             raise ValueError(f"{path}: archive document is missing source_url")
-        if not re.search(r"/gamecenter/\\d+/boxscore(?:$|[?#])",source_url):
+        if not re.search(r"/gamecenter/\d+/boxscore(?:$|[?#])",source_url):
             non_boxscore_skipped+=1
             continue
         boxscore_files+=1
