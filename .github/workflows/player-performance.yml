@@ -1,0 +1,47 @@
+name: Build NHL player performance reports
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: player-performance-reports
+  cancel-in-progress: false
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: src
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Export player-game dataset
+        run: python -m nhl_research.player_games --archive-dir archive/raw --output data/processed/player_games.csv
+      - name: Audit player-game dataset
+        run: python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
+      - name: Build player performance reports
+        run: python -m nhl_research.player_performance --input data/processed/player_games.csv --output-dir data/processed/performance
+      - name: Upload performance reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-player-performance-${{ github.run_id }}
+          path: |
+            data/processed/performance/player_profiles.csv
+            data/processed/performance/recent_form.csv
+            data/processed/performance/venue_splits.csv
+            data/processed/performance/performance_report.json
+            data/processed/player_games_quality.json
+          if-no-files-found: error
+          retention-days: 90
