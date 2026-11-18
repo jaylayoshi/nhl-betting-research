@@ -2,10 +2,28 @@ import pytest
 
 from nhl_research.nhl_api import (
     NHLResponseError,
+    _validate_boxscore,
     _validate_game_collection,
+    fetch_boxscore,
     fetch_schedule,
     fetch_scoreboard,
 )
+
+
+def _valid_boxscore(game_id=2024020001):
+    empty_team_stats = {"forwards": [], "defense": [], "goalies": []}
+    return {
+        "id": game_id,
+        "season": 20242025,
+        "gameType": 2,
+        "gameDate": "2024-10-04",
+        "homeTeam": {"id": 7, "abbrev": "BUF"},
+        "awayTeam": {"id": 1, "abbrev": "NJD"},
+        "playerByGameStats": {
+            "homeTeam": empty_team_stats,
+            "awayTeam": empty_team_stats,
+        },
+    }
 
 
 def test_game_collection_rejects_missing_games():
@@ -38,7 +56,6 @@ def test_schedule_rejects_invalid_date():
 def test_scoreboard_rejects_invalid_date():
     with pytest.raises(ValueError):
         fetch_scoreboard("not-a-date")
-
 
 
 def test_schedule_accepts_game_without_game_date_when_day_has_date(monkeypatch):
@@ -79,3 +96,48 @@ def test_schedule_rejects_game_week_entry_without_valid_date(monkeypatch):
 
     with pytest.raises(NHLResponseError, match="invalid date"):
         fetch_schedule("now")
+
+
+def test_boxscore_validation_accepts_valid_payload():
+    _validate_boxscore(_valid_boxscore(), 2024020001)
+
+
+def test_boxscore_validation_rejects_wrong_game_id():
+    with pytest.raises(NHLResponseError, match="does not match"):
+        _validate_boxscore(_valid_boxscore(), 2024020002)
+
+
+def test_boxscore_validation_rejects_missing_player_statistics():
+    payload = _valid_boxscore()
+    del payload["playerByGameStats"]
+    with pytest.raises(NHLResponseError, match="playerByGameStats"):
+        _validate_boxscore(payload, 2024020001)
+
+
+def test_boxscore_validation_rejects_player_without_id():
+    payload = _valid_boxscore()
+    payload["playerByGameStats"]["homeTeam"]["forwards"] = [{"goals": 1}]
+    with pytest.raises(NHLResponseError, match="playerId"):
+        _validate_boxscore(payload, 2024020001)
+
+
+def test_fetch_boxscore_uses_game_id_and_validates(monkeypatch):
+    from nhl_research import nhl_api
+
+    payload = _valid_boxscore()
+    monkeypatch.setattr(
+        nhl_api,
+        "fetch_json",
+        lambda url: (payload, "2026-11-18T18:00:00+00:00"),
+    )
+
+    result, retrieved_at, url = fetch_boxscore(2024020001)
+
+    assert result == payload
+    assert retrieved_at == "2026-11-18T18:00:00+00:00"
+    assert url.endswith("/gamecenter/2024020001/boxscore")
+
+
+def test_fetch_boxscore_rejects_invalid_game_id():
+    with pytest.raises(ValueError):
+        fetch_boxscore(0)
