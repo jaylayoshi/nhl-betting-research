@@ -19,7 +19,9 @@ def test_export_creates_player_game_csv_and_maps_core_stats(tmp_path):
     assert rows[0]["player_id"]=="8470001"
     assert rows[0]["player_name"]=="Example Player"
     assert rows[0]["shots_on_goal"]=="4"
-    assert rows[0]["toi"]=="18:42"\n    assert rows[0]["played"] == "True"\n    assert rows[0]["saves_method"] == "not_applicable"
+    assert rows[0]["toi"]=="18:42"
+    assert rows[0]["played"] == "True"
+    assert rows[0]["saves_method"] == "not_applicable"
 
 def test_export_deduplicates_identical_snapshots_for_same_game(tmp_path):
     archive=tmp_path/"archive"; archive.mkdir(); document=json.dumps(_document())
