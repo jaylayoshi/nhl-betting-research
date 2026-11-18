@@ -57,6 +57,19 @@ $env:PYTHONPATH = "src"  # Windows PowerShell
 python -m pytest
 ```
 
+## Automated raw snapshot archive
+
+The scheduled GitHub Actions workflow captures the NHL schedule and scoreboard daily.
+After validation, it exports each raw response with its source URL, UTC retrieval
+timestamp, content hash, and validation status into `archive/raw/YYYY/MM/DD/`.
+Archive files are created exclusively and are never overwritten by the exporter.
+The workflow commits new archive files to the `main` branch and also uploads a
+90-day SQLite artifact as a convenient secondary copy.
+
+This Git-based archive is durable within the repository, but it is not a substitute
+for an independent backup. Monitor repository size and retain a separate backup
+before scaling collection volume.
+
 ## Data policy
 
 - Do not commit API keys, credentials, sportsbook account data, or private personal information.
