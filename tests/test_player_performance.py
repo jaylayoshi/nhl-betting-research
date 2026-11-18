@@ -118,3 +118,10 @@ def test_rejects_missing_required_columns(tmp_path):
     source.write_text("game_id,player_id\n1,8470001\n", encoding="utf-8")
     with pytest.raises(ValueError, match="missing required columns"):
         build_performance_reports(source, tmp_path / "reports")
+
+
+def test_rejects_dataset_with_no_played_rows(tmp_path):
+    source = tmp_path / "players.csv"
+    _write(source, [_row(1, "2024-10-01", played="false", toi="00:00")])
+    with pytest.raises(ValueError, match="No played player-game rows"):
+        build_performance_reports(source, tmp_path / "reports")
