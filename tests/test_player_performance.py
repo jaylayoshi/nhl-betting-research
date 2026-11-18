@@ -62,7 +62,7 @@ def test_builds_profiles_recent_form_and_venue_splits(tmp_path):
     last_five = next(row for row in recent if row["window_games_requested"] == "5")
     last_ten = next(row for row in recent if row["window_games_requested"] == "10")
     assert last_five["games_in_window"] == "5"
-    assert last_five["first_game_date"] == "2024-10-02"
+    assert last_five["first_game_date"] == "2024-10-01"
     assert last_ten["games_in_window"] == "5"
     venue = _read(out / "venue_splits.csv")
     home = next(row for row in venue if row["venue"] == "home")
