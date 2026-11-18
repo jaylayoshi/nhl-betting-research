@@ -1,0 +1,72 @@
+name: Historical NHL backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Inclusive start date (YYYY-MM-DD)"
+        required: true
+        type: string
+      end_date:
+        description: "Inclusive end date (YYYY-MM-DD; maximum 31 days per run)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historical-nhl-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Initialize database
+        run: python -c "from nhl_research.storage import connect; db = connect('data/database/nhl_research.sqlite3'); db.close()"
+
+      - name: Capture completed historical games
+        run: >-
+          python -m nhl_research.cli history
+          --start-date "${{ inputs.start_date }}"
+          --end-date "${{ inputs.end_date }}"
+
+      - name: Export immutable raw snapshots
+        run: python -m nhl_research.archive --database data/database/nhl_research.sqlite3 --output archive/raw
+
+      - name: Commit historical archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/raw
+          if git diff --cached --quiet; then
+            echo "No new archive files to commit."
+          else
+            git commit -m "Backfill historical NHL raw snapshots [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload historical database
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-historical-backfill-${{ github.run_id }}
+          path: data/database/nhl_research.sqlite3
+          if-no-files-found: error
+          retention-days: 90
