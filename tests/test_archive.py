@@ -46,7 +46,7 @@ def test_export_rejects_conflicting_existing_archive_file(tmp_path):
 
     output = tmp_path / "archive" / "raw"
     paths = export_snapshots(database, output)
-    paths[0].write_text("tampered\\n", encoding="utf-8")
+    paths[0].write_text("tampered\n", encoding="utf-8")
 
     with pytest.raises(FileExistsError):
         export_snapshots(database, output)
