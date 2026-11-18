@@ -3,8 +3,8 @@
 ## NHL public web API
 
 - Base URL: https://api-web.nhle.com/v1
-- Initial schedule endpoint: `/schedule/{date}`
-- Initial scoreboard endpoint: `/score/{date}`
+- Schedule endpoint: `/schedule/{date}` (weekly window rooted at the requested date)
+- Scoreboard endpoint: `/score/{date}`
 - Historical game endpoint: `/gamecenter/{game-id}/boxscore`
 - Date format: `YYYY-MM-DD`; `now` is also supported by the current community references.
 - Authentication: the referenced endpoints are currently used as public web endpoints; availability and access policy may change.
@@ -14,15 +14,17 @@
 
 ### Historical boxscore capture
 
-The boxscore endpoint is requested by a specific NHL game ID. The collector checks the returned game ID, season, game type, game date, team objects, and player-stat groups before allowing a raw snapshot to be stored. Each stored boxscore records its game ID as the event ID.
+The boxscore endpoint is requested by a specific NHL game ID. The collector checks the returned game ID, season, game type, game date, team objects, and player-stat groups before allowing a raw snapshot to be stored.
 
-Example manual capture:
+A bounded historical ingestion command discovers completed games from weekly schedule windows, deduplicates game IDs across windows, and stores their boxscores:
 
 ```bash
-python -m nhl_research.cli boxscore --game-id 2024020001
+python -m nhl_research.cli history --start-date 2024-10-01 --end-date 2024-10-07
 ```
 
-This captures one game's post-game record. It does not create a historical pregame snapshot, and it does not prove what information or odds were available before puck drop. Bulk historical ingestion, duplicate handling, and rolling player-form calculations will be added only after this single-game capture path is tested.
+The date range is inclusive and limited to 31 days per run. Only schedule entries with completed states `FINAL` or `OFF` are selected. Identical payload hashes already in the database are skipped; changed source payloads remain append-only new snapshots. Each boxscore records its game ID as the event ID.
+
+These are post-game observations. They do not reconstruct historical pregame knowledge, lineups, injuries, or sportsbook prices. Historical performance calculations must use only games strictly before the prediction timestamp and must not treat this dataset as evidence of what was knowable before puck drop.
 
 ### Operational safeguards
 
