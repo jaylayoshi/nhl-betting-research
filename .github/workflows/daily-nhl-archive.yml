@@ -1,0 +1,89 @@
+name: Daily NHL data archive
+
+on:
+  schedule:
+    # Runs daily at 12:17 UTC (early morning in British Columbia).
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-nhl-data-archive
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Initialize capture database
+        run: |
+          PYTHONPATH=src python -c "from nhl_research.storage import connect; c=connect('data/database/nhl_research.sqlite3'); c.close()"
+
+      - name: Capture NHL schedule
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.cli schedule --date now --database data/database/nhl_research.sqlite3
+
+      - name: Capture NHL scoreboard
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.cli scoreboard --date now --database data/database/nhl_research.sqlite3
+
+      - name: Audit captured snapshots
+        if: success()
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+
+          db = Path("data/database/nhl_research.sqlite3")
+          connection = sqlite3.connect(db)
+          rows = connection.execute("""
+              SELECT source, source_url, retrieved_at, payload_sha256, validation_status
+              FROM raw_snapshots
+              ORDER BY snapshot_id
+          """).fetchall()
+          connection.close()
+
+          print(f"Database: {db}")
+          print(f"Snapshot count: {len(rows)}")
+          for row in rows:
+              source, url, retrieved_at, digest, status = row
+              print(f"- source={source}")
+              print(f"  url={url}")
+              print(f"  retrieved_at={retrieved_at}")
+              print(f"  sha256_length={len(digest)}")
+              print(f"  validation_status={status}")
+
+          if len(rows) != 2:
+              raise SystemExit(f"Expected 2 snapshots, found {len(rows)}")
+          if any(row[0] != "nhl_api" or len(row[3]) != 64 or row[4] != "VALID" for row in rows):
+              raise SystemExit("Snapshot audit failed: invalid source, hash, or status.")
+          PY
+
+      - name: Upload daily database artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-daily-capture-${{ github.run_id }}
+          path: data/database/nhl_research.sqlite3
+          if-no-files-found: warn
+          retention-days: 90
