@@ -205,3 +205,84 @@ def test_opponent_splits_skip_games_without_two_teams(tmp_path):
     metadata = json.loads((out / "performance_report.json").read_text(encoding="utf-8"))
     assert metadata["games_with_opponent_mapping"] == 0
     assert metadata["games_without_opponent_mapping"] == 1
+
+
+def test_player_consistency_reports_hit_rates_volatility_and_sample_status(tmp_path):
+    source = tmp_path / "players.csv"
+    rows = [
+        _row(1, "2024-10-01", goals=0),
+        _row(2, "2024-10-02", goals=1),
+        _row(3, "2024-10-03", goals=1),
+        _row(4, "2024-10-04", goals=0),
+        _row(5, "2024-10-05", goals=2),
+    ]
+    _write(source, rows)
+    out = tmp_path / "reports"
+    result = build_performance_reports(source, out)
+    consistency = _read(out / "player_consistency.csv")
+    goals_last5 = next(
+        row for row in consistency
+        if row["stat"] == "goals" and row["window_games_requested"] == "5"
+    )
+    assert goals_last5["stat_games"] == "5"
+    assert goals_last5["sample_status"] == "FULL_WINDOW"
+    assert float(goals_last5["avg_value"]) == pytest.approx(0.8)
+    assert float(goals_last5["population_stddev"]) == pytest.approx(0.748331477)
+    assert goals_last5["threshold_hit_count"] == "3"
+    assert float(goals_last5["threshold_hit_rate"]) == pytest.approx(0.6)
+    goals_last10 = next(
+        row for row in consistency
+        if row["stat"] == "goals" and row["window_games_requested"] == "10"
+    )
+    assert goals_last10["sample_status"] == "INSUFFICIENT_SAMPLE"
+    assert result["player_consistency_rows"] == 21
+    metadata = json.loads((out / "performance_report.json").read_text(encoding="utf-8"))
+    assert metadata["minimum_window_samples"] == {"5": 4, "10": 8, "20": 16}
+    assert metadata["minimum_opponent_games"] == 5
+    assert metadata["betting_status"] == "NO_BET"
+
+
+def test_consistency_excludes_missing_stats_and_keeps_goalie_metrics_separate(tmp_path):
+    source = tmp_path / "players.csv"
+    rows = [
+        _row(1, "2024-10-01", goals=1),
+        _row(2, "2024-10-02", goals=""),
+        _row(3, "2024-10-03", goals=0),
+        _row(4, "2024-10-04", goals=1),
+        _row(5, "2024-10-05", goals=0),
+    ]
+    _write(source, rows)
+    goalie_source = tmp_path / "goalies.csv"
+    _write(goalie_source, [
+        _row(1, "2024-10-01", group="goalies", player="8470002", toi="60:00",
+             saves=25, shots_against=28, goals_against=3, save_pctg=25/28),
+    ])
+    out = tmp_path / "reports"
+    build_performance_reports(source, out)
+    rows_out = _read(out / "player_consistency.csv")
+    goals = next(row for row in rows_out if row["stat"] == "goals" and row["window_games_requested"] == "5")
+    assert goals["stat_games"] == "4"
+    assert goals["sample_status"] == "PARTIAL_WINDOW"
+
+    goalie_out = tmp_path / "goalie_reports"
+    build_performance_reports(goalie_source, goalie_out)
+    goalie_rows = _read(goalie_out / "player_consistency.csv")
+    assert {row["stat"] for row in goalie_rows} == {"saves", "shots_against", "goals_against"}
+    assert len(goalie_rows) == 9
+
+
+def test_opponent_splits_mark_small_samples_as_insufficient(tmp_path):
+    source = tmp_path / "players.csv"
+    rows = []
+    for game_id in range(1, 6):
+        day = f"2024-10-0{game_id}"
+        rows.append(_row(game_id, day, team="BOS", player="8470001"))
+        rows.append(_row(game_id, day, side="away", team="NYR", player=str(8470100 + game_id)))
+    _write(source, rows)
+    out = tmp_path / "reports"
+    build_performance_reports(source, out)
+    splits = _read(out / "opponent_splits.csv")
+    bos = next(row for row in splits if row["player_id"] == "8470001" and row["opponent_abbrev"] == "NYR")
+    assert bos["games_played"] == "5"
+    assert bos["minimum_games_for_sample"] == "5"
+    assert bos["sample_status"] == "ELIGIBLE_FOR_COMPARISON"
