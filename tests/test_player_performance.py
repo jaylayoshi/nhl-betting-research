@@ -165,3 +165,43 @@ def test_can_build_separate_playoff_or_all_game_type_reports(tmp_path):
     metadata = json.loads((all_out / "performance_report.json").read_text(encoding="utf-8"))
     assert metadata["game_type_filter"] is None
     assert metadata["game_type_label"] == "all_game_types"
+
+
+
+def test_builds_opponent_splits_from_both_teams_in_each_game(tmp_path):
+    source = tmp_path / "players.csv"
+    rows = [
+        _row(1, "2024-10-01", side="home", team="BOS", player="8470001",
+             goals=1, points=1, shots_on_goal=3),
+        _row(1, "2024-10-01", side="away", team="NYR", player="8470002",
+             goals=0, points=0, shots_on_goal=1),
+        _row(2, "2024-10-05", side="away", team="BOS", player="8470001",
+             goals=0, points=0, shots_on_goal=2),
+        _row(2, "2024-10-05", side="home", team="TOR", player="8470003",
+             goals=0, points=0, shots_on_goal=1),
+    ]
+    _write(source, rows)
+    out = tmp_path / "reports"
+    result = build_performance_reports(source, out)
+    assert result["opponent_split_rows"] == 2
+    splits = _read(out / "opponent_splits.csv")
+    bos_vs_nyr = next(row for row in splits if row["player_id"] == "8470001" and row["opponent_abbrev"] == "NYR")
+    assert bos_vs_nyr["games_played"] == "1"
+    assert float(bos_vs_nyr["avg_goals"]) == pytest.approx(1.0)
+    bos_vs_tor = next(row for row in splits if row["player_id"] == "8470001" and row["opponent_abbrev"] == "TOR")
+    assert bos_vs_tor["games_played"] == "1"
+    metadata = json.loads((out / "performance_report.json").read_text(encoding="utf-8"))
+    assert metadata["games_with_opponent_mapping"] == 2
+    assert metadata["games_without_opponent_mapping"] == 0
+
+
+def test_opponent_splits_skip_games_without_two_teams(tmp_path):
+    source = tmp_path / "players.csv"
+    _write(source, [_row(1, "2024-10-01", team="BOS")])
+    out = tmp_path / "reports"
+    result = build_performance_reports(source, out)
+    assert result["opponent_split_rows"] == 0
+    assert _read(out / "opponent_splits.csv") == []
+    metadata = json.loads((out / "performance_report.json").read_text(encoding="utf-8"))
+    assert metadata["games_with_opponent_mapping"] == 0
+    assert metadata["games_without_opponent_mapping"] == 1
