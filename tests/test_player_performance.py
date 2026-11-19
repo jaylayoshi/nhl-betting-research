@@ -125,3 +125,43 @@ def test_rejects_dataset_with_no_played_rows(tmp_path):
     _write(source, [_row(1, "2024-10-01", played="false", toi="00:00")])
     with pytest.raises(ValueError, match="No played player-game rows"):
         build_performance_reports(source, tmp_path / "reports")
+
+
+
+def test_defaults_to_regular_season_and_excludes_other_game_types(tmp_path):
+    source = tmp_path / "mixed.csv"
+    _write(source, [
+        _row(1, "2024-09-25", game_type=1),
+        _row(2, "2024-10-01", game_type=2),
+        _row(3, "2025-04-20", game_type=3),
+    ])
+    out = tmp_path / "regular"
+    result = build_performance_reports(source, out)
+    assert result["played_player_game_rows"] == 1
+    assert result["unique_player_season_groups"] == 1
+    profile = _read(out / "player_profiles.csv")[0]
+    assert profile["game_type"] == "2"
+    metadata = json.loads((out / "performance_report.json").read_text(encoding="utf-8"))
+    assert metadata["game_type_filter"] == 2
+    assert metadata["game_type_label"] == "regular_season"
+
+
+def test_can_build_separate_playoff_or_all_game_type_reports(tmp_path):
+    source = tmp_path / "mixed.csv"
+    _write(source, [
+        _row(1, "2024-09-25", game_type=1),
+        _row(2, "2024-10-01", game_type=2),
+        _row(3, "2025-04-20", game_type=3),
+    ])
+    playoff_out = tmp_path / "playoffs"
+    playoff = build_performance_reports(source, playoff_out, game_type=3)
+    assert playoff["played_player_game_rows"] == 1
+    assert _read(playoff_out / "player_profiles.csv")[0]["game_type"] == "3"
+
+    all_out = tmp_path / "all"
+    all_types = build_performance_reports(source, all_out, game_type=None)
+    assert all_types["played_player_game_rows"] == 3
+    assert all_types["unique_player_season_groups"] == 3
+    metadata = json.loads((all_out / "performance_report.json").read_text(encoding="utf-8"))
+    assert metadata["game_type_filter"] is None
+    assert metadata["game_type_label"] == "all_game_types"
