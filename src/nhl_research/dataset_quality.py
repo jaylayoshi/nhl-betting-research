@@ -160,7 +160,10 @@ def audit_player_games(csv_path: str | Path) -> dict[str, Any]:
                     errors.append(f"Row {row_number}: points must equal goals + assists.")
             if numeric["goals"] is not None and numeric["shots_on_goal"] is not None:
                 if numeric["goals"] > numeric["shots_on_goal"]:
-                    errors.append(f"Row {row_number}: goals cannot exceed shots_on_goal.")
+                    warnings.append(
+                        f"Row {row_number}: goals ({numeric['goals']:g}) exceed shots_on_goal "
+                        f"({numeric['shots_on_goal']:g}); preserve source values and review scoring event."
+                    )
 
             toi = (row.get("toi") or "").strip()
             if toi:
@@ -183,10 +186,47 @@ def audit_player_games(csv_path: str | Path) -> dict[str, Any]:
                     errors.append(f"Row {row_number}: a playing goalie requires shots_against and goals_against.")
                 if numeric["saves"] is None:
                     errors.append(f"Row {row_number}: a playing goalie requires saves.")
-                elif numeric["shots_against"] is not None and numeric["goals_against"] is not None:
+                if (
+                    numeric["saves"] is not None
+                    and numeric["shots_against"] is not None
+                    and numeric["saves"] > numeric["shots_against"]
+                ):
+                    errors.append(f"Row {row_number}: saves cannot exceed shots_against.")
+                if numeric["saves"] is not None and numeric["shots_against"] is not None:
+                    if numeric["shots_against"] > 0 and numeric["save_pctg"] is not None:
+                        calculated_pctg = numeric["saves"] / numeric["shots_against"]
+                        if not math.isclose(numeric["save_pctg"], calculated_pctg, rel_tol=0.0, abs_tol=0.00001):
+                            errors.append(
+                                f"Row {row_number}: save_pctg must agree with saves / shots_against "
+                                f"(source {numeric['save_pctg']:g}, calculated {calculated_pctg:g})."
+                            )
+                    elif numeric["shots_against"] == 0 and numeric["saves"] != 0:
+                        errors.append(f"Row {row_number}: zero shots_against requires zero saves.")
+                if (
+                    saves_method == "derived"
+                    and numeric["saves"] is not None
+                    and numeric["shots_against"] is not None
+                    and numeric["goals_against"] is not None
+                ):
                     expected_saves = numeric["shots_against"] - numeric["goals_against"]
                     if numeric["saves"] != expected_saves:
-                        errors.append(f"Row {row_number}: saves must equal shots_against - goals_against.")
+                        errors.append(
+                            f"Row {row_number}: derived saves must equal shots_against - goals_against."
+                        )
+                elif (
+                    saves_method == "source"
+                    and numeric["saves"] is not None
+                    and numeric["shots_against"] is not None
+                    and numeric["goals_against"] is not None
+                ):
+                    expected_saves = numeric["shots_against"] - numeric["goals_against"]
+                    if numeric["saves"] != expected_saves:
+                        difference = numeric["saves"] - expected_saves
+                        warnings.append(
+                            f"Row {row_number}: source goalie stats do not reconcile by "
+                            f"{difference:g} (saves vs shots_against - goals_against); "
+                            f"source values preserved for review."
+                        )
             else:
                 if saves_method != "not_applicable":
                     errors.append(f"Row {row_number}: saves_method must be not_applicable for non-playing goalies and skaters.")
