@@ -35,6 +35,9 @@ jobs:
       - name: Diagnose player-game audit failures
         if: always() && steps.export.outcome == 'success'
         run: python -m nhl_research.diagnose_player_games --input data/processed/player_games.csv
+      - name: Diagnose NHL play-by-play events
+        if: always() && steps.export.outcome == 'success'
+        run: python -m nhl_research.diagnose_player_game_events --input data/processed/player_games.csv --output data/processed/player_game_event_diagnostics.json
       - name: Upload player-game dataset and quality report
         if: always()
         uses: actions/upload-artifact@v4
@@ -42,6 +45,6 @@ jobs:
           name: nhl-player-games-${{ github.run_id }}
           path: |
             data/processed/player_games.csv
-            data/processed/player_games_quality.json
+            data/processed/player_games_quality.json\n            data/processed/player_game_event_diagnostics.json
           if-no-files-found: warn
           retention-days: 90
