@@ -61,7 +61,6 @@ def test_audit_rejects_game_missing_away_team(tmp_path):
 
 @pytest.mark.parametrize("overrides, message", [
     ({"points": "9"}, "points must equal"),
-    ({"goals": "5", "points": "7"}, "goals cannot exceed"),
     ({"shots_on_goal": "-1"}, "non-negative whole number"),
     ({"save_pctg": "1.5"}, "between 0 and 1"),
     ({"toi": "not-time"}, "toi must use"),
@@ -74,6 +73,43 @@ def test_audit_rejects_invalid_stat_values(tmp_path, overrides, message):
     assert report["passed"] is False
     assert any(message in error for error in report["errors"])
 
+
+
+def test_audit_warns_for_source_goalie_reconciliation_difference_when_save_pctg_matches(tmp_path):
+    path = tmp_path / "players.csv"
+    goalie = _row(
+        position_group="goalies", played="true", toi="60:00",
+        goals="", assists="", points="", shots_on_goal="", hits="",
+        blocked_shots="", plus_minus="", saves="27", saves_method="source",
+        shots_against="29", goals_against="3", save_pctg="0.931034",
+    )
+    _write(path, [goalie, _row(team_side="away", team_abbrev="NJD", player_id="8470002")])
+    report = audit_player_games(path)
+    assert report["passed"] is True
+    assert any("source goalie stats do not reconcile" in warning for warning in report["warnings"])
+
+
+def test_audit_warns_when_goals_exceed_shots_on_goal(tmp_path):
+    path = tmp_path / "players.csv"
+    skater = _row(goals="1", assists="0", points="1", shots_on_goal="0")
+    _write(path, [skater, _row(team_side="away", team_abbrev="NJD", player_id="8470002")])
+    report = audit_player_games(path)
+    assert report["passed"] is True
+    assert any("goals (1) exceed shots_on_goal (0)" in warning for warning in report["warnings"])
+
+
+def test_audit_rejects_source_goalie_save_pctg_mismatch(tmp_path):
+    path = tmp_path / "players.csv"
+    goalie = _row(
+        position_group="goalies", played="true", toi="60:00",
+        goals="", assists="", points="", shots_on_goal="", hits="",
+        blocked_shots="", plus_minus="", saves="27", saves_method="source",
+        shots_against="29", goals_against="3", save_pctg="0.900000",
+    )
+    _write(path, [goalie, _row(team_side="away", team_abbrev="NJD", player_id="8470002")])
+    report = audit_player_games(path)
+    assert report["passed"] is False
+    assert any("save_pctg must agree with saves / shots_against" in error for error in report["errors"])
 
 def test_audit_rejects_missing_required_column(tmp_path):
     path = tmp_path / "players.csv"
@@ -108,4 +144,4 @@ def test_audit_rejects_inconsistent_goalie_saves(tmp_path):
     _write(path, [goalie, _row(team_side="away", team_abbrev="NJD", player_id="8470002")])
     report = audit_player_games(path)
     assert report["passed"] is False
-    assert any("saves must equal shots_against - goals_against" in error for error in report["errors"])
+    assert any("derived saves must equal shots_against - goals_against" in error for error in report["errors"])
