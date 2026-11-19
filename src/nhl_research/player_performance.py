@@ -16,6 +16,10 @@ from typing import Any
 SKATER_STATS = ("goals", "assists", "points", "shots_on_goal", "hits", "blocked_shots", "plus_minus")
 GOALIE_STATS = ("saves", "shots_against", "goals_against")
 WINDOWS = (5, 10, 20)
+# Minimum observed games before a recent-window rate is marked sample-eligible.
+# These are reporting safeguards, not statistically validated cutoffs.
+MIN_WINDOW_SAMPLES = {5: 4, 10: 8, 20: 16}
+MIN_OPPONENT_GAMES = 5
 THRESHOLDS = {"goals": 1, "points": 1, "shots_on_goal": 2, "hits": 2, "blocked_shots": 1, "saves": 25}
 REQUIRED = {
     "game_id", "game_date", "season", "game_type", "team_side", "team_abbrev",
@@ -142,6 +146,36 @@ def _summary(rows: list[dict[str, Any]], group: str) -> dict[str, Any]:
     return result
 
 
+def _consistency_rows(player_rows: list[dict[str, Any]], identity: dict[str, Any], group: str) -> list[dict[str, Any]]:
+    """Return long-form recent-window variability and hit-rate diagnostics."""
+    records: list[dict[str, Any]] = []
+    for window in WINDOWS:
+        selected = player_rows[-window:]
+        for stat in _stat_fields(group):
+            values = [row["stats"].get(stat) for row in selected if row["stats"].get(stat) is not None]
+            count = len(values)
+            minimum = MIN_WINDOW_SAMPLES[window]
+            threshold = THRESHOLDS.get(stat)
+            hit_count = sum(value >= threshold for value in values) if threshold is not None else None
+            if count < minimum:
+                sample_status = "INSUFFICIENT_SAMPLE"
+            elif count < window:
+                sample_status = "PARTIAL_WINDOW"
+            else:
+                sample_status = "FULL_WINDOW"
+            mean = sum(values) / count if count else None
+            records.append({
+                **identity, "window_games_requested": window, "games_in_window": len(selected),
+                "stat": stat, "stat_games": count, "minimum_stat_games": minimum,
+                "sample_status": sample_status, "avg_value": mean,
+                "population_stddev": math.sqrt(sum((value - mean) ** 2 for value in values) / count) if count else None,
+                "threshold": threshold, "threshold_hit_count": hit_count,
+                "threshold_hit_rate": hit_count / count if count and threshold is not None else None,
+                "first_game_date": selected[0]["game_date"], "last_game_date": selected[-1]["game_date"],
+            })
+    return records
+
+
 def _identity(rows: list[dict[str, Any]]) -> dict[str, Any]:
     latest = rows[-1]
     return {
@@ -168,7 +202,7 @@ def build_performance_reports(
     for row in rows:
         grouped[(row["player_id"], row["season"], row["game_type"])].append(row)
 
-    profiles, recent, venues, opponents = [], [], [], []
+    profiles, recent, venues, opponents, consistency = [], [], [], [], []
     for key in sorted(grouped):
         player_rows = grouped[key]
         group = player_rows[0]["position_group"]
@@ -178,6 +212,7 @@ def build_performance_reports(
             "first_game_date": player_rows[0]["game_date"],
             "last_game_date": player_rows[-1]["game_date"], **_summary(player_rows, group),
         })
+        consistency.extend(_consistency_rows(player_rows, identity, group))
         for window in WINDOWS:
             selected = player_rows[-window:]
             recent.append({
@@ -201,6 +236,8 @@ def build_performance_reports(
         for opponent, selected in sorted(by_opponent.items()):
             opponents.append({
                 **identity, "opponent_abbrev": opponent, "games_played": len(selected),
+                "minimum_games_for_sample": MIN_OPPONENT_GAMES,
+                "sample_status": "ELIGIBLE_FOR_COMPARISON" if len(selected) >= MIN_OPPONENT_GAMES else "INSUFFICIENT_SAMPLE",
                 "first_game_date": selected[0]["game_date"], "last_game_date": selected[-1]["game_date"],
                 **_summary(selected, group),
             })
@@ -210,6 +247,7 @@ def build_performance_reports(
     outputs = {
         "player_profiles.csv": profiles, "recent_form.csv": recent,
         "venue_splits.csv": venues, "opponent_splits.csv": opponents,
+        "player_consistency.csv": consistency,
     }
     for filename, records in outputs.items():
         fieldnames = list(dict.fromkeys(field for record in records for field in record)) or ["player_id"]
@@ -232,6 +270,10 @@ def build_performance_reports(
         "games_with_opponent_mapping": games_with_opponent_mapping,
         "games_without_opponent_mapping": games_without_opponent_mapping,
         "opponent_split_rows": len(opponents),
+        "player_consistency_rows": len(consistency),
+        "minimum_window_samples": MIN_WINDOW_SAMPLES,
+        "minimum_opponent_games": MIN_OPPONENT_GAMES,
+        "consistency_note": "Population standard deviation and observed threshold hit rates are descriptive. Sample-status cutoffs are reporting safeguards, not validated predictive thresholds.",
         "thresholds": THRESHOLDS,
         "threshold_note": "Descriptive checkpoints only; not sportsbook lines or betting recommendations.",
         "limitations": [
@@ -240,6 +282,9 @@ def build_performance_reports(
             "Missing values remain missing and are excluded from the relevant statistic denominator.",
             "Recent windows count each player's most recent games played, not calendar days or team games missed.",
             "Opponent splits are inferred only when exactly two distinct team abbreviations are present among played-player rows for a game; games without a safe mapping are excluded from opponent splits.",
+            "Opponent rows below the minimum of five games are retained but marked INSUFFICIENT_SAMPLE; this is a descriptive screening flag, not proof of reliability.",
+            "Player consistency reports use last-5/10/20 played games, exclude missing stat values, and label sample coverage against documented minimum counts.",
+            "Population standard deviation describes observed variability; it is not a forecast or probability interval.",
             "Goalie save percentage is weighted as total saves divided by total shots against.",
         ],
         "betting_status": "NO_BET",
@@ -251,6 +296,7 @@ def build_performance_reports(
         "played_player_game_rows": len(rows), "unique_player_season_groups": len(grouped),
         "player_profiles": len(profiles), "recent_form_rows": len(recent),
         "venue_split_rows": len(venues), "opponent_split_rows": len(opponents),
+        "player_consistency_rows": len(consistency),
     }
 
 
