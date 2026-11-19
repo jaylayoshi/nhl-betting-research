@@ -4,7 +4,7 @@ from nhl_research.nhl_api import (
     NHLResponseError,
     _validate_boxscore,
     _validate_game_collection,
-    fetch_boxscore,
+    fetch_boxscore,\n    fetch_play_by_play,\n    _validate_play_by_play,
     fetch_schedule,
     fetch_scoreboard,
 )
@@ -141,3 +141,49 @@ def test_fetch_boxscore_uses_game_id_and_validates(monkeypatch):
 def test_fetch_boxscore_rejects_invalid_game_id():
     with pytest.raises(ValueError):
         fetch_boxscore(0)
+
+
+
+def test_play_by_play_validation_accepts_goal_events():
+    payload = {
+        "id": 2024020001,
+        "plays": [{
+            "eventId": 1,
+            "typeDescKey": "goal",
+            "timeInPeriod": "12:34",
+            "details": {"scoringPlayerId": 8470001, "emptyNet": True},
+        }],
+    }
+    _validate_play_by_play(payload, 2024020001)
+
+
+@pytest.mark.parametrize("payload", [
+    {},
+    {"id": 2024020002, "plays": []},
+    {"id": 2024020001, "plays": {}},
+    {"id": 2024020001, "plays": ["not-an-event"]},
+    {"id": 2024020001, "plays": [{"typeDescKey": "goal", "details": []}]},
+])
+def test_play_by_play_validation_rejects_unexpected_shapes(payload):
+    with pytest.raises(NHLResponseError):
+        _validate_play_by_play(payload, 2024020001)
+
+
+def test_fetch_play_by_play_uses_game_id_and_validates(monkeypatch):
+    from nhl_research import nhl_api
+
+    payload = {"id": 2024020001, "plays": []}
+    monkeypatch.setattr(
+        nhl_api,
+        "fetch_json",
+        lambda url: (payload, "2026-11-19T12:00:00+00:00"),
+    )
+    result, retrieved_at, url = fetch_play_by_play(2024020001)
+    assert result == payload
+    assert retrieved_at == "2026-11-19T12:00:00+00:00"
+    assert url.endswith("/gamecenter/2024020001/play-by-play")
+
+
+def test_fetch_play_by_play_rejects_invalid_game_id():
+    with pytest.raises(ValueError):
+        fetch_play_by_play(-1)
