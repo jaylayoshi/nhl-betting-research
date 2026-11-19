@@ -51,7 +51,7 @@ def _toi_seconds(value: str, row_number: int) -> int | None:
     raise ValueError(f"Row {row_number}: invalid toi {value!r}.")
 
 
-def _load_games(csv_path: str | Path) -> list[dict[str, Any]]:
+def _load_games(csv_path: str | Path, game_type_filter: int | None = 2) -> list[dict[str, Any]]:
     path = Path(csv_path)
     if not path.is_file():
         raise FileNotFoundError(f"Player-game CSV not found: {path}")
@@ -75,6 +75,8 @@ def _load_games(csv_path: str | Path) -> list[dict[str, Any]]:
                 player_id, game_id = int(source["player_id"]), int(source["game_id"])
             except (TypeError, ValueError) as exc:
                 raise ValueError(f"Row {row_number}: invalid date or identifier.") from exc
+            if game_type_filter is not None and game_type != game_type_filter:
+                continue
             group = source["position_group"].strip()
             if group not in {"forwards", "defense", "goalies"}:
                 raise ValueError(f"Row {row_number}: invalid position_group {group!r}.")
@@ -132,8 +134,15 @@ def _identity(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def build_performance_reports(input_csv: str | Path, output_dir: str | Path) -> dict[str, Any]:
-    rows = _load_games(input_csv)
+def build_performance_reports(
+    input_csv: str | Path, output_dir: str | Path, game_type: int | None = 2
+) -> dict[str, Any]:
+    """Build descriptive reports for one game type (regular season by default).
+
+    Pass game_type=None to include every game type, or an explicit NHL game type
+    integer to create a separate report for that competition.
+    """
+    rows = _load_games(input_csv, game_type_filter=game_type)
     if not rows:
         raise ValueError("No played player-game rows are available for performance analysis.")
     rows.sort(key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
@@ -180,7 +189,9 @@ def build_performance_reports(input_csv: str | Path, output_dir: str | Path) -> 
             writer.writerows(records)
 
     metadata = {
-        "input_csv": str(input_csv), "played_player_game_rows": len(rows),
+        "input_csv": str(input_csv), "game_type_filter": game_type,
+        "game_type_label": ({1: "preseason", 2: "regular_season", 3: "playoffs"}.get(game_type, "all_game_types" if game_type is None else "other_competition")),
+        "played_player_game_rows": len(rows),
         "unique_player_season_groups": len(grouped), "recent_windows": list(WINDOWS),
         "thresholds": THRESHOLDS,
         "threshold_note": "Descriptive checkpoints only; not sportsbook lines or betting recommendations.",
@@ -206,8 +217,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build descriptive NHL player performance reports.")
     parser.add_argument("--input", default="data/processed/player_games.csv")
     parser.add_argument("--output-dir", default="data/processed/performance")
+    parser.add_argument(
+        "--game-type", default="2",
+        help="NHL game type to include (default: 2, regular season); use 'all' to include every type.",
+    )
     args = parser.parse_args()
-    result = build_performance_reports(args.input, args.output_dir)
+    try:
+        game_type = None if args.game_type.strip().lower() == "all" else int(args.game_type)
+    except ValueError:
+        parser.error("--game-type must be an integer or 'all'.")
+    result = build_performance_reports(args.input, args.output_dir, game_type=game_type)
     print("Player performance reports complete.")
     for key, value in result.items():
         print(f"{key}: {value}")
