@@ -28,9 +28,13 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Export player-game dataset
+        id: export
         run: python -m nhl_research.player_games --archive-dir archive/raw --output data/processed/player_games.csv
       - name: Audit player-game dataset
         run: python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
+      - name: Diagnose player-game audit failures
+        if: always() && steps.export.outcome == 'success'
+        run: python -m nhl_research.diagnose_player_games --input data/processed/player_games.csv
       - name: Upload player-game dataset and quality report
         if: always()
         uses: actions/upload-artifact@v4
