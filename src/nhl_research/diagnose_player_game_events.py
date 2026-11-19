@@ -126,6 +126,33 @@ def main() -> int:
     print(f"goal_events_returned: {sum(g['goal_event_count'] for g in report['games'])}")
     print(f"output: {output}")
     print("No source statistics or quality rules were changed.")
+    print("MATCHED GOAL EVENTS BEGIN")
+    for game in report["games"]:
+        for affected_row in game["affected_player_rows"]:
+            player_id = affected_row["player_id"]
+            group = affected_row["position_group"]
+            matched = []
+            for event in game["goal_events"]:
+                details = event.get("details") or {}
+                if group == "goalies":
+                    is_match = details.get("goalieInNetId") == player_id
+                else:
+                    is_match = details.get("scoringPlayerId") == player_id
+                if is_match:
+                    matched.append({
+                        "event_id": event.get("event_id"),
+                        "period": event.get("period_descriptor"),
+                        "time": event.get("time_in_period"),
+                        "situation_code": event.get("situation_code"),
+                        "details": details,
+                    })
+            print(json.dumps({
+                "game_id": game["game_id"],
+                "game_date": game["game_date"],
+                "affected_player": affected_row,
+                "matched_goal_events": matched,
+            }, ensure_ascii=False, sort_keys=True))
+    print("MATCHED GOAL EVENTS END")
     return 0
 
 
