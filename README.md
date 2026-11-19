@@ -87,7 +87,10 @@ Initial foundation phase. No predictive model has been validated and no betting 
 ## Player performance reports
 
 The manual **Build NHL player performance reports** workflow rebuilds and audits the
-player-game CSV before producing descriptive outputs:
+player-game CSV before producing descriptive outputs. By default, it includes only
+NHL regular-season games (`game_type=2`); preseason, playoffs, and international or
+special competitions remain separate. The CLI accepts `--game-type 1`, `2`, or `3`
+for a specific competition type, and `--game-type all` for an explicitly mixed report:
 
 - `player_profiles.csv`: season/game-type totals, per-game averages, games with each
   available statistic, and descriptive threshold hit rates.
