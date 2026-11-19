@@ -96,6 +96,8 @@ for a specific competition type, and `--game-type all` for an explicitly mixed r
   available statistic, and descriptive threshold hit rates.
 - `recent_form.csv`: each player's last 5, 10, and 20 games played.
 - `venue_splits.csv`: home and away performance summaries.
+- `opponent_splits.csv`: player performance against each opponent, inferred only when
+  exactly two team abbreviations are present for the game.
 - `performance_report.json`: run metadata, coverage counts, limitations, and the
   explicit `NO_BET` status.
 
