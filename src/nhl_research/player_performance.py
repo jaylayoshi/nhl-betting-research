@@ -93,6 +93,24 @@ def _load_games(csv_path: str | Path, game_type_filter: int | None = 2) -> list[
                 "team_abbrev": source["team_abbrev"].strip(), "player_id": player_id,
                 "player_name": source["player_name"].strip(), "position_group": group, "stats": stats,
             })
+    # Infer each player's opponent from the two team abbreviations represented in
+    # that game's played-player rows. Games without exactly two teams are retained
+    # for other reports but excluded from opponent splits and counted in metadata.
+    teams_by_game: dict[int, set[str]] = defaultdict(set)
+    for row in rows:
+        if row["team_abbrev"]:
+            teams_by_game[row["game_id"]].add(row["team_abbrev"])
+    for row in rows:
+        teams = teams_by_game[row["game_id"]]
+        if len(teams) == 2 and row["team_abbrev"] in teams:
+            row["opponent_abbrev"] = next(team for team in teams if team != row["team_abbrev"])
+        elif len(teams) > 2:
+            raise ValueError(
+                f"Game {row['game_id']} has {len(teams)} distinct team abbreviations; "
+                "cannot safely infer opponent."
+            )
+        else:
+            row["opponent_abbrev"] = None
     return rows
 
 
@@ -150,7 +168,7 @@ def build_performance_reports(
     for row in rows:
         grouped[(row["player_id"], row["season"], row["game_type"])].append(row)
 
-    profiles, recent, venues = [], [], []
+    profiles, recent, venues, opponents = [], [], [], []
     for key in sorted(grouped):
         player_rows = grouped[key]
         group = player_rows[0]["position_group"]
@@ -175,11 +193,23 @@ def build_performance_reports(
                     "first_game_date": selected[0]["game_date"], "last_game_date": selected[-1]["game_date"],
                     **_summary(selected, group),
                 })
+        by_opponent: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for row in player_rows:
+            opponent = row.get("opponent_abbrev")
+            if opponent:
+                by_opponent[opponent].append(row)
+        for opponent, selected in sorted(by_opponent.items()):
+            opponents.append({
+                **identity, "opponent_abbrev": opponent, "games_played": len(selected),
+                "first_game_date": selected[0]["game_date"], "last_game_date": selected[-1]["game_date"],
+                **_summary(selected, group),
+            })
 
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     outputs = {
-        "player_profiles.csv": profiles, "recent_form.csv": recent, "venue_splits.csv": venues,
+        "player_profiles.csv": profiles, "recent_form.csv": recent,
+        "venue_splits.csv": venues, "opponent_splits.csv": opponents,
     }
     for filename, records in outputs.items():
         fieldnames = list(dict.fromkeys(field for record in records for field in record)) or ["player_id"]
@@ -188,11 +218,20 @@ def build_performance_reports(
             writer.writeheader()
             writer.writerows(records)
 
+    games_with_opponent_mapping = len({
+        row["game_id"] for row in rows if row.get("opponent_abbrev")
+    })
+    games_without_opponent_mapping = len({
+        row["game_id"] for row in rows if not row.get("opponent_abbrev")
+    })
     metadata = {
         "input_csv": str(input_csv), "game_type_filter": game_type,
         "game_type_label": ({1: "preseason", 2: "regular_season", 3: "playoffs"}.get(game_type, "all_game_types" if game_type is None else "other_competition")),
         "played_player_game_rows": len(rows),
         "unique_player_season_groups": len(grouped), "recent_windows": list(WINDOWS),
+        "games_with_opponent_mapping": games_with_opponent_mapping,
+        "games_without_opponent_mapping": games_without_opponent_mapping,
+        "opponent_split_rows": len(opponents),
         "thresholds": THRESHOLDS,
         "threshold_note": "Descriptive checkpoints only; not sportsbook lines or betting recommendations.",
         "limitations": [
@@ -200,6 +239,7 @@ def build_performance_reports(
             "Historical archive coverage is limited and may not represent a full season.",
             "Missing values remain missing and are excluded from the relevant statistic denominator.",
             "Recent windows count each player's most recent games played, not calendar days or team games missed.",
+            "Opponent splits are inferred only when exactly two distinct team abbreviations are present among played-player rows for a game; games without a safe mapping are excluded from opponent splits.",
             "Goalie save percentage is weighted as total saves divided by total shots against.",
         ],
         "betting_status": "NO_BET",
@@ -209,7 +249,8 @@ def build_performance_reports(
     )
     return {
         "played_player_game_rows": len(rows), "unique_player_season_groups": len(grouped),
-        "player_profiles": len(profiles), "recent_form_rows": len(recent), "venue_split_rows": len(venues),
+        "player_profiles": len(profiles), "recent_form_rows": len(recent),
+        "venue_split_rows": len(venues), "opponent_split_rows": len(opponents),
     }
 
 
