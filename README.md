@@ -97,7 +97,13 @@ for a specific competition type, and `--game-type all` for an explicitly mixed r
 - `recent_form.csv`: each player's last 5, 10, and 20 games played.
 - `venue_splits.csv`: home and away performance summaries.
 - `opponent_splits.csv`: player performance against each opponent, inferred only when
-  exactly two team abbreviations are present for the game.
+  exactly two team abbreviations are present for the game. Rows with fewer than five
+  meetings are retained but marked `INSUFFICIENT_SAMPLE`.
+- `player_consistency.csv`: long-form last-5/10/20-game diagnostics by player and
+  applicable stat, including observed sample count, mean, population standard
+  deviation, threshold hit count/rate where a threshold exists, and sample status.
+  Minimum stat samples are 4/5, 8/10, and 16/20 respectively; incomplete or smaller
+  samples are explicitly flagged.
 - `performance_report.json`: run metadata, coverage counts, limitations, and the
   explicit `NO_BET` status.
 
@@ -108,6 +114,9 @@ from that statistic's denominator rather than treated as zero. Goalie save perce
 is calculated as total saves divided by total shots against.
 
 Recent windows count each player's most recent games played. They are not calendar-day
-windows. These reports describe observed post-game boxscores and do not establish
-pregame predictive value. The current historical sample is limited; model building,
-betting decisions, and parlays remain disabled pending broader data and validation.
+windows. Population standard deviation is a descriptive variability measure, not a
+forecast or probability interval. Sample-status cutoffs are transparent screening
+rules, not statistically validated predictive thresholds. These reports describe
+observed post-game boxscores and do not establish pregame predictive value. The
+current historical sample is limited; model building, betting decisions, and parlays
+remain disabled pending broader data and validation.
