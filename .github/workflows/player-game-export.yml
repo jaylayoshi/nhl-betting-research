@@ -45,6 +45,7 @@ jobs:
           name: nhl-player-games-${{ github.run_id }}
           path: |
             data/processed/player_games.csv
-            data/processed/player_games_quality.json\n            data/processed/player_game_event_diagnostics.json
+            data/processed/player_games_quality.json
+            data/processed/player_game_event_diagnostics.json
           if-no-files-found: warn
           retention-days: 90
