@@ -4,7 +4,9 @@ from nhl_research.nhl_api import (
     NHLResponseError,
     _validate_boxscore,
     _validate_game_collection,
-    fetch_boxscore,\n    fetch_play_by_play,\n    _validate_play_by_play,
+    fetch_boxscore,
+    fetch_play_by_play,
+    _validate_play_by_play,
     fetch_schedule,
     fetch_scoreboard,
 )
