@@ -32,7 +32,7 @@ jobs:
       - name: Audit player-game dataset
         run: python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
       - name: Build player performance reports
-        run: python -m nhl_research.player_performance --input data/processed/player_games.csv --output-dir data/processed/performance
+        run: python -m nhl_research.player_performance --input data/processed/player_games.csv --output-dir data/processed/performance --game-type 2
       - name: Upload performance reports
         uses: actions/upload-artifact@v4
         with:
