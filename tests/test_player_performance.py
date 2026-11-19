@@ -183,7 +183,7 @@ def test_builds_opponent_splits_from_both_teams_in_each_game(tmp_path):
     _write(source, rows)
     out = tmp_path / "reports"
     result = build_performance_reports(source, out)
-    assert result["opponent_split_rows"] == 2
+    assert result["opponent_split_rows"] == 4
     splits = _read(out / "opponent_splits.csv")
     bos_vs_nyr = next(row for row in splits if row["player_id"] == "8470001" and row["opponent_abbrev"] == "NYR")
     assert bos_vs_nyr["games_played"] == "1"
