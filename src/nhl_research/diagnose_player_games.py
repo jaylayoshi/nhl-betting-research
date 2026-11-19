@@ -1,4 +1,4 @@
-""""Print source-level details for the player-game audit's two consistency checks."""
+"""Print source-level details for the player-game audit consistency checks."""
 from __future__ import annotations
 
 import argparse
