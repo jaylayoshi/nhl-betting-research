@@ -113,6 +113,38 @@ def fetch_scoreboard(date: str = "now") -> tuple[dict[str, Any], str, str]:
     return payload, retrieved_at, url
 
 
+def _validate_play_by_play(payload: dict[str, Any], game_id: int) -> None:
+    """Validate the minimum structure needed for read-only event diagnostics."""
+    if not isinstance(payload, dict):
+        raise NHLResponseError("Play-by-play response did not return an object.")
+    if payload.get("id") != game_id:
+        raise NHLResponseError("Play-by-play response game ID does not match the requested game.")
+    plays = payload.get("plays")
+    if not isinstance(plays, list):
+        raise NHLResponseError("Play-by-play response is missing a plays array.")
+    for index, play in enumerate(plays):
+        if not isinstance(play, dict):
+            raise NHLResponseError(f"Play-by-play event at index {index} is not an object.")
+        if not isinstance(play.get("typeDescKey"), str):
+            raise NHLResponseError(
+                f"Play-by-play event at index {index} is missing typeDescKey."
+            )
+        if "details" in play and not isinstance(play["details"], dict):
+            raise NHLResponseError(
+                f"Play-by-play event at index {index} has invalid details."
+            )
+
+
+def fetch_play_by_play(game_id: int) -> tuple[dict[str, Any], str, str]:
+    """Fetch and validate one game's NHL play-by-play event feed."""
+    if isinstance(game_id, bool) or not isinstance(game_id, int) or game_id <= 0:
+        raise ValueError("game_id must be a positive integer.")
+    url = f"{BASE_URL}/gamecenter/{game_id}/play-by-play"
+    payload, retrieved_at = fetch_json(url)
+    _validate_play_by_play(payload, game_id)
+    return payload, retrieved_at, url
+
+
 def fetch_boxscore(game_id: int) -> tuple[dict[str, Any], str, str]:
     """Fetch and validate one completed or in-progress NHL game boxscore."""
     if isinstance(game_id, bool) or not isinstance(game_id, int) or game_id <= 0:
