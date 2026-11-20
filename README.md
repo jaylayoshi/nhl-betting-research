@@ -191,3 +191,29 @@ skipped folds and temporal variation rather than hiding them. Pooled out-of-fold
 metrics are accompanied by fold-level results and are not a substitute for
 probability calibration, market comparison, or genuinely archived pregame data.
 The workflow remains `NO_BET`.
+
+
+## Forward-only probability calibration
+
+The performance workflow now evaluates first-pass Platt calibration using the
+walk-forward out-of-fold predictions:
+
+- `calibrated_predictions.csv`: raw and calibrated probabilities for skater
+  shots-on-goal targets, with the calibration training-fold history recorded.
+  Goalie saves are retained as raw monitoring-only predictions.
+- `calibration_report.json`: per-fold raw-versus-calibrated Brier score and
+  log loss, a prior out-of-fold prevalence benchmark, reliability bins, and
+  expected calibration error.
+
+For each test fold, the calibrator is fitted only on out-of-fold predictions
+and outcomes from strictly earlier folds. The first fold is a seed period and
+is excluded from calibrated evaluation. Calibration training requires at least
+the existing minimum training-row count and minimum examples from each class.
+Only the three skater SOG targets are calibrated; goalie-save calibration is
+deferred because the current walk-forward results did not consistently beat
+the prevalence benchmark.
+
+Calibration is a separate evaluation layer, not a claim of predictive edge.
+Reliability statistics are sample-dependent, and no sportsbook odds, closing
+line value, expected value, or true historical pregame lineup/injury/market
+snapshots are available. The workflow remains `NO_BET`.
