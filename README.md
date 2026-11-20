@@ -253,3 +253,39 @@ This phase currently validates market prices only. It does not yet join live
 model probabilities to upcoming events, calculate expected value, or qualify
 bets. Those steps require eligible timestamp-aligned model predictions and
 market observations. The system remains `NO_BET`.
+
+
+## Phase 3.4B: timestamp-safe model-versus-market evaluation
+
+The workflow now runs `market_evaluation.py` after auditing sportsbook prices.
+It compares prospective skater shots-on-goal probabilities with exact matching
+market observations and writes:
+
+- `market_model_comparisons.csv`: model probability for the offered side,
+  raw and no-vig market probabilities, probability edge, decimal odds, and
+  expected value per one unit staked.
+- `market_model_comparison_report.json`: exact-match coverage, timing
+  exclusions, unsupported markets/lines, and explicit `NO_BET` status.
+
+Prospective model records belong in `data/market/pregame_model_predictions.csv`.
+The required columns are
+`prediction_available_at_utc,event_start_utc,model_version,game_id,game_date,player_id,player_name,target_label,model_probability`.
+The repository includes an empty header-only template. Do not populate it with
+retrospective walk-forward predictions: those records are not proof that a
+probability was available before a historical odds observation.
+
+The first supported exact mappings are OVER 1.5 to `sog_2plus`, OVER 2.5 to
+`sog_3plus`, and OVER 3.5 to `sog_4plus`. UNDER probabilities are the
+complement of the corresponding over probability. Other lines and all goalie
+markets are excluded rather than approximated. A prediction is eligible only
+when its UTC availability timestamp is no later than the odds observation and
+its event-start timestamp matches exactly.
+
+Expected value is calculated as
+`model_probability_for_offered_side * decimal_odds - 1`. It is a research
+estimate, not a qualified wager. Positive values do not trigger a bet. The
+current model pipeline still produces historical validation predictions, not
+a live upcoming-game forecast feed, and the market/prediction ledgers begin
+empty. Therefore the initial expected result is `NO_ELIGIBLE_COMPARISONS`.
+Closing-line value is not calculated because closing observations are not
+explicitly identified. Status remains `NO_BET`.
