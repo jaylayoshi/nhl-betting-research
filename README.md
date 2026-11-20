@@ -289,3 +289,28 @@ a live upcoming-game forecast feed, and the market/prediction ledgers begin
 empty. Therefore the initial expected result is `NO_ELIGIBLE_COMPARISONS`.
 Closing-line value is not calculated because closing observations are not
 explicitly identified. Status remains `NO_BET`.
+
+
+## Phase 3.5A: prospective player-slate intake and audit
+
+The performance workflow now validates the timestamped player-slate intake file
+`data/market/pregame_player_slate.csv` and uploads:
+
+- `pregame_player_slate_audited.csv`: accepted player/event observations.
+- `pregame_player_slate_report.json`: status counts, confirmed skater candidate
+  count, observation coverage, and limitations.
+
+Each row must include UTC observation and event-start timestamps, exact NHL
+game/player IDs, game date, team/opponent, position group, participation status,
+source URL, and source record ID. Duplicate player/game rows, invalid identities,
+unsupported statuses, non-UTC timestamps, and observations at or after event start
+are rejected. Supported participation states are `CONFIRMED`, `EXPECTED`,
+`QUESTIONABLE`, and `OUT`. Only explicitly `CONFIRMED` skaters are counted as
+potential SOG candidates; this is not a projection or a betting signal.
+
+The file begins as an empty header-only template. Do not infer an upcoming lineup
+from historical boxscores, and do not label a player confirmed unless the cited
+source explicitly supports that status. This phase audits supplied observations;
+it does not yet collect lineups, build future-game features, or generate
+probabilities. Source reliability and actual model-generation availability still
+require separate controls. Status remains `NO_BET`.
