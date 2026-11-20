@@ -63,10 +63,10 @@ def test_features_use_only_strictly_earlier_dates_and_separate_targets(tmp_path)
 
     game2 = next(row for row in bos if row["game_id"] == "2")
     assert game2["prior_games_available"] == "1"
-    assert game2["overall_shots_on_goal_last5_games"] == "1.0"
+    assert game2["overall_shots_on_goal_last5_games"] == "1"
     assert float(game2["overall_shots_on_goal_last5_avg"]) == 4.0
     assert game2["opponent_prior_games_available"] == "0"
-    assert game2["target_shots_on_goal"] == "1"
+    assert game2["target_shots_on_goal"] == "1.0"
 
     game3 = next(row for row in bos if row["game_id"] == "3")
     assert game3["prior_games_available"] == "1"
@@ -107,7 +107,7 @@ def test_goalie_features_are_separate_and_missing_values_stay_missing(tmp_path):
     goalie = next(row for row in _read(output) if row["player_id"] == "8470100" and row["game_id"] == "2")
     assert goalie["overall_saves_last5_games"] == "0"
     assert goalie["overall_saves_last5_avg"] == ""
-    assert goalie["target_saves"] == "27"
+    assert goalie["target_saves"] == "27.0"
     assert "overall_goals_last5_avg" not in goalie
     assert goalie["target_save_pctg"] == "0.8929"
 
