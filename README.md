@@ -4,7 +4,7 @@ An auditable research and model-validation platform for NHL markets. The system 
 
 ## Current phase
 
-**Phase 2: descriptive player performance analysis.** The data foundation and quality gates are in place, and the system now builds season profiles, last-5/10/20 form, venue splits, and descriptive threshold hit rates. No betting recommendations are produced. Market evaluation and parlays remain disabled until broader historical coverage, model calibration, and out-of-sample validation have been demonstrated.
+**Phase 2: descriptive analysis and leakage-safe feature engineering.** The data foundation and quality gates are in place. The system builds season profiles, last-5/10/20 form, venue and opponent splits, player consistency diagnostics, and historical pregame features built only from strictly earlier game dates. These features are not predictions. No betting recommendations are produced. Market evaluation and parlays remain disabled until broader historical coverage, model calibration, and out-of-sample validation have been demonstrated.
 
 ## Non-negotiable safeguards
 
@@ -120,3 +120,27 @@ rules, not statistically validated predictive thresholds. These reports describe
 observed post-game boxscores and do not establish pregame predictive value. The
 current historical sample is limited; model building, betting decisions, and parlays
 remain disabled pending broader data and validation.
+
+
+## Historical pregame feature dataset
+
+The **Build NHL player performance reports** workflow also creates:
+
+- `pregame_features.csv`: one row per played player-game, with lagged overall,
+  opponent-specific, and venue-specific rolling features for the last 5, 10, and
+  20 prior games. Skater and goalie statistics remain separate.
+- `pregame_features_report.json`: feature coverage, configuration, limitations,
+  and explicit leakage controls.
+
+Leakage controls are deliberately conservative: features use only games with a
+strictly earlier `game_date`, all same-date games are excluded from one another's
+history, and history is isolated by player, season, and game type. Current-game
+boxscore values are written only as `target_*` labels and are never used as
+features. Missing observations remain missing and are excluded from denominators.
+Opponent and venue histories include only earlier games against the same opponent
+or at the same venue.
+
+This is a historical training/evaluation dataset, not a live pregame feed. Historical
+boxscores do not provide historical pregame lineup, injury, odds, or market snapshots.
+The feature build does not estimate probabilities or authorize betting; status remains
+`NO_BET`.
