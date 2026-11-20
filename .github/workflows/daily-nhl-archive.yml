@@ -102,6 +102,29 @@ jobs:
           PYTHONPATH: src
         run: |
           python -m nhl_research.player_games --archive-dir archive/raw --output data/processed/player_games.csv
+      - name: Audit historical player-game dataset
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
+
+      - name: Build historical leakage-safe pregame features
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.pregame_features --input data/processed/player_games.csv --output data/processed/pregame_features.csv --metadata data/processed/pregame_features_report.json --game-type 2
+
+      - name: Audit historical pregame feature dataset
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.pregame_quality --input data/processed/pregame_features.csv --source data/processed/player_games.csv --metadata data/processed/pregame_features_report.json --report data/processed/pregame_features_quality.json
+
+      - name: Build historical prediction outcome labels
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prediction_targets --input data/processed/pregame_features.csv --output data/processed/prediction_targets.csv --metadata data/processed/prediction_targets_report.json
 
       - name: Build prospective leakage-safe player features
         env:
@@ -120,6 +143,12 @@ jobs:
           PYTHONPATH: src
         run: |
           python -m nhl_research.prospective_model_compatibility --features data/processed/prospective_player_features.csv --report data/processed/prospective_model_compatibility_report.json
+
+      - name: Fit date-scoped prospective SOG models and generate predictions
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prospective_model --historical-features data/processed/pregame_features.csv --historical-targets data/processed/prediction_targets.csv --prospective-features data/processed/prospective_player_features.csv --predictions data/processed/prospective_model_predictions.csv --model-dir data/processed/prospective_models --report data/processed/prospective_model_report.json --compatibility-report data/processed/prospective_model_compatibility_report.json
 
       - name: Commit permanent raw snapshot archive
         run: |
@@ -145,10 +174,19 @@ jobs:
             data/processed/pregame_player_slate_report.json
             data/processed/player_slate_reconciliation.csv
             data/processed/player_slate_reconciliation_report.json
+            data/processed/player_games_quality.json
+            data/processed/pregame_features.csv
+            data/processed/pregame_features_report.json
+            data/processed/pregame_features_quality.json
+            data/processed/prediction_targets.csv
+            data/processed/prediction_targets_report.json
             data/processed/prospective_player_features.csv
             data/processed/prospective_player_features_report.json
             data/processed/prospective_player_features_quality.json
             data/processed/prospective_model_compatibility_report.json
+            data/processed/prospective_model_predictions.csv
+            data/processed/prospective_model_report.json
+            data/processed/prospective_models/
           if-no-files-found: warn
           retention-days: 90
 
