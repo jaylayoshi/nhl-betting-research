@@ -341,3 +341,29 @@ status. Later schedule changes must be captured as new timestamped observations;
 prior raw snapshots are never overwritten. This phase does not build player
 features, generate probabilities, calculate expected value, or qualify bets.
 Status remains `NO_BET`.
+
+## Phase 3.5C: prospective player-slate/schedule reconciliation
+
+The daily NHL data archive workflow now audits the supplied player-slate ledger
+and reconciles every player/game observation against the schedule captured in
+the same workflow run. It produces:
+
+- `player_slate_reconciliation.csv`: each accepted player-slate row plus
+  schedule observation time, match status, explicit reconciliation reason,
+  and a boolean `eligible_sog_candidate` field.
+- `player_slate_reconciliation_report.json`: schedule/player row counts,
+  matched and excluded counts, reason counts, limitations, and `NO_BET` status.
+
+A match requires exact game ID, game date, event-start timestamp, and the
+unordered team/opponent pair to agree with the schedule. The schedule observation
+must be no later than the player-source observation. Missing games, identity
+mismatches, and invalid observation ordering remain in the output with explicit
+exclusion reasons rather than being treated as eligible.
+
+Only an explicitly `CONFIRMED` skater on a matched future game whose schedule
+state is `OK` is counted as an eligible SOG candidate. Goalies, uncertain
+participation states, and non-future or non-OK schedule states are not SOG
+candidates. A schedule match does not independently verify a lineup source or
+prove actual participation; a confirmed candidate is not a projection, wager,
+or betting signal. No probabilities, expected value, or recommendations are
+generated. Status remains `NO_BET`.
