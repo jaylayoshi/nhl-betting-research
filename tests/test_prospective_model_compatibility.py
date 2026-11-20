@@ -46,7 +46,7 @@ def test_missing_model_feature_fails_closed(tmp_path: Path):
     with features.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({key: value for key, value in row.items() if key in fields} for row in rows)
     with pytest.raises(ValueError, match="schema mismatch"):
         audit_prospective_model_compatibility(features, tmp_path / "compatibility.json")
 
