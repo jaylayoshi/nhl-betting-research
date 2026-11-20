@@ -21,8 +21,10 @@ FIELDS = (
 
 
 def _utc(value: str, field: str) -> str:
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"{field} must be a non-empty ISO-8601 timestamp.")
     try:
-        parsed = datetime.fromisoformat((value or "").replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
         raise ValueError(f"{field} must be an ISO-8601 timestamp.") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
@@ -130,7 +132,7 @@ def audit_schedule_payload(payload: dict[str, Any], retrieved_at: str,
     }
     report_path = Path(report_json)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n, encoding="utf-8")
     return {
         "input_game_rows": report["input_game_rows"],
         "audited_game_rows": len(rows),
