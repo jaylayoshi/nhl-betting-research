@@ -26,6 +26,10 @@ def test_prospective_features_match_historical_sog_model_schema(tmp_path: Path):
     assert result["status"] == "PASSED"
     assert data["feature_schema_match"] is True
     assert data["explicit_aliases"]["historical_prior_games_available"] == "prior_games_available"
+    assert "overall_saves_last5_avg" in data["statistics"]["goalies_blank_for_skater_rows"] or "overall_saves_last5_avg" in data["statistics"]["skaters"]
+    with features.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows[0]["overall_saves_last5_avg"] == ""
 
 
 def test_empty_prospective_slate_still_passes_schema_audit(tmp_path: Path):
