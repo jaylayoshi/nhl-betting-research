@@ -1,0 +1,125 @@
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from nhl_research.prospective_features import build_prospective_features
+
+
+HISTORY_FIELDS = [
+    "game_id", "game_date", "season", "game_type", "team_side", "team_abbrev",
+    "player_id", "player_name", "position_group", "played", "toi",
+    "goals", "assists", "points", "shots_on_goal", "hits", "blocked_shots",
+    "plus_minus", "saves", "shots_against", "goals_against", "save_pctg",
+]
+SCHEDULE_FIELDS = [
+    "observed_at_utc", "event_start_utc", "game_date", "game_id", "season",
+    "game_type", "game_state", "schedule_state", "home_team_abbrev",
+    "away_team_abbrev",
+]
+SLATE_FIELDS = [
+    "observed_at_utc", "event_start_utc", "game_id", "game_date",
+    "team_abbrev", "opponent_abbrev", "player_id", "player_name",
+    "position_group", "participation_status", "schedule_match_status",
+    "eligible_sog_candidate",
+]
+
+
+def write_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def history_row(game_id: int, game_date: str, team: str, side: str, shots: int) -> dict:
+    return {
+        "game_id": game_id, "game_date": game_date, "season": 20262027,
+        "game_type": 2, "team_side": side, "team_abbrev": team,
+        "player_id": 101, "player_name": "Example Skater", "position_group": "forwards",
+        "played": "true", "toi": "18:00", "goals": 0, "assists": 1, "points": 1,
+        "shots_on_goal": shots, "hits": 1, "blocked_shots": 0, "plus_minus": 1,
+        "saves": "", "shots_against": "", "goals_against": "", "save_pctg": "",
+    }
+
+
+def make_inputs(tmp_path: Path, eligible: bool = True):
+    history = tmp_path / "history.csv"
+    schedule = tmp_path / "schedule.csv"
+    slate = tmp_path / "slate.csv"
+    write_csv(history, HISTORY_FIELDS, [
+        history_row(10, "2026-11-18", "VAN", "home", 3),
+        history_row(10, "2026-11-18", "EDM", "away", 0),
+        history_row(11, "2026-11-19", "VAN", "away", 2),
+        history_row(11, "2026-11-19", "EDM", "home", 0),
+        # Same-date observation must be excluded from the upcoming game.
+        history_row(12, "2026-11-20", "VAN", "home", 5),
+        history_row(12, "2026-11-20", "EDM", "away", 0),
+    ])
+    write_csv(schedule, SCHEDULE_FIELDS, [{
+        "observed_at_utc": "2026-11-20T12:00:00Z",
+        "event_start_utc": "2026-11-21T03:00:00Z",
+        "game_date": "2026-11-20", "game_id": 999, "season": 20262027,
+        "game_type": 2, "game_state": "FUT", "schedule_state": "OK",
+        "home_team_abbrev": "VAN", "away_team_abbrev": "EDM",
+    }])
+    write_csv(slate, SLATE_FIELDS, [{
+        "observed_at_utc": "2026-11-20T12:30:00Z",
+        "event_start_utc": "2026-11-21T03:00:00Z",
+        "game_id": 999, "game_date": "2026-11-20", "team_abbrev": "VAN",
+        "opponent_abbrev": "EDM", "player_id": 101, "player_name": "Example Skater",
+        "position_group": "skaters", "participation_status": "CONFIRMED",
+        "schedule_match_status": "MATCHED",
+        "eligible_sog_candidate": "true" if eligible else "false",
+    }])
+    return history, schedule, slate
+
+
+def test_builds_only_strictly_prior_target_free_features(tmp_path: Path):
+    history, schedule, slate = make_inputs(tmp_path)
+    output, report = tmp_path / "features.csv", tmp_path / "report.json"
+    result = build_prospective_features(history, schedule, slate, output, report)
+
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert result["prospective_feature_rows"] == 1
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["overall_shots_on_goal_last5_games"] == "2"
+    assert float(row["overall_shots_on_goal_last5_avg"]) == pytest.approx(2.5)
+    assert row["history_last_game_date"] == "2026-11-19"
+    assert row["feature_cutoff_date_exclusive"] == "2026-11-20"
+    assert not any(field.startswith("target_") for field in row)
+    assert json.loads(report.read_text())["betting_status"] == "NO_BET"
+
+
+def test_noneligible_rows_are_not_featured(tmp_path: Path):
+    history, schedule, slate = make_inputs(tmp_path, eligible=False)
+    output, report = tmp_path / "features.csv", tmp_path / "report.json"
+    result = build_prospective_features(history, schedule, slate, output, report)
+    assert result["prospective_feature_rows"] == 0
+    assert result["status"] == "NO_ELIGIBLE_CANDIDATES"
+    with output.open(newline="", encoding="utf-8") as handle:
+        assert list(csv.DictReader(handle)) == []
+
+
+def test_rejects_duplicate_schedule_game_ids(tmp_path: Path):
+    history, schedule, slate = make_inputs(tmp_path)
+    with schedule.open(newline="", encoding="utf-8") as handle:
+        row = next(csv.DictReader(handle))
+    write_csv(schedule, SCHEDULE_FIELDS, [row, row])
+    with pytest.raises(ValueError, match="duplicate game_id"):
+        build_prospective_features(history, schedule, slate, tmp_path / "out.csv", tmp_path / "report.json")
+
+
+def test_rejects_candidate_with_schedule_identity_mismatch(tmp_path: Path):
+    history, schedule, slate = make_inputs(tmp_path)
+    with slate.open(newline="", encoding="utf-8") as handle:
+        row = next(csv.DictReader(handle))
+    row["opponent_abbrev"] = "CGY"
+    write_csv(slate, SLATE_FIELDS, [row])
+    with pytest.raises(ValueError, match="team pair"):
+        build_prospective_features(history, schedule, slate, tmp_path / "out.csv", tmp_path / "report.json")
