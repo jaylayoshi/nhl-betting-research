@@ -115,7 +115,7 @@ def build_pregame_features(
     output.sort(key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
     path = Path(output_csv)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fieldnames = list(output[0])
+    fieldnames = list(dict.fromkeys(key for record in output for key in record))
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
