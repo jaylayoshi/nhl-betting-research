@@ -314,3 +314,30 @@ source explicitly supports that status. This phase audits supplied observations;
 it does not yet collect lineups, build future-game features, or generate
 probabilities. Source reliability and actual model-generation availability still
 require separate controls. Status remains `NO_BET`.
+
+
+## Phase 3.5B: prospective NHL schedule ledger
+
+The daily NHL archive workflow now captures the NHL schedule once, stores the
+original response as an immutable raw snapshot with its UTC retrieval timestamp
+and content hash, and builds a game-level prospective ledger:
+
+- `data/processed/upcoming_schedule.csv`: one row per scheduled game, including
+  observed-at time, event start time, NHL game ID/date, season and game type,
+  game/schedule states, home/away team IDs and abbreviations, venue, source URL,
+  and source record ID.
+- `data/processed/upcoming_schedule_report.json`: row counts, covered game
+  dates, event-time range, source provenance, limitations, and `NO_BET` status.
+
+The collector rejects duplicate game IDs, invalid or missing game start times,
+invalid game dates, missing team identities, identical home/away teams, and
+timestamps without explicit UTC. The CSV and report are uploaded as a workflow
+artifact; the original raw API response remains in the permanent snapshot archive.
+
+Each ledger row represents what the NHL schedule endpoint reported at the
+recorded observation time. It does not prove that the same schedule was available
+at an earlier time, and it does not establish player participation or lineup
+status. Later schedule changes must be captured as new timestamped observations;
+prior raw snapshots are never overwritten. This phase does not build player
+features, generate probabilities, calculate expected value, or qualify bets.
+Status remains `NO_BET`.
