@@ -382,6 +382,9 @@ prospective schedule artifact:
   5, 10, and 20 prior games.
 - `prospective_player_features_report.json`: row counts, skipped-row reasons,
   feature windows, leakage controls, limitations, and explicit `NO_BET` status.
+- `prospective_player_features_quality.json`: an independent audit of candidate
+  coverage, duplicate keys, target-column exclusion, date/timestamp cutoffs,
+  finite values, rolling-window sample counts, standard deviations, and hit-rate domains.
 
 Feature history is isolated by player, season, and game type. Only historical
 games with a `game_date` strictly earlier than the upcoming game's date are
@@ -397,5 +400,6 @@ matched a future NHL schedule record; it does not independently verify the
 source or guarantee actual participation.
 
 These features are descriptive model inputs only. They are not probabilities,
-expected value, or betting recommendations. The current workflow does not
-generate prospective predictions and remains `NO_BET`.
+expected value, or betting recommendations. The independent audit must pass
+for the daily workflow to succeed. The current workflow does not generate
+prospective predictions and remains `NO_BET`.
