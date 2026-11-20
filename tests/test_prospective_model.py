@@ -175,3 +175,21 @@ def test_skips_started_event_without_emitting_late_predictions(tmp_path: Path):
         for report in json.loads((tmp_path / "report.json").read_text())["date_reports"]
         for label in LABELS
     )
+
+
+def test_does_not_apply_regular_season_model_to_playoff_candidates(tmp_path: Path):
+    historical, targets, prospective = _inputs(tmp_path)
+    with prospective.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        fields = reader.fieldnames
+        rows = list(reader)
+    rows[0]["game_type"] = "3"
+    _write(prospective, fields, rows)
+    result = build_prospective_sog_models(
+        historical, targets, prospective, tmp_path / "predictions.csv",
+        tmp_path / "models", tmp_path / "report.json", tmp_path / "compatibility.json"
+    )
+    assert result["model_count"] == 0
+    assert result["prediction_rows"] == 0
+    assert result["unsupported_game_type_rows"] == 1
+    assert result["status"] == "NO_SUPPORTED_CANDIDATES"
