@@ -63,7 +63,7 @@ def test_features_use_only_strictly_earlier_dates_and_separate_targets(tmp_path)
 
     game2 = next(row for row in bos if row["game_id"] == "2")
     assert game2["prior_games_available"] == "1"
-    assert game2["overall_shots_on_goal_last5_games"] == "1"
+    assert game2["overall_shots_on_goal_last5_games"] == "1.0"
     assert float(game2["overall_shots_on_goal_last5_avg"]) == 4.0
     assert game2["opponent_prior_games_available"] == "0"
     assert game2["target_shots_on_goal"] == "1"
