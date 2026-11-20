@@ -149,6 +149,7 @@ def build_prospective_sog_models(
 
     seen_candidates: set[tuple[str, str]] = set()
     candidates_by_date: dict[str, list[dict[str, str]]] = {}
+    unsupported_game_type_rows = 0
     for number, row in enumerate(prospective_rows, start=2):
         key = (row["game_id"].strip(), row["player_id"].strip())
         if not all(key) or key in seen_candidates:
@@ -163,6 +164,16 @@ def build_prospective_sog_models(
         except ValueError as exc:
             raise ValueError(f"Prospective row {number}: invalid game_date.") from exc
         _utc(row["event_start_utc"], "event_start_utc", number)
+        try:
+            game_type = int(row["game_type"])
+        except ValueError as exc:
+            raise ValueError(f"Prospective row {number}: game_type must be an integer.") from exc
+        # The validated SOG training and walk-forward datasets are regular-season
+        # only (NHL game_type 2). Do not silently apply that model to playoffs or
+        # preseason candidates.
+        if game_type != 2:
+            unsupported_game_type_rows += 1
+            continue
         candidates_by_date.setdefault(row["game_date"], []).append(row)
 
     training_data_hash = _sha256_files(historical_features_csv, historical_targets_csv)
@@ -179,6 +190,7 @@ def build_prospective_sog_models(
             row for row in historical_rows
             if date.fromisoformat(row["game_date"]) < cutoff
             and row.get("position_group") in {"forwards", "defense"}
+            and row.get("game_type") == "2"
         ]
         target_date_report: dict[str, Any] = {
             "game_date": game_date,
@@ -301,12 +313,15 @@ def build_prospective_sog_models(
     report = {
         "status": (
             "NO_ELIGIBLE_CANDIDATES" if not prospective_rows
+            else "NO_SUPPORTED_CANDIDATES" if not candidates_by_date
             else "MODELS_FITTED" if fitted_models
             else "NO_MODELS_FITTED"
         ),
         "historical_feature_rows": len(historical_rows),
         "historical_target_rows": len(target_rows),
         "prospective_feature_rows": len(prospective_rows),
+        "supported_regular_season_candidate_rows": sum(len(rows) for rows in candidates_by_date.values()),
+        "unsupported_game_type_rows": unsupported_game_type_rows,
         "historical_model_feature_count": len(historical_columns),
         "prospective_model_feature_count": compatibility["historical_model_feature_count"],
         "training_data_sha256": training_data_hash,
@@ -315,7 +330,8 @@ def build_prospective_sog_models(
         "date_reports": date_reports,
         "model_manifest": str(manifest_path),
         "limitations": [
-            "Models are fitted only on labeled skater games with game_date strictly earlier than each upcoming game date.",
+            "This model version is restricted to NHL regular-season game_type 2, matching its historical training and walk-forward validation data.",
+            "Models are fitted only on labeled regular-season skater games with game_date strictly earlier than each upcoming game date.",
             "Each upcoming game date receives its own date-scoped model fits; no later-dated outcomes enter training.",
             "Raw logistic-regression probabilities are used; no calibration adjustment is applied.",
             "Historical boxscore-derived features do not prove historical pregame lineup or injury availability.",
@@ -329,6 +345,8 @@ def build_prospective_sog_models(
     report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return {
         "prospective_feature_rows": len(prospective_rows),
+        "supported_regular_season_candidate_rows": sum(len(rows) for rows in candidates_by_date.values()),
+        "unsupported_game_type_rows": unsupported_game_type_rows,
         "model_count": fitted_models,
         "prediction_rows": len(output_predictions),
         "status": report["status"],
