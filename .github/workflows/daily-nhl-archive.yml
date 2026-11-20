@@ -39,7 +39,7 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python -m nhl_research.cli schedule --date now --database data/database/nhl_research.sqlite3
+          python -m nhl_research.cli schedule-ledger --date now --database data/database/nhl_research.sqlite3 --schedule-output data/processed/upcoming_schedule.csv --schedule-report data/processed/upcoming_schedule_report.json
 
       - name: Capture NHL scoreboard
         env:
@@ -96,6 +96,17 @@ jobs:
             git commit -m "Archive NHL raw snapshots [skip ci]"
             git push origin HEAD:main
           fi
+
+      - name: Upload prospective schedule ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-prospective-schedule-${{ github.run_id }}
+          path: |
+            data/processed/upcoming_schedule.csv
+            data/processed/upcoming_schedule_report.json
+          if-no-files-found: warn
+          retention-days: 90
 
       - name: Upload daily database artifact
         if: always()
