@@ -70,7 +70,13 @@ def audit_pregame_features(
             raise ValueError(f"Pregame feature CSV is missing required columns: {', '.join(absent)}")
 
         expected_columns = set()
-        for group, stats in (("skaters", SKATER_STATS), ("goalies", GOALIE_STATS)):
+        source_groups = {row["position_group"] for row in source_rows}
+        applicable_groups = []
+        if source_groups.intersection({"forwards", "defense"}):
+            applicable_groups.append(SKATER_STATS)
+        if "goalies" in source_groups:
+            applicable_groups.append(GOALIE_STATS)
+        for stats in applicable_groups:
             for context in CONTEXTS:
                 for window in WINDOWS:
                     for stat in stats:
@@ -80,7 +86,8 @@ def audit_pregame_features(
                             f"{stem}_threshold", f"{stem}_hit_rate",
                         })
             expected_columns.update(f"target_{stat}" for stat in stats)
-        expected_columns.add("target_save_pctg")
+        if "goalies" in source_groups:
+            expected_columns.add("target_save_pctg")
         missing_columns = sorted(expected_columns - headers)
         if missing_columns:
             raise ValueError(
@@ -111,6 +118,12 @@ def audit_pregame_features(
                     errors.append(
                         f"Row {row_number}: {field} does not match source for player-game {key}."
                     )
+            expected_venue = source["team_side"]
+            if (row.get("venue") or "").strip() != expected_venue:
+                errors.append(f"Row {row_number}: venue does not match source for player-game {key}.")
+            expected_opponent = source.get("opponent_abbrev") or ""
+            if (row.get("opponent_abbrev") or "").strip() != expected_opponent:
+                errors.append(f"Row {row_number}: opponent_abbrev does not match source for player-game {key}.")
 
             game_date = (row.get("game_date") or "").strip()
             try:
