@@ -7,7 +7,8 @@ from pathlib import Path
 
 from .history import ingest_completed_games
 from .nhl_api import fetch_boxscore, fetch_schedule, fetch_scoreboard
-from .storage import connect, save_snapshot\nfrom .schedule_ledger import audit_schedule_payload
+from .storage import connect, save_snapshot
+from .schedule_ledger import audit_schedule_payload
 
 
 def main() -> int:
@@ -17,7 +18,9 @@ def main() -> int:
     parser.add_argument("--start-date", help="Inclusive start date for history ingestion.")
     parser.add_argument("--end-date", help="Inclusive end date for history ingestion.")
     parser.add_argument("--archive-dir", default="archive/raw", help="Existing JSON archive used for historical deduplication.")
-    parser.add_argument("--game-id", type=int, help="Required for boxscore capture.")\n    parser.add_argument("--schedule-output", default="data/processed/upcoming_schedule.csv")\n    parser.add_argument("--schedule-report", default="data/processed/upcoming_schedule_report.json")
+    parser.add_argument("--game-id", type=int, help="Required for boxscore capture.")
+    parser.add_argument("--schedule-output", default="data/processed/upcoming_schedule.csv")
+    parser.add_argument("--schedule-report", default="data/processed/upcoming_schedule_report.json")
     parser.add_argument(
         "--database",
         default="data/database/nhl_research.sqlite3",
@@ -77,6 +80,14 @@ def main() -> int:
     print(f"Database: {database_path}")
     if args.feed == "boxscore":
         print(f"Game ID: {args.game_id}")
+    if args.feed == "schedule-ledger":
+        result = audit_schedule_payload(payload, retrieved_at, source_url,
+                                        args.schedule_output, args.schedule_report)
+        print("Prospective NHL schedule audit complete.")
+        for key, value in result.items():
+            print(f"{key}: {value}")
+        print("No player projections or betting recommendations were generated.")
+        print("Betting status: NO_BET")
     print("Note: historical boxscores are post-game observations, not historical pregame snapshots.")
     return 0
 
