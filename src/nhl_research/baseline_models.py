@@ -23,7 +23,7 @@ from sklearn.metrics import average_precision_score, brier_score_loss, log_loss,
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .prediction_targets import TARGETS, IDENTITY_FIELDS
+from .prediction_targets import TARGETS
 
 IDENTITY_OUTPUT_FIELDS = (
     "game_id", "game_date", "season", "game_type", "player_id", "player_name",
@@ -147,11 +147,6 @@ def build_baseline_models(
 
     for family, spec in TARGETS.items():
         family_groups = {"goalies"} if family == "goalies" else {"forwards", "defense"}
-        family_train = [
-            row for row in train_rows
-            if row.get("position_group") in family_groups
-            and (target_by_key[(row["game_id"], row["player_id"])].get("label_" + next(iter(spec["labels"]))) is not None)
-        ]
         # Each label has its own missingness filter; do not assume target completeness.
         for label in spec["labels"]:
             label_column = f"label_{label}"
