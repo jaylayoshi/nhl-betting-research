@@ -440,7 +440,11 @@ pregame feature table and its outcome labels, then runs
 `nhl_research.prospective_model` after prospective feature generation and schema
 compatibility checks.
 
-For each upcoming game date and each SOG target (2+, 3+, 4+), the model fitter:
+This model version is restricted to NHL regular-season game type 2, matching
+its historical training and walk-forward validation data. Preseason and playoff
+candidates are explicitly skipped rather than scored with a regular-season model.
+
+For each supported upcoming game date and each SOG target (2+, 3+, 4+), the model fitter:
 
 - Uses only labeled skater rows whose historical `game_date` is strictly earlier
   than that upcoming date.
