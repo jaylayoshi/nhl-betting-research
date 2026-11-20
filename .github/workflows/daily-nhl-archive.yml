@@ -41,6 +41,18 @@ jobs:
         run: |
           python -m nhl_research.cli schedule-ledger --date now --database data/database/nhl_research.sqlite3 --schedule-output data/processed/upcoming_schedule.csv --schedule-report data/processed/upcoming_schedule_report.json
 
+      - name: Audit prospective player-slate intake
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_slate --input data/market/pregame_player_slate.csv --output data/processed/pregame_player_slate_audited.csv --report data/processed/pregame_player_slate_report.json
+
+      - name: Reconcile player slate against captured schedule
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_slate_reconciliation --schedule data/processed/upcoming_schedule.csv --players data/processed/pregame_player_slate_audited.csv --output data/processed/player_slate_reconciliation.csv --report data/processed/player_slate_reconciliation_report.json
+
       - name: Capture NHL scoreboard
         env:
           PYTHONPATH: src
@@ -105,6 +117,10 @@ jobs:
           path: |
             data/processed/upcoming_schedule.csv
             data/processed/upcoming_schedule_report.json
+            data/processed/pregame_player_slate_audited.csv
+            data/processed/pregame_player_slate_report.json
+            data/processed/player_slate_reconciliation.csv
+            data/processed/player_slate_reconciliation_report.json
           if-no-files-found: warn
           retention-days: 90
 
