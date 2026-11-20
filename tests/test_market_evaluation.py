@@ -108,7 +108,7 @@ def test_rejects_duplicate_predictions_and_non_utc_timestamp(tmp_path):
 def test_unsupported_lines_do_not_get_approximate_target_matches(tmp_path):
     odds = tmp_path / "odds.csv"
     predictions = tmp_path / "predictions.csv"
-    _write(odds, ODDS_FIELDS, [_odds(line="3.5")])
+    _write(odds, ODDS_FIELDS, [_odds(line="4.5")])
     _write(predictions, PREDICTION_FIELDS, [_prediction(label="sog_3plus")])
     result = compare_market_to_predictions(odds, predictions, tmp_path / "out.csv", tmp_path / "report.json")
     assert result["matched_eligible_rows"] == 0
