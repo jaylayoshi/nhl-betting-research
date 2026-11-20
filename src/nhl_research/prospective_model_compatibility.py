@@ -78,6 +78,16 @@ def audit_prospective_model_compatibility(
             "Prospective model feature schema mismatch; "
             f"missing={missing}; extra={extra}"
         )
+    if actual_model_columns != expected:
+        first_difference = next(
+            index for index, (actual, wanted) in enumerate(zip(actual_model_columns, expected))
+            if actual != wanted
+        )
+        raise ValueError(
+            "Prospective model feature order mismatch at position "
+            f"{first_difference}: actual={actual_model_columns[first_difference]!r}; "
+            f"expected={expected[first_difference]!r}"
+        )
 
     expected_by_prospective = {
         next((source for source, target in PROSPECTIVE_TO_HISTORICAL_ALIASES.items()
@@ -109,6 +119,7 @@ def audit_prospective_model_compatibility(
         "prospective_feature_row_count": len(rows),
         "prospective_model_feature_count": len(actual_model_columns),
         "feature_schema_match": True,
+        "feature_order_match": True,
         "explicit_aliases": PROSPECTIVE_TO_HISTORICAL_ALIASES,
         "rolling_feature_calculation": "Shared pregame_features._window_features implementation",
         "windows": list(WINDOWS),
