@@ -16,7 +16,7 @@ from typing import Any
 
 from .baseline_models import _feature_columns
 from .pregame_features import _window_features
-from .player_performance import SKATER_STATS, WINDOWS
+from .player_performance import GOALIE_STATS, SKATER_STATS, WINDOWS
 
 # The historical training dataset calls this prior_games_available.
 # The prospective builder uses a more descriptive name for the same count.
@@ -35,7 +35,12 @@ def _historical_model_schema() -> list[str]:
         "venue_prior_games_available",
     ]
     for context in ("overall", "opponent", "venue"):
-        headers.extend(_window_features([], SKATER_STATS, context).keys())
+        # baseline_models._feature_columns selects from the full historical
+        # pregame table, so its SOG model input includes goalie-only columns
+        # too. Those columns are all missing for skaters and are retained for
+        # the same median-imputer schema at prospective inference time.
+        for stats in (SKATER_STATS, GOALIE_STATS):
+            headers.extend(_window_features([], stats, context).keys())
     return _feature_columns(headers)
 
 
@@ -108,7 +113,8 @@ def audit_prospective_model_compatibility(
         "rolling_feature_calculation": "Shared pregame_features._window_features implementation",
         "windows": list(WINDOWS),
         "contexts": ["overall", "opponent", "venue"],
-        "statistics": list(SKATER_STATS),
+        "statistics": {"skaters": list(SKATER_STATS), "goalies_blank_for_skater_rows": list(GOALIE_STATS)},
+        "blank_feature_policy": "Goalie-only columns are present and blank for skater inference, matching the historical SOG training matrix.",
         "missing_values": "Preserved as blank for the model pipeline's existing median imputer.",
         "numeric_validation": "All populated model inputs are finite numeric values.",
         "limitations": [
