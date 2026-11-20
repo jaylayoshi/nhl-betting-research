@@ -82,3 +82,19 @@ def test_missing_goalie_only_schema_column_fails_closed(tmp_path: Path):
         writer.writerows({key: value for key, value in row.items() if key in fields} for row in rows)
     with pytest.raises(ValueError, match="schema mismatch"):
         audit_prospective_model_compatibility(features, tmp_path / "compatibility.json")
+
+
+def test_reordered_model_columns_fail_closed(tmp_path: Path):
+    features = _build(tmp_path)
+    with features.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        fields = list(reader.fieldnames)
+        rows = list(reader)
+    left, right = fields.index("overall_goals_last5_games"), fields.index("overall_goals_last5_avg")
+    fields[left], fields[right] = fields[right], fields[left]
+    with features.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(ValueError, match="feature order mismatch"):
+        audit_prospective_model_compatibility(features, tmp_path / "compatibility.json")
