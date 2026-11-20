@@ -4,7 +4,7 @@ An auditable research and model-validation platform for NHL markets. The system 
 
 ## Current phase
 
-**Phase 2: descriptive analysis and leakage-safe feature engineering.** The data foundation and quality gates are in place. The system builds season profiles, last-5/10/20 form, venue and opponent splits, player consistency diagnostics, and historical pregame features built only from strictly earlier game dates. These features are not predictions. No betting recommendations are produced. Market evaluation and parlays remain disabled until broader historical coverage, model calibration, and out-of-sample validation have been demonstrated.
+**Phase 3: baseline model research and chronological validation.** The data foundation and quality gates are in place. The system builds season profiles, last-5/10/20 form, venue and opponent splits, player consistency diagnostics, and historical pregame features built only from strictly earlier game dates. These features are not predictions. No betting recommendations are produced. Market evaluation and parlays remain disabled until broader historical coverage, model calibration, and out-of-sample validation have been demonstrated.
 
 ## Non-negotiable safeguards
 
@@ -81,7 +81,7 @@ before scaling collection volume.
 
 ## Status
 
-Initial foundation phase. No predictive model has been validated and no betting edge is claimed.
+The initial chronological baseline models are experimental research benchmarks only. No predictive model has been validated and no betting edge is claimed. Default status remains `NO_BET`.
 
 
 ## Player performance reports
@@ -158,6 +158,8 @@ that market is not applicable. These are historical outcomes, not predictions or
 future probabilities. Odds, expected value, and closing-line value are not evaluated.
 The model-validation phase must use chronological out-of-sample testing and calibration.
 Status remains `NO_BET`.
+
+The workflow also fits separate regularized logistic-regression baselines for the six skater/goalie outcome labels. It holds out the latest 20% of unique game dates, keeps all games on a date in the same partition, and compares model Brier score/log loss with a constant training-set prevalence benchmark. The output `baseline_model_report.json` records per-target train/holdout counts and metrics; `baseline_predictions.csv` contains holdout-only probabilities. Models are skipped when configured sample/class minimums are not met. This first single holdout is not repeated walk-forward validation or calibration, and status remains `NO_BET`.
 
 The workflow also runs an independent integrity audit after feature generation:
 
