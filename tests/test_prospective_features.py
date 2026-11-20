@@ -52,12 +52,12 @@ def make_inputs(tmp_path: Path, eligible: bool = True):
     slate = tmp_path / "slate.csv"
     write_csv(history, HISTORY_FIELDS, [
         history_row(10, "2026-11-18", "VAN", "home", 3),
-        history_row(10, "2026-11-18", "EDM", "away", 0),
+        {**history_row(10, "2026-11-18", "EDM", "away", 0), "player_id": 202, "player_name": "Other Skater"},
         history_row(11, "2026-11-19", "VAN", "away", 2),
-        history_row(11, "2026-11-19", "EDM", "home", 0),
+        {**history_row(11, "2026-11-19", "EDM", "home", 0), "player_id": 202, "player_name": "Other Skater"},
         # Same-date observation must be excluded from the upcoming game.
         history_row(12, "2026-11-20", "VAN", "home", 5),
-        history_row(12, "2026-11-20", "EDM", "away", 0),
+        {**history_row(12, "2026-11-20", "EDM", "away", 0), "player_id": 202, "player_name": "Other Skater"},
     ])
     write_csv(schedule, SCHEDULE_FIELDS, [{
         "observed_at_utc": "2026-11-20T12:00:00Z",
