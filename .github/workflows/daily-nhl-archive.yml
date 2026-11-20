@@ -16,7 +16,7 @@ concurrency:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -97,10 +97,22 @@ jobs:
         run: |
           python -m nhl_research.archive --database data/database/nhl_research.sqlite3 --output archive/raw
 
+      - name: Export historical player-game rows for prospective features
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_games --archive-dir archive/raw --output data/processed/player_games.csv
+
+      - name: Build prospective leakage-safe player features
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prospective_features --history data/processed/player_games.csv --schedule data/processed/upcoming_schedule.csv --slate data/processed/player_slate_reconciliation.csv --output data/processed/prospective_player_features.csv --report data/processed/prospective_player_features_report.json
+
       - name: Commit permanent raw snapshot archive
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           git add archive/raw
           if git diff --cached --quiet; then
             echo "No new archive files to commit."
@@ -109,7 +121,7 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Upload prospective schedule ledger
+      - name: Upload prospective schedule and feature artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -121,6 +133,8 @@ jobs:
             data/processed/pregame_player_slate_report.json
             data/processed/player_slate_reconciliation.csv
             data/processed/player_slate_reconciliation_report.json
+            data/processed/prospective_player_features.csv
+            data/processed/prospective_player_features_report.json
           if-no-files-found: warn
           retention-days: 90
 
