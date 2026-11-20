@@ -13,7 +13,7 @@ concurrency:
 jobs:
   performance:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       PYTHONPATH: src
     steps:
@@ -41,6 +41,8 @@ jobs:
         run: python -m nhl_research.prediction_targets --input data/processed/pregame_features.csv --output data/processed/prediction_targets.csv --metadata data/processed/prediction_targets_report.json
       - name: Fit chronological baseline models
         run: python -m nhl_research.baseline_models --features data/processed/pregame_features.csv --targets data/processed/prediction_targets.csv --predictions data/processed/baseline_predictions.csv --report data/processed/baseline_model_report.json
+      - name: Run expanding-window walk-forward validation
+        run: python -m nhl_research.walk_forward --features data/processed/pregame_features.csv --targets data/processed/prediction_targets.csv --predictions data/processed/walk_forward_predictions.csv --report data/processed/walk_forward_report.json --initial-train-fraction 0.50 --folds 5
       - name: Upload performance reports
         uses: actions/upload-artifact@v4
         with:
@@ -60,5 +62,7 @@ jobs:
             data/processed/prediction_targets_report.json
             data/processed/baseline_predictions.csv
             data/processed/baseline_model_report.json
+            data/processed/walk_forward_predictions.csv
+            data/processed/walk_forward_report.json
           if-no-files-found: error
           retention-days: 90
