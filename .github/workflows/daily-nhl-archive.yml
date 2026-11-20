@@ -109,6 +109,12 @@ jobs:
         run: |
           python -m nhl_research.prospective_features --history data/processed/player_games.csv --schedule data/processed/upcoming_schedule.csv --slate data/processed/player_slate_reconciliation.csv --output data/processed/prospective_player_features.csv --report data/processed/prospective_player_features_report.json
 
+      - name: Audit prospective player features
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prospective_features_quality --features data/processed/prospective_player_features.csv --schedule data/processed/upcoming_schedule.csv --slate data/processed/player_slate_reconciliation.csv --report data/processed/prospective_player_features_quality.json
+
       - name: Commit permanent raw snapshot archive
         run: |
           git config user.name "github-actions[bot]"
@@ -135,6 +141,7 @@ jobs:
             data/processed/player_slate_reconciliation_report.json
             data/processed/prospective_player_features.csv
             data/processed/prospective_player_features_report.json
+            data/processed/prospective_player_features_quality.json
           if-no-files-found: warn
           retention-days: 90
 
