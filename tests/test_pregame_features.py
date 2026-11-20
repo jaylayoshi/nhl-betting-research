@@ -108,7 +108,8 @@ def test_goalie_features_are_separate_and_missing_values_stay_missing(tmp_path):
     assert goalie["overall_saves_last5_games"] == "0"
     assert goalie["overall_saves_last5_avg"] == ""
     assert goalie["target_saves"] == "27.0"
-    assert "overall_goals_last5_avg" not in goalie
+    # Shared CSV columns exist for every row; skater-only values must be blank for goalies.
+    assert goalie["overall_goals_last5_avg"] == ""
     assert goalie["target_save_pctg"] == "0.8929"
 
 
