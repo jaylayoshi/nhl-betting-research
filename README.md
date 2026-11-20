@@ -367,3 +367,35 @@ candidates. A schedule match does not independently verify a lineup source or
 prove actual participation; a confirmed candidate is not a projection, wager,
 or betting signal. No probabilities, expected value, or recommendations are
 generated. Status remains `NO_BET`.
+
+
+## Phase 3.6A: prospective leakage-safe player features
+
+The daily NHL archive workflow now exports the immutable historical player-game
+archive and builds a target-free feature row for every schedule-reconciled,
+explicitly confirmed skater candidate. The output is uploaded with the
+prospective schedule artifact:
+
+- `prospective_player_features.csv`: upcoming player/game identity, source and
+  schedule observation timestamps, home/away context, prior-game coverage, and
+  rolling overall, opponent-specific, and venue-specific features for the last
+  5, 10, and 20 prior games.
+- `prospective_player_features_report.json`: row counts, skipped-row reasons,
+  feature windows, leakage controls, limitations, and explicit `NO_BET` status.
+
+Feature history is isolated by player, season, and game type. Only historical
+games with a `game_date` strictly earlier than the upcoming game's date are
+included; all same-date games are excluded. Current/upcoming outcomes and
+`target_*` labels are not included. Missing statistics remain missing and
+are excluded from feature denominators. Candidates without enough history are
+retained with explicit sample counts rather than silently dropped.
+
+Only rows already marked `eligible_sog_candidate=true` by the player-slate /
+schedule reconciliation process are processed. That eligibility means the
+supplied source marked the skater `CONFIRMED` and the game identity/timing
+matched a future NHL schedule record; it does not independently verify the
+source or guarantee actual participation.
+
+These features are descriptive model inputs only. They are not probabilities,
+expected value, or betting recommendations. The current workflow does not
+generate prospective predictions and remains `NO_BET`.
