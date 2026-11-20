@@ -19,6 +19,7 @@ IDENTITY = [
     "position_group", "team_abbrev", "opponent_abbrev", "venue",
 ]
 LABELS = ["sog_2plus", "sog_3plus", "sog_4plus"]
+LABEL_COLUMNS = [f"label_{label}" for label in LABELS]
 
 
 def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
@@ -40,7 +41,7 @@ def _inputs(tmp_path: Path):
 
     model_columns = _historical_model_schema()
     feature_fields = IDENTITY + model_columns + ["target_shots_on_goal"]
-    target_fields = IDENTITY + ["target_family", "target_observed"] + LABELS
+    target_fields = IDENTITY + ["target_family", "target_observed"] + LABEL_COLUMNS
     feature_rows, target_rows = [], []
     start = date(2026, 1, 1)
     # 120 strictly prior rows, with both classes for every target.
