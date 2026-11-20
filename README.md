@@ -217,3 +217,39 @@ Calibration is a separate evaluation layer, not a claim of predictive edge.
 Reliability statistics are sample-dependent, and no sportsbook odds, closing
 line value, expected value, or true historical pregame lineup/injury/market
 snapshots are available. The workflow remains `NO_BET`.
+
+
+## Sportsbook market odds observations
+
+The performance workflow validates the append-only observation ledger at
+`data/market/market_odds.csv` and creates:
+
+- `market_odds_audited.csv`: source observations plus decimal odds, raw implied
+  probability, and two-way no-vig probabilities when both OVER and UNDER prices
+  exist for the same sportsbook, player, event, market line, and timestamp.
+- `market_odds_report.json`: row counts, complete/incomplete two-way market
+  counts, sportsbook and market coverage, and limitations.
+
+Each observation requires an explicit UTC timestamp, event start time,
+sportsbook, event/player identity, market type, half-point line, side, American
+odds, source URL, and source record identifier. Observations at or after event
+start are rejected. Duplicate market-side observations at the same snapshot
+are rejected; historical rows should be appended, not silently overwritten.
+
+The accepted market types are `player_sog` and `player_saves`; sides are
+`OVER` and `UNDER`. American odds are converted to decimal odds and raw
+implied probability. When both sides are available at the exact same snapshot,
+the two implied probabilities are normalized to estimate no-vig probabilities.
+One-sided observations retain raw implied probability but do not receive a
+no-vig estimate.
+
+The repository starts with an empty CSV ledger. No odds are fabricated, and
+the workflow does not scrape authenticated sportsbook pages or bypass access
+controls. Only record observations from a source and collection method whose
+terms permit it. A current quote is not a historical quote, and the latest
+available quote is not automatically the closing line.
+
+This phase currently validates market prices only. It does not yet join live
+model probabilities to upcoming events, calculate expected value, or qualify
+bets. Those steps require eligible timestamp-aligned model predictions and
+market observations. The system remains `NO_BET`.
