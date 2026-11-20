@@ -144,7 +144,7 @@ def audit_pregame_features(
 
             available_counts: dict[str, int] = {}
             for context in CONTEXTS:
-                field = f"{context}_prior_games_available"
+                field = "prior_games_available" if context == "overall" else f"{context}_prior_games_available"
                 value = _as_number((row.get(field) or "").strip(), field, row_number, errors)
                 if value is None or value < 0 or not value.is_integer():
                     errors.append(f"Row {row_number}: {field} must be a non-negative integer.")
