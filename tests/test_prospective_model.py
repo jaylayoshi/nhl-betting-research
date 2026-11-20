@@ -18,7 +18,7 @@ IDENTITY = [
     "game_id", "game_date", "season", "game_type", "player_id", "player_name",
     "position_group", "team_abbrev", "opponent_abbrev", "venue",
 ]
-LABELS = ["label_sog_2plus", "label_sog_3plus", "label_sog_4plus"]
+LABELS = ["sog_2plus", "sog_3plus", "sog_4plus"]
 
 
 def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
@@ -123,12 +123,12 @@ def test_fits_date_scoped_models_and_generates_three_timestamped_sog_predictions
 
 
 def test_empty_slate_does_not_fit_models_or_generate_predictions(tmp_path: Path):
-    history_source, schedule, slate = make_inputs(tmp_path, eligible=False)
-    prospective = tmp_path / "prospective.csv"
-    build_prospective_features(history_source, schedule, slate, prospective, tmp_path / "build.json")
-    training_dir = tmp_path / "training"
-    training_dir.mkdir()
-    historical, targets, _ = _inputs(training_dir)
+    historical, targets, _ = _inputs(tmp_path)
+    empty_dir = tmp_path / "empty"
+    empty_dir.mkdir()
+    history_source, schedule, slate = make_inputs(empty_dir, eligible=False)
+    prospective = empty_dir / "prospective.csv"
+    build_prospective_features(history_source, schedule, slate, prospective, empty_dir / "build.json")
     result = build_prospective_sog_models(
         historical, targets, prospective, tmp_path / "predictions.csv",
         tmp_path / "models", tmp_path / "report.json", tmp_path / "compatibility.json"
