@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .player_performance import SKATER_STATS, WINDOWS, _load_games
+from .player_performance import GOALIE_STATS, SKATER_STATS, WINDOWS, _load_games
 from .pregame_features import _window_features
 
 SCHEDULE_FIELDS = (
@@ -177,6 +177,14 @@ def build_prospective_features(
         record.update(_window_features(prior, SKATER_STATS, "overall"))
         record.update(_window_features(opponent_history, SKATER_STATS, "opponent"))
         record.update(_window_features(venue_history, SKATER_STATS, "venue"))
+        # The historical SOG model is trained from a shared feature table whose
+        # selected schema also contains goalie-only columns. Keep those columns
+        # present but blank for skater inference so the input matrix matches the
+        # exact training schema and the fitted imputer handles them identically.
+        for context in ("overall", "opponent", "venue"):
+            record.update({
+                field: None for field in _window_features([], GOALIE_STATS, context)
+            })
         output.append(record)
 
     output.sort(key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
@@ -189,8 +197,10 @@ def build_prospective_features(
         "history_last_game_date", "feature_cutoff_date_exclusive",
     ]
     feature_fields = [
-        field for context in ("overall", "opponent", "venue")
-        for field in _window_features([], SKATER_STATS, context)
+        field
+        for context in ("overall", "opponent", "venue")
+        for stats in (SKATER_STATS, GOALIE_STATS)
+        for field in _window_features([], stats, context)
     ]
     fields = list(output[0]) if output else base_fields + feature_fields
     out_path = Path(output_csv)
