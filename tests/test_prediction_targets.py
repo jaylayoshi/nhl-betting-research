@@ -45,6 +45,10 @@ def test_builds_inclusive_labels_and_preserves_missing_and_inapplicable(tmp_path
         rows = list(csv.DictReader(handle))
     by_player = {row["player_id"]: row for row in rows}
 
+    assert by_player["10"]["target_observed"] == "3"
+    assert by_player["11"]["target_observed"] == ""
+    assert by_player["12"]["target_observed"] == "28"
+    assert by_player["13"]["target_observed"] == ""
     assert by_player["10"]["label_sog_2plus"] == "1"
     assert by_player["10"]["label_sog_3plus"] == "1"
     assert by_player["10"]["label_sog_4plus"] == "0"
