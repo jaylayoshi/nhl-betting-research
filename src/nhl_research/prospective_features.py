@@ -180,7 +180,7 @@ def build_prospective_features(
         output.append(record)
 
     output.sort(key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
-    fields = list(output[0]) if output else [
+    base_fields = [
         "feature_generated_at_utc", "player_observed_at_utc", "schedule_observed_at_utc",
         "event_start_utc", "game_date", "game_id", "season", "game_type", "player_id",
         "player_name", "team_abbrev", "opponent_abbrev", "venue", "position_group",
@@ -188,6 +188,11 @@ def build_prospective_features(
         "opponent_prior_games_available", "venue_prior_games_available",
         "history_last_game_date", "feature_cutoff_date_exclusive",
     ]
+    feature_fields = [
+        field for context in ("overall", "opponent", "venue")
+        for field in _window_features([], SKATER_STATS, context)
+    ]
+    fields = list(output[0]) if output else base_fields + feature_fields
     out_path = Path(output_csv)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", newline="", encoding="utf-8") as handle:
