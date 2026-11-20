@@ -432,3 +432,43 @@ historical pregame availability of lineup/injury/market information. A separate
 production model artifact, training cutoff, and prospective inference process
 must be designed and validated before any market comparison. Status remains
 `NO_BET`.
+
+## Phase 3.6C: date-scoped prospective SOG model fitting and inference
+
+The daily NHL archive workflow now rebuilds and audits the historical regular-season
+pregame feature table and its outcome labels, then runs
+`nhl_research.prospective_model` after prospective feature generation and schema
+compatibility checks.
+
+For each upcoming game date and each SOG target (2+, 3+, 4+), the model fitter:
+
+- Uses only labeled skater rows whose historical `game_date` is strictly earlier
+  than that upcoming date.
+- Requires at least 100 labeled training rows and at least two examples of each
+  class; otherwise that target/date is skipped with an explicit reason.
+- Uses the same median-imputation, standardization, and L2 logistic-regression
+  pipeline used by the historical baseline and walk-forward validation.
+- Uses the exact audited 363-column model schema and column order. The prospective
+  count-field alias is mapped explicitly before matrix construction.
+- Saves each fitted pipeline as a `.joblib` artifact with a manifest containing
+  the target, training cutoff, last training date, class counts, feature list,
+  scikit-learn version, training-data SHA-256, and model-file SHA-256.
+- Generates a prediction only while the candidate event is still in the future,
+  with an explicit UTC prediction-availability timestamp and model version.
+
+Outputs include `prospective_model_predictions.csv`,
+`prospective_model_report.json`, and
+`prospective_models/model_manifest.json` plus the fitted model files. These are
+uploaded with the daily workflow artifact and are not committed as raw source data.
+
+If there are no eligible confirmed skater candidates, no model is fitted and no
+probabilities are generated. If a target/date lacks sufficient training rows or
+class diversity, it is skipped rather than forced through training. The previous
+forward-only calibration evaluation did not improve overall proper scoring
+metrics, so raw logistic-regression probabilities are retained without a
+calibration adjustment.
+
+This phase creates reproducible prospective research forecasts; it does not
+establish profitability, positive expected value, closing-line value, or
+independence between parlay legs. The market comparison remains a separate
+evaluation step, and the system remains `NO_BET`.
