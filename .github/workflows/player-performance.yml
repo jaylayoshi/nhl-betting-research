@@ -35,6 +35,8 @@ jobs:
         run: python -m nhl_research.player_performance --input data/processed/player_games.csv --output-dir data/processed/performance --game-type 2
       - name: Build leakage-safe pregame features
         run: python -m nhl_research.pregame_features --input data/processed/player_games.csv --output data/processed/pregame_features.csv --metadata data/processed/pregame_features_report.json --game-type 2
+      - name: Audit pregame feature dataset
+        run: python -m nhl_research.pregame_quality --input data/processed/pregame_features.csv --source data/processed/player_games.csv --metadata data/processed/pregame_features_report.json --report data/processed/pregame_features_quality.json
       - name: Upload performance reports
         uses: actions/upload-artifact@v4
         with:
@@ -49,5 +51,6 @@ jobs:
             data/processed/player_games_quality.json
             data/processed/pregame_features.csv
             data/processed/pregame_features_report.json
+            data/processed/pregame_features_quality.json
           if-no-files-found: error
           retention-days: 90
