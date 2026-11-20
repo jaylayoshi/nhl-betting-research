@@ -123,6 +123,40 @@ def test_fits_date_scoped_models_and_generates_three_timestamped_sog_predictions
         assert len(item["model_sha256"]) == 64
 
 
+def test_canonicalizes_historical_feature_columns_when_csv_order_differs(tmp_path: Path):
+    historical, targets, prospective = _inputs(tmp_path)
+    with historical.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        rows = list(reader)
+    reordered_fields = IDENTITY + list(reversed(_historical_model_schema())) + ["target_shots_on_goal"]
+    _write(historical, reordered_fields, rows)
+
+    result = build_prospective_sog_models(
+        historical, targets, prospective, tmp_path / "predictions.csv",
+        tmp_path / "models", tmp_path / "report.json", tmp_path / "compatibility.json"
+    )
+
+    assert result["model_count"] == 3
+    assert result["prediction_rows"] == 3
+    manifest = json.loads((tmp_path / "models" / "model_manifest.json").read_text())
+    assert manifest["feature_columns"] == _historical_model_schema()
+
+
+def test_rejects_missing_historical_model_feature(tmp_path: Path):
+    historical, targets, prospective = _inputs(tmp_path)
+    with historical.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        rows = list(reader)
+    shortened_fields = IDENTITY + _historical_model_schema()[1:] + ["target_shots_on_goal"]
+    _write(historical, shortened_fields, rows)
+
+    with pytest.raises(ValueError, match="schema does not match.*missing="):
+        build_prospective_sog_models(
+            historical, targets, prospective, tmp_path / "predictions.csv",
+            tmp_path / "models", tmp_path / "report.json", tmp_path / "compatibility.json"
+        )
+
+
 def test_empty_slate_does_not_fit_models_or_generate_predictions(tmp_path: Path):
     historical, targets, _ = _inputs(tmp_path)
     empty_dir = tmp_path / "empty"
