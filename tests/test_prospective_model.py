@@ -148,7 +148,11 @@ def test_rejects_missing_historical_model_feature(tmp_path: Path):
         reader = csv.DictReader(handle)
         rows = list(reader)
     shortened_fields = IDENTITY + _historical_model_schema()[1:] + ["target_shots_on_goal"]
-    _write(historical, shortened_fields, rows)
+    shortened_rows = [
+        {name: value for name, value in row.items() if name in shortened_fields}
+        for row in rows
+    ]
+    _write(historical, shortened_fields, shortened_rows)
 
     with pytest.raises(ValueError, match="schema does not match.*missing="):
         build_prospective_sog_models(
