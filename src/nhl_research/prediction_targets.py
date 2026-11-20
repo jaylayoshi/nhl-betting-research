@@ -80,7 +80,7 @@ def build_prediction_targets(
 
             record = {field: (source.get(field) or "").strip() for field in IDENTITY_FIELDS}
             record["target_family"] = family
-            record["target_observed"] = observed is not None
+            record["target_observed"] = "" if observed is None else observed
             for label, threshold in TARGETS[family]["labels"].items():
                 result = None if observed is None else int(observed >= threshold)
                 record[f"label_{label}"] = "" if result is None else result
