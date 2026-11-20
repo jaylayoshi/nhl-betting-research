@@ -107,13 +107,21 @@ def build_prospective_sog_models(
     target_headers, target_rows = _read_csv(historical_targets_csv)
     prospective_headers, prospective_rows = _read_csv(prospective_features_csv)
 
-    historical_columns = _feature_columns(historical_headers)
+    if len(historical_headers) != len(set(historical_headers)):
+        raise ValueError("Historical training feature CSV contains duplicate column names.")
+    actual_historical_columns = _feature_columns(historical_headers)
     expected_columns = _historical_model_schema()
-    if historical_columns != expected_columns:
+    missing_features = sorted(set(expected_columns) - set(actual_historical_columns))
+    extra_features = sorted(set(actual_historical_columns) - set(expected_columns))
+    if missing_features or extra_features:
         raise ValueError(
-            "Historical training feature schema/order does not match the audited "
-            "prospective SOG schema."
+            "Historical training feature schema does not match the audited prospective "
+            f"SOG schema; missing={missing_features}; extra={extra_features}."
         )
+    # CSV header order is not semantically meaningful: all training and
+    # inference rows are dictionaries keyed by column name. Canonicalize both
+    # matrices to the audited prospective schema after proving exact set equality.
+    historical_columns = expected_columns
     required_labels = {f"label_{label}" for label in SOG_LABELS}
     missing_labels = sorted(required_labels - set(target_headers))
     if missing_labels:
