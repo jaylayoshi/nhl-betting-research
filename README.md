@@ -423,8 +423,8 @@ historical model selects numeric columns from the full combined feature table,
 so the prospective SOG input schema also includes goalie-only feature columns;
 those columns are deliberately blank for skater rows, matching the historical
 training matrix and its median-imputation behavior. Blank values remain blank.
-Missing or extra model inputs and nonnumeric or nonfinite populated values fail
-closed.
+Missing or extra model inputs, reordered model columns, and nonnumeric or
+nonfinite populated values fail closed.
 
 This is a schema/calculation compatibility audit only. It does not fit or load
 a model, generate probabilities, prove predictive validity, or establish
