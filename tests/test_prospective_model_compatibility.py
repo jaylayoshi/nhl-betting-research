@@ -26,7 +26,7 @@ def test_prospective_features_match_historical_sog_model_schema(tmp_path: Path):
     assert result["status"] == "PASSED"
     assert data["feature_schema_match"] is True
     assert data["explicit_aliases"]["historical_prior_games_available"] == "prior_games_available"
-    assert "overall_saves_last5_avg" in data["statistics"]["goalies_blank_for_skater_rows"] or "overall_saves_last5_avg" in data["statistics"]["skaters"]
+    assert "saves" in data["statistics"]["goalies_blank_for_skater_rows"]
     with features.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert rows[0]["overall_saves_last5_avg"] == ""
@@ -67,4 +67,18 @@ def test_nonnumeric_model_feature_fails_closed(tmp_path: Path):
         writer.writeheader()
         writer.writerows(rows)
     with pytest.raises(ValueError, match="invalid values"):
+        audit_prospective_model_compatibility(features, tmp_path / "compatibility.json")
+
+
+def test_missing_goalie_only_schema_column_fails_closed(tmp_path: Path):
+    features = _build(tmp_path)
+    with features.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        fields = [name for name in reader.fieldnames if name != "overall_saves_last5_avg"]
+        rows = list(reader)
+    with features.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows({key: value for key, value in row.items() if key in fields} for row in rows)
+    with pytest.raises(ValueError, match="schema mismatch"):
         audit_prospective_model_compatibility(features, tmp_path / "compatibility.json")
