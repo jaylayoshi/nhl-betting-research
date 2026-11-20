@@ -126,7 +126,9 @@ def test_empty_slate_does_not_fit_models_or_generate_predictions(tmp_path: Path)
     history_source, schedule, slate = make_inputs(tmp_path, eligible=False)
     prospective = tmp_path / "prospective.csv"
     build_prospective_features(history_source, schedule, slate, prospective, tmp_path / "build.json")
-    historical, targets, _ = _inputs(tmp_path / "training")
+    training_dir = tmp_path / "training"
+    training_dir.mkdir()
+    historical, targets, _ = _inputs(training_dir)
     result = build_prospective_sog_models(
         historical, targets, prospective, tmp_path / "predictions.csv",
         tmp_path / "models", tmp_path / "report.json", tmp_path / "compatibility.json"
