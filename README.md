@@ -403,3 +403,28 @@ These features are descriptive model inputs only. They are not probabilities,
 expected value, or betting recommendations. The independent audit must pass
 for the daily workflow to succeed. The current workflow does not generate
 prospective predictions and remains `NO_BET`.
+
+
+## Phase 3.6B: prospective SOG model-feature compatibility
+
+The daily NHL archive workflow now runs an explicit compatibility audit after
+prospective feature generation:
+
+- `prospective_model_compatibility_report.json`: confirms that the prospective
+  skater feature columns match the historical SOG model's selected numeric input
+  schema, validates populated values as finite numbers, and records the explicit
+  count-field alias from `historical_prior_games_available` to
+  `prior_games_available`.
+
+Historical and prospective rolling statistics call the same shared
+`pregame_features._window_features` implementation, with the same skater
+statistics, overall/opponent/venue contexts, and 5/10/20-game windows. Blank
+values remain blank for the existing model pipeline's median imputer. Missing
+or extra model inputs and nonnumeric or nonfinite populated values fail closed.
+
+This is a schema/calculation compatibility audit only. It does not fit or load
+a model, generate probabilities, prove predictive validity, or establish
+historical pregame availability of lineup/injury/market information. A separate
+production model artifact, training cutoff, and prospective inference process
+must be designed and validated before any market comparison. Status remains
+`NO_BET`.
