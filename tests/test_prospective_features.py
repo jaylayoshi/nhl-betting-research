@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from nhl_research.prospective_features import build_prospective_features
+from nhl_research.prospective_features_quality import audit_prospective_features
 
 
 HISTORY_FIELDS = [
@@ -123,3 +124,38 @@ def test_rejects_candidate_with_schedule_identity_mismatch(tmp_path: Path):
     write_csv(slate, SLATE_FIELDS, [row])
     with pytest.raises(ValueError, match="team pair"):
         build_prospective_features(history, schedule, slate, tmp_path / "out.csv", tmp_path / "report.json")
+
+
+
+def test_independent_audit_passes_built_features(tmp_path: Path):
+    history, schedule, slate = make_inputs(tmp_path)
+    output, report = tmp_path / "features.csv", tmp_path / "build_report.json"
+    quality = tmp_path / "quality.json"
+    build_prospective_features(history, schedule, slate, output, report)
+    result = audit_prospective_features(output, schedule, slate, quality)
+    assert result["status"] == "PASSED"
+    assert json.loads(quality.read_text())["errors"] == []
+
+
+def test_independent_audit_accepts_empty_candidate_output(tmp_path: Path):
+    history, schedule, slate = make_inputs(tmp_path, eligible=False)
+    output, report = tmp_path / "features.csv", tmp_path / "build_report.json"
+    quality = tmp_path / "quality.json"
+    build_prospective_features(history, schedule, slate, output, report)
+    result = audit_prospective_features(output, schedule, slate, quality)
+    assert result["feature_rows_checked"] == 0
+    assert result["status"] == "PASSED"
+
+
+def test_independent_audit_rejects_target_leakage_column(tmp_path: Path):
+    history, schedule, slate = make_inputs(tmp_path)
+    output, report = tmp_path / "features.csv", tmp_path / "build_report.json"
+    quality = tmp_path / "quality.json"
+    build_prospective_features(history, schedule, slate, output, report)
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+        fields = list(rows[0]) + ["target_shots_on_goal"]
+    rows[0]["target_shots_on_goal"] = "4"
+    write_csv(output, fields, rows)
+    with pytest.raises(ValueError, match="target columns"):
+        audit_prospective_features(output, schedule, slate, quality)
