@@ -47,7 +47,7 @@ def test_audit_passes_for_valid_generated_dataset_and_detects_target_tampering(t
     build_pregame_features(source, features, metadata)
 
     report = audit_pregame_features(features, source, metadata)
-    assert report["passed"] is True
+    assert report["passed"] is True, report["errors"]
     assert report["rows_checked"] == 4
     assert report["source_played_rows"] == 4
     assert report["errors"] == []
