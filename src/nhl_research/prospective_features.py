@@ -174,14 +174,16 @@ def build_prospective_features(
             "history_last_game_date": max((item["game_date"] for item in prior), default=""),
             "feature_cutoff_date_exclusive": player["game_date"],
         }
-        record.update(_window_features(prior, SKATER_STATS, "overall"))
-        record.update(_window_features(opponent_history, SKATER_STATS, "opponent"))
-        record.update(_window_features(venue_history, SKATER_STATS, "venue"))
-        # The historical SOG model is trained from a shared feature table whose
-        # selected schema also contains goalie-only columns. Keep those columns
-        # present but blank for skater inference so the input matrix matches the
-        # exact training schema and the fitted imputer handles them identically.
-        for context in ("overall", "opponent", "venue"):
+        # Match the exact context/statistic ordering of the historical combined
+        # feature table. The SOG training matrix includes goalie-only columns;
+        # keep those columns present but blank for skater inference so the fitted
+        # median imputer receives the same ordered input schema.
+        for context, context_history in (
+            ("overall", prior),
+            ("opponent", opponent_history),
+            ("venue", venue_history),
+        ):
+            record.update(_window_features(context_history, SKATER_STATS, context))
             record.update({
                 field: None for field in _window_features([], GOALIE_STATS, context)
             })
