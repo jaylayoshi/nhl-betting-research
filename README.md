@@ -144,3 +144,13 @@ This is a historical training/evaluation dataset, not a live pregame feed. Histo
 boxscores do not provide historical pregame lineup, injury, odds, or market snapshots.
 The feature build does not estimate probabilities or authorize betting; status remains
 `NO_BET`.
+
+The workflow also runs an independent integrity audit after feature generation:
+
+- `pregame_features_quality.json`: checks complete source-row coverage, duplicate
+  player-game keys, target-label equality against the source boxscores, feature
+  value finiteness, rolling-window count bounds, summary domains, position-specific
+  target separation, missing-value preservation, and the exclusive date cutoff.
+- The audit fails the workflow if any integrity check fails. A passed audit is
+  not proof of historical pregame availability and is not predictive validation;
+  status remains `NO_BET`.
