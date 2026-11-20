@@ -145,6 +145,20 @@ boxscores do not provide historical pregame lineup, injury, odds, or market snap
 The feature build does not estimate probabilities or authorize betting; status remains
 `NO_BET`.
 
+The workflow also builds an explicit binary outcome-label dataset:
+
+- `prediction_targets.csv`: one row per player-game with separate skater shots-on-goal
+  labels (2+, 3+, 4+) and goalie saves labels (25+, 28+, 30+).
+- `prediction_targets_report.json`: observed positive/negative/missing counts and
+  descriptive prevalence for each threshold.
+
+Labels use inclusive thresholds. Missing target statistics remain blank and are
+excluded from denominators; labels for the other position family are blank because
+that market is not applicable. These are historical outcomes, not predictions or
+future probabilities. Odds, expected value, and closing-line value are not evaluated.
+The model-validation phase must use chronological out-of-sample testing and calibration.
+Status remains `NO_BET`.
+
 The workflow also runs an independent integrity audit after feature generation:
 
 - `pregame_features_quality.json`: checks complete source-row coverage, duplicate
