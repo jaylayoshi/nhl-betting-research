@@ -132,7 +132,7 @@ def audit_schedule_payload(payload: dict[str, Any], retrieved_at: str,
     }
     report_path = Path(report_json)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n, encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return {
         "input_game_rows": report["input_game_rows"],
         "audited_game_rows": len(rows),
