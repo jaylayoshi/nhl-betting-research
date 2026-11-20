@@ -7,17 +7,17 @@ from pathlib import Path
 
 from .history import ingest_completed_games
 from .nhl_api import fetch_boxscore, fetch_schedule, fetch_scoreboard
-from .storage import connect, save_snapshot
+from .storage import connect, save_snapshot\nfrom .schedule_ledger import audit_schedule_payload
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Capture and archive NHL public API data.")
-    parser.add_argument("feed", choices=("schedule", "scoreboard", "boxscore", "history"))
+    parser.add_argument("feed", choices=("schedule", "schedule-ledger", "scoreboard", "boxscore", "history"))
     parser.add_argument("--date", default="now", help="'now' or YYYY-MM-DD")
     parser.add_argument("--start-date", help="Inclusive start date for history ingestion.")
     parser.add_argument("--end-date", help="Inclusive end date for history ingestion.")
     parser.add_argument("--archive-dir", default="archive/raw", help="Existing JSON archive used for historical deduplication.")
-    parser.add_argument("--game-id", type=int, help="Required for boxscore capture.")
+    parser.add_argument("--game-id", type=int, help="Required for boxscore capture.")\n    parser.add_argument("--schedule-output", default="data/processed/upcoming_schedule.csv")\n    parser.add_argument("--schedule-report", default="data/processed/upcoming_schedule_report.json")
     parser.add_argument(
         "--database",
         default="data/database/nhl_research.sqlite3",
@@ -53,7 +53,7 @@ def main() -> int:
     else:
         if args.game_id is not None:
             parser.error("--game-id is only valid when feed is boxscore.")
-        fetcher = fetch_schedule if args.feed == "schedule" else fetch_scoreboard
+        fetcher = fetch_schedule if args.feed in {"schedule", "schedule-ledger"} else fetch_scoreboard
         payload, retrieved_at, source_url = fetcher(args.date)
         event_id = None
 
