@@ -1214,3 +1214,24 @@ successful recovery, payload tampering, timezone-naive timestamps, empty
 archives, and malformed JSON. This verifies recoverability of the archived
 records, not NHL source authenticity, off-repository backup availability, model
 quality, or betting value. NO_BET remains active.
+
+
+## Phase 3.8AA — current capture-to-archive completeness reconciliation
+
+The daily archive workflow now performs a separate source-to-archive reconciliation
+after the integrity and isolated replay audits and before the permanent archive
+commit. It reads the current run's SQLite capture database and every JSON record
+in the cumulative archive. Each current database snapshot must have an exact
+archive match on source, source URL, retrieval timestamp, event ID, payload hash,
+canonical payload, and validation status. Database payload hashes are recomputed
+independently. Missing matches, malformed archive records, or database read errors
+fail the workflow and block the archive commit.
+
+Important scope distinction: the workflow initializes a fresh SQLite capture
+database on each run, while archive/raw accumulates records across runs. Therefore
+older archive records are expected not to appear in the current-run database;
+they are counted as historical archive-only records and are not mislabeled as
+orphans. The preceding isolated replay phase verifies that archived records can
+be restored into a temporary SQLite database. This reconciliation does not modify
+the database or archive, and it does not establish off-repository backup coverage,
+source authenticity, model quality, or betting value. NO_BET remains active.
