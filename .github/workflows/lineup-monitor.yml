@@ -106,6 +106,12 @@ jobs:
         run: |
           python -m nhl_research.roster_player_observations --input data/processed/roster_spot_history.csv --output data/processed/roster_player_observations.csv --report data/processed/roster_player_observations_report.json
 
+      - name: Independently audit normalized roster player observations
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.roster_player_observations_quality --history data/processed/roster_spot_history.csv --observations data/processed/roster_player_observations.csv --report data/processed/roster_player_observations_quality_report.json
+
       - name: Audit reviewed player-source evidence
         env:
           PYTHONPATH: src
