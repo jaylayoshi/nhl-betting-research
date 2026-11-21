@@ -52,15 +52,27 @@ def test_archive_integrity_detects_payload_tampering(tmp_path):
     assert report["archive_modified"] is False
 
 
-def test_archive_integrity_detects_duplicate_snapshot_ids(tmp_path):
+def test_archive_integrity_allows_database_local_ids_to_restart(tmp_path):
     archive = tmp_path / "archive"
-    write_snapshot(archive, snapshot_id=7)
-    write_snapshot(archive, snapshot_id=7, retrieved_at="2026-11-21T13:00:00+00:00")
+    write_snapshot(archive, snapshot_id=1, retrieved_at="2026-11-21T12:00:00+00:00")
+    write_snapshot(archive, snapshot_id=1, retrieved_at="2026-11-21T13:00:00+00:00")
+
+    report = audit_archive(archive)
+
+    assert report["status"] == "PASSED"
+    assert report["files_checked"] == 2
+
+
+def test_archive_integrity_detects_exact_duplicate_capture_identity(tmp_path):
+    archive = tmp_path / "archive"
+    original = write_snapshot(archive, snapshot_id=7)
+    duplicate = archive / "2026" / "11" / "21" / "duplicate-copy.json"
+    duplicate.write_text(original.read_text(encoding="utf-8"), encoding="utf-8")
 
     report = audit_archive(archive)
 
     assert report["status"] == "FAILED"
-    assert any("DUPLICATE_SNAPSHOT_ID" in error for error in report["errors"])
+    assert any("DUPLICATE_SNAPSHOT_CAPTURE" in error for error in report["errors"])
 
 
 def test_archive_integrity_detects_date_directory_mismatch(tmp_path):
