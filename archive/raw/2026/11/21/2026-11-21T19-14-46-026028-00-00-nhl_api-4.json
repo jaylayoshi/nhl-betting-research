@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020362",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "PIT",
+      "commonName": {
+        "default": "Penguins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+      "id": 5,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "placeName": {
+        "default": "Pittsburgh"
+      },
+      "placeNameWithPreposition": {
+        "default": "Pittsburgh",
+        "fr": "de Pittsburgh"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-21",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NSH",
+      "commonName": {
+        "default": "Predators"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+      "id": 18,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "placeName": {
+        "default": "Nashville"
+      },
+      "placeNameWithPreposition": {
+        "default": "Nashville",
+        "fr": "de Nashville"
+      }
+    },
+    "id": 2026020362,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-21T23:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 528,
+        "market": "A",
+        "network": "SN-PIT",
+        "sequenceNumber": 397
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "H",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Bridgestone Arena"
+    },
+    "venueLocation": {
+      "default": "Nashville"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "6d751486116552be4a2d4019a387c274efb8867b7584dd17df0792123a19187c",
+  "retrieved_at": "2026-11-21T19:14:46.026028+00:00",
+  "snapshot_id": 4,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020362/boxscore",
+  "validation_status": "VALID"
+}
