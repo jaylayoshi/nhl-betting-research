@@ -133,7 +133,7 @@ def audit_roster_source_coverage(
             minutes_until = (event_start - now).total_seconds() / 60
             age = (now - _utc(latest["captured_at_utc"], "latest capture")).total_seconds() / 60 if latest else None
             freshness = "NO_CAPTURE" if age is None else "STALE" if age > stale_after_minutes else "FRESH"
-            if latest and int(latest.get("listed_player_count") or 0) > 0:
+            if latest and latest["roster_spots_status"] == "AVAILABLE":
                 latest_count = latest["listed_player_count"]
                 latest_goalies = latest["listed_goalie_count"]
             else:
