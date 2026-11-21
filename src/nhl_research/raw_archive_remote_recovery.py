@@ -34,7 +34,7 @@ def verify_remote_archive_recovery(
         )
         commit_sha = resolved.stdout.decode().strip()
         archived = subprocess.run(
-            ["git", "archive", "--format=tar", commit_sha, "--", archive_path],
+            ["git", "archive", "--format=tar", commit_sha, archive_path],
             cwd=repo, check=True, capture_output=True,
         )
         with tempfile.TemporaryDirectory(prefix="nhl-remote-archive-recovery-") as temporary:
