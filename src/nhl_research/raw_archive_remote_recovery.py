@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import argparse
-from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
-import tarfile
 import tempfile
 from typing import Any
 
 from .raw_archive_replay import replay_archive
+
+
+def _git(repository: Path, *args: str) -> bytes:
+    result = subprocess.run(
+        ["git", *args], cwd=repository, check=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    return result.stdout
 
 
 def verify_remote_archive_recovery(
@@ -28,55 +34,47 @@ def verify_remote_archive_recovery(
     replay_report: dict[str, Any] = {}
 
     try:
-        resolved = subprocess.run(
-            ["git", "rev-parse", "--verify", f"{remote_ref}^{{commit}}"],
-            cwd=repo, check=True, capture_output=True,
+        commit_sha = _git(repo, "rev-parse", "--verify", f"{remote_ref}^{{commit}}").decode().strip()
+        prefix = PurePosixPath(archive_path)
+        tracked = _git(
+            repo, "ls-tree", "-r", "--name-only", commit_sha, "--", archive_path
         )
-        commit_sha = resolved.stdout.decode().strip()
-        archived = subprocess.run(
-            ["git", "archive", "--format=tar", commit_sha, archive_path],
-            cwd=repo, check=True, capture_output=True,
-        )
+        paths = [
+            line.decode("utf-8") for line in tracked.splitlines()
+            if line.decode("utf-8").endswith(".json")
+        ]
+
         with tempfile.TemporaryDirectory(prefix="nhl-remote-archive-recovery-") as temporary:
             extraction_root = Path(temporary)
-            expected_prefix = PurePosixPath(archive_path)
-            with tarfile.open(fileobj=BytesIO(archived.stdout), mode="r:") as bundle:
-                for member in bundle.getmembers():
-                    member_path = PurePosixPath(member.name)
-                    if member_path == expected_prefix:
-                        if not member.isdir():
-                            raise ValueError("archive root is not a directory")
-                        continue
-                    if expected_prefix not in member_path.parents:
-                        raise ValueError(f"unexpected path in Git archive: {member.name}")
-                    if member.isdir():
-                        continue
-                    if not member.isfile() or member.issym() or member.islnk():
-                        raise ValueError(f"unsupported Git archive member: {member.name}")
-                    if member_path.suffix != ".json":
-                        continue
-                    relative = member_path.relative_to(expected_prefix)
-                    if relative.is_absolute() or ".." in relative.parts:
-                        raise ValueError(f"unsafe archive path: {member.name}")
-                    destination = extraction_root.joinpath(*relative.parts)
-                    destination.parent.mkdir(parents=True, exist_ok=True)
-                    source = bundle.extractfile(member)
-                    if source is None:
-                        raise ValueError(f"unable to read archive member: {member.name}")
-                    destination.write_bytes(source.read())
+            for committed_path in paths:
+                source_path = PurePosixPath(committed_path)
+                if prefix not in source_path.parents:
+                    errors.append(f"COMMITTED_PATH_OUTSIDE_ARCHIVE: {committed_path}")
+                    continue
+                relative = source_path.relative_to(prefix)
+                if relative.is_absolute() or ".." in relative.parts:
+                    errors.append(f"UNSAFE_COMMITTED_ARCHIVE_PATH: {committed_path}")
+                    continue
+                destination = extraction_root.joinpath(*relative.parts)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    destination.write_bytes(_git(repo, "show", f"{commit_sha}:{committed_path}"))
                     extracted += 1
+                except (OSError, subprocess.CalledProcessError) as exc:
+                    errors.append(f"COMMITTED_FILE_EXTRACTION_FAILED: {committed_path}: {exc}")
 
-            replay_report = replay_archive(extraction_root)
-            if replay_report.get("status") != "PASSED":
-                errors.extend(replay_report.get("errors", []))
             if extracted == 0:
                 errors.append("NO_COMMITTED_ARCHIVE_JSON_FILES_FOUND")
-            if replay_report.get("files_found") != extracted:
-                errors.append("EXTRACTED_FILE_COUNT_DIFFERS_FROM_REPLAY_FILE_COUNT")
-            if replay_report.get("snapshots_verified") != extracted:
-                errors.append("NOT_ALL_COMMITTED_ARCHIVE_FILES_WERE_REPLAYED")
+            else:
+                replay_report = replay_archive(extraction_root)
+                if replay_report.get("status") != "PASSED":
+                    errors.extend(replay_report.get("errors", []))
+                if replay_report.get("files_found") != extracted:
+                    errors.append("EXTRACTED_FILE_COUNT_DIFFERS_FROM_REPLAY_FILE_COUNT")
+                if replay_report.get("snapshots_verified") != extracted:
+                    errors.append("NOT_ALL_COMMITTED_ARCHIVE_FILES_WERE_REPLAYED")
 
-    except (OSError, subprocess.CalledProcessError, tarfile.TarError, ValueError) as exc:
+    except (OSError, subprocess.CalledProcessError) as exc:
         detail = getattr(exc, "stderr", b"")
         if isinstance(detail, bytes):
             detail = detail.decode(errors="replace")
