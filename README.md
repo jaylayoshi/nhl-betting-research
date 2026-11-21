@@ -832,3 +832,21 @@ per-player detail IDs to exactly match the source-listed IDs and keeps
 `participation_confirmation=NOT_ESTABLISHED`. A roster listing is not proof
 that a player dressed or started in goal. The output is research data only;
 `NO_BET` remains in force.
+
+
+## Phase 3.8K: independent normalized roster-player quality audit
+
+The recurring lineup monitor now independently audits
+`roster_player_observations.csv` against the timestamped team-level roster
+history that produced it. The audit checks the exact output schema (including
+header-only exports), UTC timestamp formatting, game/team identity, HTTPS
+source provenance, SHA-256 formatting, unique snapshot/team/player keys,
+source-list and player-detail ID agreement, position-family mapping, and
+one-to-one source-to-output reconciliation.
+
+The audit rejects any output row that changes the source participation marker
+from `NOT_ESTABLISHED`. Missing roster fields and explicit empty arrays remain
+separate source-observation counts and must not generate player rows. A
+successful audit establishes internal consistency with the captured history;
+it does not authenticate the NHL endpoint or prove dressing, participation,
+or starting-goalie status. The system remains `NO_BET`.
