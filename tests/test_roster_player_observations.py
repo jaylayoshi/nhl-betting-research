@@ -29,13 +29,18 @@ def _row(status="AVAILABLE", ids="[101, 102]", details=None, team="VAN", sid="1"
             {"player_id": 102, "player_name": "Example Goalie", "team_id": 23,
              "position_code": "G", "sweater_number": 30},
         ] if status == "AVAILABLE" and ids != "[]" else []
+    if status == "NOT_YET_AVAILABLE":
+        ids = ""
+        details_json = ""
+    else:
+        details_json = json.dumps(details)
     return {
         "captured_at_utc": "2026-11-21T12:00:00Z",
         "game_id": "2026020301", "game_date": "2026-11-21",
         "event_start_utc": "2026-11-21T23:00:00Z",
         "team_abbrev": team, "opponent_abbrev": "EDM",
         "roster_spots_status": status, "listed_player_ids_json": ids,
-        "listed_player_details_json": json.dumps(details), "snapshot_id": sid,
+        "listed_player_details_json": details_json, "snapshot_id": sid,
         "payload_sha256": "a" * 64,
         "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020301/play-by-play",
         "participation_confirmation": "NOT_ESTABLISHED",
