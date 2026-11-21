@@ -30,7 +30,9 @@ def _write_archive(root, payload, retrieved, *, event_id="2026020001"):
         "validation_status": "VALID",
         "payload": payload,
     }
-    path = root / "2026" / "11" / "21" / "capture.json"
+    safe = retrieved.replace(":", "-")
+    suffix = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:8]
+    path = root / "2026" / "11" / "21" / f"capture-{safe}-{suffix}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(document, sort_keys=True, indent=2), encoding="utf-8")
     return path
