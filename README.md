@@ -1170,3 +1170,26 @@ audit job is expected to show a failure because the test deliberately triggers
 the fail-closed condition; the verification job must pass for the integration
 test to be considered successful. The production daily archive workflow is
 not modified by this test phase.
+
+
+## Phase 3.8Y — independent immutable raw-archive integrity audit
+
+The daily archive workflow now runs a separate read-only audit immediately
+after exporting SQLite snapshots and before the permanent archive commit.
+The audit recursively checks every JSON snapshot for required metadata,
+valid VALID status, HTTPS source provenance, timezone-aware retrieval time,
+matching year/month/day directory, unique snapshot IDs, and a SHA-256 digest
+that matches a deterministic serialization of the stored payload.
+
+The audit writes raw_archive_integrity_report.json, which is included in
+the daily diagnostic artifact. Any malformed file, missing archive, duplicate
+snapshot ID, directory/date mismatch, invalid metadata, or payload-hash
+mismatch fails the workflow. Because the archive commit remains gated by
+if: success(), an integrity failure prevents new archive files from being
+committed. The audit never edits, repairs, deletes, or rewrites archive files.
+
+Automated tests cover valid snapshots, payload tampering, duplicate IDs,
+date-directory mismatch, empty archives, and malformed JSON. This verifies
+internal file integrity against the recorded payload hash; it does not prove
+the source response was authentic or provide an independent off-repository
+backup. No model or betting decision is authorized; NO_BET remains active.
