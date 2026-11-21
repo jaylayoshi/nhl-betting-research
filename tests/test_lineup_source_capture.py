@@ -63,7 +63,7 @@ def test_capture_records_listed_players_but_never_confirms_participation(tmp_pat
     van = next(row for row in rows if row["team_abbrev"] == "VAN")
     assert van["listed_player_rows"] == "3"
     assert van["participation_confirmation"] == "NOT_ESTABLISHED"
-    assert van["capture_status"] == "BOXscore_CAPTURED"
+    assert van["capture_status"] == "BOXSCORE_CAPTURED"
     import sqlite3
     connection = sqlite3.connect(db)
     assert connection.execute("SELECT COUNT(*) FROM raw_snapshots").fetchone()[0] == 1
