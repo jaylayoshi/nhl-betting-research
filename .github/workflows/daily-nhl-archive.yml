@@ -250,6 +250,12 @@ jobs:
             fi
           fi
 
+      - name: Independently verify raw archive commit on remote main
+        if: success()
+        run: |
+          git fetch origin main
+          PYTHONPATH=src python -m nhl_research.raw_archive_commit_verification --archive-dir archive/raw --git-ref HEAD --remote-ref origin/main --report data/processed/raw_archive_commit_verification_report.json
+
       - name: Upload prospective schedule and feature artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -288,6 +294,7 @@ jobs:
             data/processed/raw_archive_integrity_report.json
             data/processed/raw_archive_replay_report.json
             data/processed/raw_archive_reconciliation_report.json
+            data/processed/raw_archive_commit_verification_report.json
             data/processed/prospective_models/
           if-no-files-found: warn
           retention-days: 90
