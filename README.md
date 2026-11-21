@@ -850,3 +850,28 @@ separate source-observation counts and must not generate player rows. A
 successful audit establishes internal consistency with the captured history;
 it does not authenticate the NHL endpoint or prove dressing, participation,
 or starting-goalie status. The system remains `NO_BET`.
+
+
+## Phase 3.8L: roster-source coverage and freshness monitoring
+
+The recurring lineup monitor now emits `roster_source_coverage.csv` and
+`roster_source_coverage_report.json`. Coverage is reported separately for
+each scheduled game/team and distinguishes:
+
+- `POPULATED`: at least one captured rosterSpots array contained player rows.
+- `EMPTY_ONLY`: rosterSpots was available, but all captured arrays for that
+  team were explicitly empty.
+- `FIELD_NOT_AVAILABLE`: captures exist, but the rosterSpots field was never
+  present.
+- `NO_CAPTURE`: no matching play-by-play capture exists for that team/game.
+
+The report also records first observed availability and first populated-list
+times, latest source status, capture age, minutes until scheduled start, and
+source-list changes. Freshness is `FRESH` at or below the configured 60-minute
+threshold, `STALE` above it, or `NO_CAPTURE` when no observation exists.
+The threshold is a monitoring convention, not an NHL service-level guarantee.
+
+Coverage counts describe only the observations captured by this monitor.
+They do not establish exact NHL publication times, player participation,
+scratch status, or starting-goalie status. Empty and missing source data remain
+distinct, and the system remains `NO_BET`.
