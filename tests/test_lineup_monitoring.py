@@ -42,7 +42,8 @@ def _payload(home_forwards, away_forwards=None, with_stats=True):
 
 
 def _archive_snapshot(root, snapshot_id, captured, payload):
-    path = root / "2026" / "11" / "21" / f"snapshot-{snapshot_id}.json"
+    day = datetime.fromisoformat(captured.replace("Z", "+00:00")).strftime("%Y/%m/%d")
+    path = root / day / f"snapshot-{snapshot_id}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({
         "snapshot_id": snapshot_id, "source": "nhl_api",
