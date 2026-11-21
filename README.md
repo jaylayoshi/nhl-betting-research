@@ -504,7 +504,8 @@ The source evidence workflow checks timestamp ordering, identities, allowed
 source/claim values, review-state consistency, and duplicate observations.
 The evidence report and source-approved slate are uploaded as workflow artifacts.
 The source evidence CSV is a manually maintained input; no lineup scraper or
-automatic source authentication is claimed. `VERIFIED` is a human review
+automatic source authentication is claimed. The source class and publisher are
+also user-entered classifications and are not independently authenticated. `VERIFIED` is a human review
 attestation that the cited page supports the entered claim, not proof that the
 player ultimately participates. NHL.com projected-lineup articles remain
 `PROJECTED_TO_PLAY`, not confirmed. The NHL rulebook describes the official
