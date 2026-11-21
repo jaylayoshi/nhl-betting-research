@@ -550,3 +550,22 @@ it does not automatically fetch the page, verify its contents, or authenticate
 the human reviewer. `VERIFIED` remains a human attestation that the cited page
 explicitly supports the claim. Projected lineup material remains `EXPECTED`,
 never `CONFIRMED`. The system remains `NO_BET`.
+
+## Phase 3.7C: auditable source excerpts for confirmed player claims
+
+The manually maintained source evidence ledger now records two additional fields:
+`source_evidence_excerpt` and `source_evidence_locator`. Every `VERIFIED`
+observation must include a short excerpt (maximum 500 characters) and a page
+locator (maximum 160 characters), such as a lineup heading or section name.
+Both fields are retained in the source-approved artifact for later review.
+
+For a verified `CONFIRMED_DRESSED` or `GOALIE_CONFIRMED_START` claim, the
+excerpt must also contain the exact entered player name. This is an identity
+consistency check only; it does not determine whether the words actually prove
+the player is dressed or starting. The human reviewer remains responsible for
+reading the cited official source and selecting the correct claim. Projected
+articles remain `PROJECTED_TO_PLAY` and cannot be upgraded by this check.
+
+The current unverified McDavid projection remains valid with blank excerpt and
+locator fields because it is not a verified confirmation. No model or betting
+status changes: the default remains `NO_BET`.

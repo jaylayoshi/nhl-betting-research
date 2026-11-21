@@ -18,12 +18,14 @@ SOURCE_FIELDS = (
     "team_abbrev", "opponent_abbrev", "player_id", "player_name",
     "position_group", "source_published_at_utc", "source_type",
     "source_claim", "source_publisher", "source_review_status",
-    "reviewed_at_utc", "source_url", "source_record_id",
+    "reviewed_at_utc", "source_evidence_excerpt", "source_evidence_locator",
+    "source_url", "source_record_id",
 )
 OUTPUT_FIELDS = (
     "observed_at_utc", "event_start_utc", "game_id", "game_date",
     "team_abbrev", "opponent_abbrev", "player_id", "player_name",
-    "position_group", "participation_status", "source_url", "source_record_id",
+    "position_group", "participation_status", "source_evidence_excerpt",
+    "source_evidence_locator", "source_url", "source_record_id",
 )
 SOURCE_TYPES = {"OFFICIAL_NHL", "OFFICIAL_TEAM", "CREDIBLE_MEDIA", "OTHER"}
 CLAIM_STATUS = {
@@ -153,6 +155,18 @@ def audit_source_evidence(
             elif row["source_review_status"].upper() == "VERIFIED":
                 raise ValueError(f"Row {row_number}: verified evidence requires source_published_at_utc.")
 
+            excerpt = row["source_evidence_excerpt"].strip()
+            locator = row["source_evidence_locator"].strip()
+            if len(excerpt) > 500:
+                raise ValueError(f"Row {row_number}: source_evidence_excerpt must be 500 characters or fewer.")
+            if len(locator) > 160:
+                raise ValueError(f"Row {row_number}: source_evidence_locator must be 160 characters or fewer.")
+            if row["source_review_status"].upper() == "VERIFIED":
+                if not excerpt:
+                    raise ValueError(f"Row {row_number}: VERIFIED evidence requires source_evidence_excerpt.")
+                if not locator:
+                    raise ValueError(f"Row {row_number}: VERIFIED evidence requires source_evidence_locator.")
+
             try:
                 game_id, player_id = int(row["game_id"]), int(row["player_id"])
                 datetime.strptime(row["game_date"], "%Y-%m-%d")
@@ -185,6 +199,11 @@ def audit_source_evidence(
                 raise ValueError(f"Row {row_number}: skater claim conflicts with position_group.")
             if row["source_claim"] in {"GOALIE_CONFIRMED_START", "GOALIE_EXPECTED_START"} and row["position_group"] != "goalies":
                 raise ValueError(f"Row {row_number}: goalie claim conflicts with position_group.")
+            if row["source_claim"] in CONFIRMED_CLAIMS and row["source_review_status"] == "VERIFIED":
+                if row["player_name"].casefold() not in excerpt.casefold():
+                    raise ValueError(
+                        f"Row {row_number}: confirmed evidence excerpt must include the exact player_name."
+                    )
 
             if row["source_review_status"] == "VERIFIED":
                 if not row["reviewed_at_utc"]:
@@ -233,6 +252,8 @@ def audit_source_evidence(
             "player_name": row["player_name"],
             "position_group": row["position_group"],
             "participation_status": CLAIM_STATUS[claim],
+            "source_evidence_excerpt": row["source_evidence_excerpt"],
+            "source_evidence_locator": row["source_evidence_locator"],
             "source_url": row["source_url"],
             "source_record_id": row["source_record_id"],
         })
@@ -260,7 +281,9 @@ def audit_source_evidence(
         "status": "NO_PLAYER_SOURCE_EVIDENCE" if not observations else "SOURCE_EVIDENCE_AUDITED",
         "betting_status": "NO_BET",
         "limitations": [
-            "The evidence ledger is manually maintained; this module does not scrape pages or authenticate source domains.",
+            "The evidence ledger is manually maintained; this module does not scrape pages or authenticate source content.",
+            "VERIFIED records preserve a short source excerpt and page locator; these are human-entered review evidence, not automated semantic verification.",
+            "For verified claims, the excerpt is limited to 500 characters, the locator to 160 characters, and confirmed claims must include the exact player_name text.",
             "VERIFIED is a human review attestation that the cited page supports the entered claim, not proof of actual participation.",
             "Only VERIFIED official NHL/team confirmation claims are passed through as CONFIRMED; unverified or non-official confirmation claims are held out.",
             "Projected lineup reports are EXPECTED, never CONFIRMED, unless a separate official dressed-player confirmation is explicitly cited.",
