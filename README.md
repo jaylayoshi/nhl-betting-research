@@ -1235,3 +1235,27 @@ orphans. The preceding isolated replay phase verifies that archived records can
 be restored into a temporary SQLite database. This reconciliation does not modify
 the database or archive, and it does not establish off-repository backup coverage,
 source authenticity, model quality, or betting value. NO_BET remains active.
+
+
+## Phase 3.8AB — independent verification of the committed raw archive
+
+After the daily workflow commits and pushes the raw archive, a separate read-only
+step fetches the current remote `main` ref and verifies the commit-to-remote
+handoff. It compares the complete set of working-tree archive JSON paths with
+the paths present in the commit tree, checks each archive file byte-for-byte
+against the committed blob, and requires the archive commit to be an ancestor
+of the fetched remote `origin/main` ref.
+
+The verification report records the commit SHA, remote reachability, file
+counts, byte-for-byte comparisons, missing/uncommitted paths, errors, and
+explicit no-mutation flags. The report is uploaded with the daily diagnostic
+artifacts. If the push did not preserve the commit on remote main, an archive
+file is uncommitted, a committed file is absent from the working tree, or any
+committed blob differs from the archive file, the workflow fails closed.
+
+Automated tests use isolated temporary Git repositories to cover a valid
+commit, working-tree tampering, uncommitted files, missing working-tree files,
+a reachable remote ref, and an unrelated remote history. This verifies
+repository commit/remote preservation and file-byte consistency; it does not
+prove off-site backup independence, NHL source authenticity, or betting value.
+The verifier is read-only and `NO_BET` remains active.
