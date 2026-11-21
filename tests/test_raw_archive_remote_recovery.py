@@ -86,6 +86,7 @@ def test_missing_remote_ref_fails_closed(tmp_path: Path) -> None:
 def test_empty_committed_archive_fails_closed(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     (repo / "archive" / "raw").mkdir(parents=True)
+    (repo / "archive" / "raw" / ".keep").write_text("tracked archive directory", encoding="utf-8")
     _git(repo, "init", "-b", "main")
     _git(repo, "config", "user.name", "Test")
     _git(repo, "config", "user.email", "test@example.com")
