@@ -114,3 +114,19 @@ def test_quality_audit_rejects_duplicate_player_snapshot(tmp_path):
     )
     assert quality["status"] == "FAILED"
     assert any("duplicate snapshot" in item for item in quality["errors"])
+
+
+
+def test_header_only_export_is_valid_and_schema_is_still_checked(tmp_path):
+    report, output = _run(tmp_path, [])
+    assert report["status"] == "PASSED"
+    assert report["normalized_player_observation_rows"] == 0
+
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    _write(output, ["wrong_column"], rows)
+    quality = audit_roster_player_observations(
+        tmp_path / "history.csv", output, tmp_path / "q.json"
+    )
+    assert quality["status"] == "FAILED"
+    assert any("schema" in item for item in quality["errors"])
