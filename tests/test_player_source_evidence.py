@@ -91,6 +91,9 @@ def test_latest_observation_supersedes_earlier_confirmation(tmp_path):
         source_claim="QUESTIONABLE",
         source_review_status="UNVERIFIED",
         reviewed_at_utc="",
+        review_player_identity="",
+        review_team_identity="",
+        review_claim_support="",
         source_record_id="later-status",
     )
     _, rows, _ = _run(tmp_path, [earlier, later])
