@@ -5,6 +5,7 @@ from nhl_research.nhl_api import (
     _validate_boxscore,
     _validate_game_collection,
     fetch_boxscore,
+    fetch_boxscore_observation,
     fetch_play_by_play,
     _validate_play_by_play,
     fetch_schedule,
@@ -189,3 +190,22 @@ def test_fetch_play_by_play_uses_game_id_and_validates(monkeypatch):
 def test_fetch_play_by_play_rejects_invalid_game_id():
     with pytest.raises(ValueError):
         fetch_play_by_play(-1)
+
+
+def test_boxscore_observation_accepts_missing_pregame_player_stats(monkeypatch):
+    from nhl_research import nhl_api
+    payload = {"id": 2024020001, "gameDate": "2024-10-04",
+               "homeTeam": {"id": 7}, "awayTeam": {"id": 1}}
+    monkeypatch.setattr(nhl_api, "fetch_json", lambda url: (payload, "2026-11-21T18:00:00Z"))
+    result, _, url = fetch_boxscore_observation(2024020001)
+    assert result == payload
+    assert url.endswith("/gamecenter/2024020001/boxscore")
+
+
+def test_boxscore_observation_rejects_malformed_stats_when_present(monkeypatch):
+    from nhl_research import nhl_api
+    payload = {"id": 2024020001, "gameDate": "2024-10-04",
+               "homeTeam": {"id": 7}, "awayTeam": {"id": 1}, "playerByGameStats": {}}
+    monkeypatch.setattr(nhl_api, "fetch_json", lambda url: (payload, "2026-11-21T18:00:00Z"))
+    with pytest.raises(NHLResponseError, match="statistics are missing"):
+        fetch_boxscore_observation(2024020001)

@@ -660,3 +660,19 @@ create model candidates. Any confirmed lineup or starter claim must still pass t
 human-reviewed evidence gate with an appropriate official source, excerpt, locator,
 and reviewer checklist. Failed captures and identity mismatches are reported rather
 than silently treated as empty rosters. Status remains `NO_BET`.
+
+
+## Phase 3.8C follow-up: pregame gamecenter response handling
+
+The prospective gamecenter collector now accepts a valid game identity response
+even when the NHL API has not yet published `playerByGameStats`. Such responses
+are archived as timestamped observations with status
+`BOXSCORE_CAPTURED_NO_PLAYER_STATS`; player counts remain blank rather than
+being represented as zero. If player statistics are present, their structure
+and player IDs are validated strictly. The historical completed-game boxscore
+validator remains unchanged and strict.
+
+Actual fetch and validation failures now include a bounded error message in the
+capture CSV, in addition to the exception class, to make subsequent failures
+diagnosable. This collector still does not confirm dressed players or starting
+goalies. Betting status remains `NO_BET`.

@@ -52,7 +52,7 @@ def test_capture_records_listed_players_but_never_confirms_participation(tmp_pat
     report = tmp_path / "report.json"
     db = tmp_path / "db.sqlite3"
     _schedule(schedule, [_game()])
-    monkeypatch.setattr(capture, "fetch_boxscore", lambda game_id: (_payload(), "2026-11-21T12:30:00Z", f"https://api-web.nhle.com/v1/gamecenter/{game_id}/boxscore"))
+    monkeypatch.setattr(capture, "fetch_boxscore_observation", lambda game_id: (_payload(), "2026-11-21T12:30:00Z", f"https://api-web.nhle.com/v1/gamecenter/{game_id}/boxscore"))
     result = capture.capture_upcoming_boxscores(
         schedule, db, output, report, now_utc=datetime(2026, 11, 21, 12, tzinfo=timezone.utc)
     )
@@ -80,7 +80,7 @@ def test_capture_skips_games_outside_window_or_not_future_ok(tmp_path, monkeypat
         _game("2026020304", "2026-11-21T23:00:00Z", schedule_state="TBD"),
     ])
     calls = []
-    monkeypatch.setattr(capture, "fetch_boxscore", lambda game_id: calls.append(game_id))
+    monkeypatch.setattr(capture, "fetch_boxscore_observation", lambda game_id: calls.append(game_id))
     result = capture.capture_upcoming_boxscores(
         schedule, tmp_path / "db.sqlite3", tmp_path / "out.csv", tmp_path / "report.json",
         now_utc=datetime(2026, 11, 21, 12, tzinfo=timezone.utc),
@@ -94,7 +94,7 @@ def test_capture_records_identity_mismatch_as_failed_not_roster_evidence(tmp_pat
     schedule = tmp_path / "schedule.csv"
     output = tmp_path / "out.csv"
     _schedule(schedule, [_game()])
-    monkeypatch.setattr(capture, "fetch_boxscore", lambda game_id: (_payload(game_date="2026-11-20"), "2026-11-21T12:30:00Z", "https://api-web.nhle.com/v1/gamecenter/2026020301/boxscore"))
+    monkeypatch.setattr(capture, "fetch_boxscore_observation", lambda game_id: (_payload(game_date="2026-11-20"), "2026-11-21T12:30:00Z", "https://api-web.nhle.com/v1/gamecenter/2026020301/boxscore"))
     result = capture.capture_upcoming_boxscores(
         schedule, tmp_path / "db.sqlite3", output, tmp_path / "report.json",
         now_utc=datetime(2026, 11, 21, 12, tzinfo=timezone.utc),
@@ -113,7 +113,7 @@ def test_partial_fetch_failure_is_visible_and_does_not_abort_other_games(tmp_pat
         if game_id == 2026020302:
             raise RuntimeError("temporarily unavailable")
         return _payload(), "2026-11-21T12:30:00Z", "https://api-web.nhle.com/v1/gamecenter/2026020301/boxscore"
-    monkeypatch.setattr(capture, "fetch_boxscore", fake_fetch)
+    monkeypatch.setattr(capture, "fetch_boxscore_observation", fake_fetch)
     result = capture.capture_upcoming_boxscores(
         schedule, tmp_path / "db.sqlite3", tmp_path / "out.csv", tmp_path / "report.json",
         now_utc=datetime(2026, 11, 21, 12, tzinfo=timezone.utc),
@@ -121,3 +121,37 @@ def test_partial_fetch_failure_is_visible_and_does_not_abort_other_games(tmp_pat
     assert result["captured_games"] == 1
     assert result["failed_games"] == 1
     assert result["status"] == "PARTIAL_CAPTURE"
+
+
+def test_capture_records_pregame_boxscore_without_player_stats(tmp_path, monkeypatch):
+    schedule = tmp_path / "schedule.csv"
+    output = tmp_path / "capture.csv"
+    _schedule(schedule, [_game()])
+    payload = _payload()
+    del payload["playerByGameStats"]
+    monkeypatch.setattr(capture, "fetch_boxscore_observation",
+        lambda game_id: (payload, "2026-11-21T12:30:00Z",
+                         f"https://api-web.nhle.com/v1/gamecenter/{game_id}/boxscore"))
+    result = capture.capture_upcoming_boxscores(
+        schedule, tmp_path / "db.sqlite3", output, tmp_path / "report.json",
+        now_utc=datetime(2026, 11, 21, 12, tzinfo=timezone.utc))
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert result["captured_games"] == 1 and result["failed_games"] == 0
+    assert {r["capture_status"] for r in rows} == {"BOXSCORE_CAPTURED_NO_PLAYER_STATS"}
+    assert {r["player_stats_status"] for r in rows} == {"NOT_YET_AVAILABLE"}
+    assert all(r["listed_player_rows"] == "" for r in rows)
+
+
+def test_capture_preserves_error_message_for_failed_request(tmp_path, monkeypatch):
+    schedule = tmp_path / "schedule.csv"
+    output = tmp_path / "capture.csv"
+    _schedule(schedule, [_game()])
+    monkeypatch.setattr(capture, "fetch_boxscore_observation",
+                        lambda game_id: (_ for _ in ()).throw(RuntimeError("diagnostic detail")))
+    capture.capture_upcoming_boxscores(
+        schedule, tmp_path / "db.sqlite3", output, tmp_path / "report.json",
+        now_utc=datetime(2026, 11, 21, 12, tzinfo=timezone.utc))
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert all(r["error_message"] == "diagnostic detail" for r in rows)

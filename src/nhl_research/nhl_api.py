@@ -145,6 +145,37 @@ def fetch_play_by_play(game_id: int) -> tuple[dict[str, Any], str, str]:
     return payload, retrieved_at, url
 
 
+def fetch_boxscore_observation(game_id: int) -> tuple[dict[str, Any], str, str]:
+    """Fetch gamecenter identity and optional pregame player statistics."""
+    if isinstance(game_id, bool) or not isinstance(game_id, int) or game_id <= 0:
+        raise ValueError("game_id must be a positive integer.")
+    url = f"{BASE_URL}/gamecenter/{game_id}/boxscore"
+    payload, retrieved_at = fetch_json(url)
+    if not isinstance(payload, dict) or payload.get("id") != game_id:
+        raise NHLResponseError("Boxscore observation is not an object for the requested game ID.")
+    if not isinstance(payload.get("gameDate"), str):
+        raise NHLResponseError("Boxscore observation is missing gameDate.")
+    for side in ("homeTeam", "awayTeam"):
+        if not isinstance(payload.get(side), dict):
+            raise NHLResponseError(f"Boxscore observation is missing {side}.")
+    if "playerByGameStats" in payload:
+        stats = payload["playerByGameStats"]
+        if not isinstance(stats, dict):
+            raise NHLResponseError("Boxscore playerByGameStats must be an object when present.")
+        for side in ("homeTeam", "awayTeam"):
+            team = stats.get(side)
+            if not isinstance(team, dict):
+                raise NHLResponseError(f"Boxscore player statistics are missing {side}.")
+            for group in ("forwards", "defense", "goalies"):
+                players = team.get(group)
+                if not isinstance(players, list):
+                    raise NHLResponseError(f"Boxscore {side} {group} must be an array.")
+                for index, player in enumerate(players):
+                    if not isinstance(player, dict) or not isinstance(player.get("playerId"), int):
+                        raise NHLResponseError(f"Boxscore {side} {group} player at index {index} has no integer playerId.")
+    return payload, retrieved_at, url
+
+
 def fetch_boxscore(game_id: int) -> tuple[dict[str, Any], str, str]:
     """Fetch and validate one completed or in-progress NHL game boxscore."""
     if isinstance(game_id, bool) or not isinstance(game_id, int) or game_id <= 0:

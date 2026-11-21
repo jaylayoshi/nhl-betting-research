@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from .nhl_api import fetch_boxscore
+from .nhl_api import fetch_boxscore_observation
 from .storage import connect, save_snapshot
 
 SCHEDULE_FIELDS = (
@@ -23,8 +23,8 @@ OUTPUT_FIELDS = (
     "captured_at_utc", "event_start_utc", "game_date", "game_id",
     "team_abbrev", "opponent_abbrev", "listed_forward_rows",
     "listed_defense_rows", "listed_goalie_rows", "listed_player_rows",
-    "capture_status", "participation_confirmation", "source_url",
-    "source_record_id", "error_type",
+    "capture_status", "player_stats_status", "participation_confirmation", "source_url",
+    "source_record_id", "error_type", "error_message",
 )
 
 
@@ -115,33 +115,40 @@ def capture_upcoming_boxscores(
             home = game["home_team_abbrev"].upper()
             away = game["away_team_abbrev"].upper()
             try:
-                payload, retrieved_at, source_url = fetch_boxscore(int(game["game_id"]))
+                payload, retrieved_at, source_url = fetch_boxscore_observation(int(game["game_id"]))
                 _validate_identity(payload, game)
                 snapshot_id = save_snapshot(
                     connection, source="nhl_api", source_url=source_url,
                     retrieved_at=retrieved_at, payload=payload,
                     event_id=str(game["game_id"]),
                 )
-                stats = payload["playerByGameStats"]
+                stats = payload.get("playerByGameStats")
                 for team, opponent, side in (
                     (home, away, "homeTeam"), (away, home, "awayTeam")
                 ):
-                    team_stats = stats[side]
-                    counts = {
-                        "listed_forward_rows": len(team_stats["forwards"]),
-                        "listed_defense_rows": len(team_stats["defense"]),
-                        "listed_goalie_rows": len(team_stats["goalies"]),
-                    }
+                    if isinstance(stats, dict):
+                        team_stats = stats[side]
+                        counts = {
+                            "listed_forward_rows": len(team_stats["forwards"]),
+                            "listed_defense_rows": len(team_stats["defense"]),
+                            "listed_goalie_rows": len(team_stats["goalies"]),
+                        }
+                        listed = sum(counts.values())
+                        capture_status, stats_status = "BOXSCORE_CAPTURED", "AVAILABLE"
+                    else:
+                        counts = {"listed_forward_rows": "", "listed_defense_rows": "", "listed_goalie_rows": ""}
+                        listed = ""
+                        capture_status, stats_status = "BOXSCORE_CAPTURED_NO_PLAYER_STATS", "NOT_YET_AVAILABLE"
                     output.append({
                         "captured_at_utc": retrieved_at, "event_start_utc": game["event_start_utc"],
                         "game_date": game["game_date"], "game_id": game["game_id"],
                         "team_abbrev": team, "opponent_abbrev": opponent, **counts,
-                        "listed_player_rows": sum(counts.values()),
-                        "capture_status": "BOXSCORE_CAPTURED",
+                        "listed_player_rows": listed,
+                        "capture_status": capture_status, "player_stats_status": stats_status,
                         "participation_confirmation": "NOT_ESTABLISHED",
                         "source_url": source_url,
                         "source_record_id": f"{game['game_id']}:{snapshot_id}",
-                        "error_type": "",
+                        "error_type": "", "error_message": "",
                     })
                 captured_games += 1
             except Exception as exc:
@@ -154,10 +161,12 @@ def capture_upcoming_boxscores(
                         "listed_forward_rows": "", "listed_defense_rows": "",
                         "listed_goalie_rows": "", "listed_player_rows": "",
                         "capture_status": "CAPTURE_FAILED",
+                        "player_stats_status": "UNKNOWN",
                         "participation_confirmation": "NOT_ESTABLISHED",
                         "source_url": f"https://api-web.nhle.com/v1/gamecenter/{game['game_id']}/boxscore",
                         "source_record_id": str(game["game_id"]),
                         "error_type": type(exc).__name__,
+                        "error_message": str(exc)[:300],
                     })
     finally:
         connection.close()
