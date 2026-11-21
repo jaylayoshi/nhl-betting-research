@@ -50,8 +50,8 @@ def audit_roster_player_observations(
     history = _read(history_csv)
     observations = _read(observations_csv)
     errors: list[str] = []
-    if set(_headers(observations_csv)) != AUDIT_FIELDS:
-        errors.append("normalized output schema does not exactly match the required fields")
+    if tuple(_headers(observations_csv)) != OUTPUT_FIELDS:
+        errors.append("normalized output schema does not exactly match the required fields and order")
     expected: list[dict[str, str]] = []
     seen_team_observations: set[tuple[str, str, str, str]] = set()
     seen_player_observations: set[tuple[str, str, str, str, str]] = set()
