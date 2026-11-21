@@ -815,3 +815,20 @@ produce a mismatch flag and require human review. A position-family match does n
 prove that a player dressed, and a goalie position code does not identify the starter.
 No roster-only player is promoted into the reviewed evidence ledger. The pipeline
 continues to preserve the supplied participation status and remains `NO_BET`.
+
+
+## Phase 3.8J: normalized player-level roster observations
+
+The lineup monitor now exports `roster_player_observations.csv`, with one row
+per player per captured team/game roster observation. Each row preserves the
+capture timestamp, game/team identity, player ID and displayed name, team ID,
+position code and position family, sweater number when available, snapshot ID,
+payload SHA-256, and source URL.
+
+Repeated captures intentionally remain separate observations. Missing
+`rosterSpots` fields and explicit empty arrays are reported separately and
+produce no player rows. The independent normalization audit requires the
+per-player detail IDs to exactly match the source-listed IDs and keeps
+`participation_confirmation=NOT_ESTABLISHED`. A roster listing is not proof
+that a player dressed or started in goal. The output is research data only;
+`NO_BET` remains in force.
