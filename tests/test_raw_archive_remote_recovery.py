@@ -90,7 +90,8 @@ def test_empty_committed_archive_fails_closed(tmp_path: Path) -> None:
     _git(repo, "init", "-b", "main")
     _git(repo, "config", "user.name", "Test")
     _git(repo, "config", "user.email", "test@example.com")
-    _git(repo, "commit", "--allow-empty", "-m", "empty")
+    _git(repo, "add", "archive/raw")
+    _git(repo, "commit", "-m", "tracked empty archive")
     _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
 
     report = verify_remote_archive_recovery(repository=repo)
