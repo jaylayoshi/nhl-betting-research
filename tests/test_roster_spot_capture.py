@@ -49,7 +49,10 @@ def test_roster_spot_capture_records_available_ids(tmp_path, monkeypatch):
             "event_start_utc": "2026-11-21T20:00:00Z", "game_date": "2026-11-21",
             "game_id": "2026020001", "game_state": "FUT", "schedule_state": "OK",
         })
-    monkeypatch.setattr(roster_spot_capture, "connect", lambda path: object())
+    class DummyConnection:
+        def close(self):
+            pass
+    monkeypatch.setattr(roster_spot_capture, "connect", lambda path: DummyConnection())
     monkeypatch.setattr(roster_spot_capture, "save_snapshot", lambda *args, **kwargs: 7)
     monkeypatch.setattr(
         roster_spot_capture, "fetch_play_by_play_observation",
