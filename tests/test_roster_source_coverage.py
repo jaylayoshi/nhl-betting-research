@@ -98,3 +98,20 @@ def test_rejects_duplicate_snapshot_team_observation(tmp_path):
     row = _row("VAN", "EDM", "AVAILABLE", "0", "2026-11-21T17:30:00Z", "1")
     with pytest.raises(ValueError, match="duplicate"):
         _run(tmp_path, [row, row])
+
+
+
+def test_latest_explicit_empty_roster_preserves_zero_counts(tmp_path):
+    history = [
+        _row("VAN", "EDM", "AVAILABLE", "0", "2026-11-21T17:30:00Z", "1", "0"),
+        _row("EDM", "VAN", "NOT_YET_AVAILABLE", "", "2026-11-21T17:30:00Z", "1"),
+    ]
+    _run(tmp_path, history)
+    with (tmp_path / "coverage.csv").open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    van = next(r for r in rows if r["team_abbrev"] == "VAN")
+    edm = next(r for r in rows if r["team_abbrev"] == "EDM")
+    assert van["latest_roster_spots_status"] == "AVAILABLE_EMPTY"
+    assert van["latest_listed_player_count"] == "0"
+    assert van["latest_listed_goalie_count"] == "0"
+    assert edm["latest_listed_player_count"] == ""
