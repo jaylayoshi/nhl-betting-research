@@ -46,6 +46,7 @@ def audit_roster_source_coverage(
     *,
     now_utc: datetime | None = None,
     stale_after_minutes: int = 60,
+    monitor_window_hours: int = 12,
 ) -> dict[str, Any]:
     now = now_utc or datetime.now(timezone.utc)
     if now.tzinfo is None or now.utcoffset() is None or now.utcoffset().total_seconds() != 0:
@@ -53,6 +54,8 @@ def audit_roster_source_coverage(
     now = now.astimezone(timezone.utc)
     if isinstance(stale_after_minutes, bool) or not isinstance(stale_after_minutes, int) or stale_after_minutes <= 0:
         raise ValueError("stale_after_minutes must be a positive integer")
+    if isinstance(monitor_window_hours, bool) or not isinstance(monitor_window_hours, int) or monitor_window_hours <= 0:
+        raise ValueError("monitor_window_hours must be a positive integer")
 
     schedule = _read(schedule_csv)
     required_schedule = {"game_id", "game_date", "event_start_utc", "game_state",
@@ -121,18 +124,21 @@ def audit_roster_source_coverage(
                 else "AVAILABLE_NONEMPTY" if latest and int(latest["listed_player_count"]) > 0
                 else "AVAILABLE_EMPTY" if latest else "NO_CAPTURE"
             )
+            event_start = _utc(game["event_start_utc"], "event_start_utc")
+            minutes_until = (event_start - now).total_seconds() / 60
+            outside_capture_window = not rows and minutes_until > monitor_window_hours * 60
             if populated:
                 coverage = "POPULATED"
             elif empty:
                 coverage = "EMPTY_ONLY"
             elif missing:
                 coverage = "FIELD_NOT_AVAILABLE"
+            elif outside_capture_window:
+                coverage = "OUTSIDE_MONITOR_WINDOW"
             else:
                 coverage = "NO_CAPTURE"
-            event_start = _utc(game["event_start_utc"], "event_start_utc")
-            minutes_until = (event_start - now).total_seconds() / 60
             age = (now - _utc(latest["captured_at_utc"], "latest capture")).total_seconds() / 60 if latest else None
-            freshness = "NO_CAPTURE" if age is None else "STALE" if age > stale_after_minutes else "FRESH"
+            freshness = ("NOT_IN_WINDOW" if outside_capture_window else "NO_CAPTURE") if age is None else "STALE" if age > stale_after_minutes else "FRESH"
             if latest and latest["roster_spots_status"] == "AVAILABLE":
                 latest_count = latest["listed_player_count"]
                 latest_goalies = latest["listed_goalie_count"]
@@ -164,14 +170,15 @@ def audit_roster_source_coverage(
         writer.writeheader()
         writer.writerows(output)
     counts = {status: sum(r["source_coverage_status"] == status for r in output)
-              for status in ("POPULATED", "EMPTY_ONLY", "FIELD_NOT_AVAILABLE", "NO_CAPTURE")}
+              for status in ("POPULATED", "EMPTY_ONLY", "FIELD_NOT_AVAILABLE", "NO_CAPTURE", "OUTSIDE_MONITOR_WINDOW")}
     fresh_counts = {status: sum(r["freshness_status"] == status for r in output)
-                    for status in ("FRESH", "STALE", "NO_CAPTURE")}
+                    for status in ("FRESH", "STALE", "NO_CAPTURE", "NOT_IN_WINDOW")}
     report = {
         "scheduled_games": len(games), "scheduled_team_game_rows": len(output),
         "stale_after_minutes": stale_after_minutes,
         "source_coverage_status_counts": counts,
         "freshness_status_counts": fresh_counts,
+        "monitor_window_hours": monitor_window_hours,
         "games_with_any_populated_team_roster": sum(
             any(r["game_id"] == gid and r["source_coverage_status"] == "POPULATED" for r in output)
             for gid in games
@@ -203,12 +210,14 @@ def main() -> int:
     parser.add_argument("--output", default="data/processed/roster_source_coverage.csv")
     parser.add_argument("--report", default="data/processed/roster_source_coverage_report.json")
     parser.add_argument("--stale-after-minutes", type=int, default=60)
+    parser.add_argument("--monitor-window-hours", type=int, default=12)
     args = parser.parse_args()
     report = audit_roster_source_coverage(args.schedule, args.history, args.output, args.report,
-                                          stale_after_minutes=args.stale_after_minutes)
+                                          stale_after_minutes=args.stale_after_minutes,
+                                          monitor_window_hours=args.monitor_window_hours)
     print("NHL roster source coverage and freshness audit complete.")
     for key in ("scheduled_games", "scheduled_team_game_rows", "source_coverage_status_counts",
-                "freshness_status_counts", "games_with_any_populated_team_roster",
+                "freshness_status_counts", "monitor_window_hours", "games_with_any_populated_team_roster",
                 "games_with_both_team_rosters_populated", "status", "betting_status"):
         print(f"{key}: {report[key]}")
     print("Coverage and freshness are source-observation metrics, not participation evidence.")
