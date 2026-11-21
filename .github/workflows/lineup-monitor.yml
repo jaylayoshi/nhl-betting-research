@@ -131,6 +131,12 @@ jobs:
         run: |
           python -m nhl_research.player_evidence_ledger --baseline data/processed/pregame_player_slate_baseline.csv --current data/market/pregame_player_slate.csv --report data/processed/player_evidence_ledger_report.json
 
+      - name: Validate proposed player evidence submission (staging only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_evidence_submission --submission data/market/player_evidence_submission.csv --schedule data/processed/monitor_schedule.csv --ledger data/market/pregame_player_slate.csv --output data/processed/player_evidence_submission_validated.csv --report data/processed/player_evidence_submission_validation_report.json
+
       - name: Audit reviewed player-source evidence
         env:
           PYTHONPATH: src
