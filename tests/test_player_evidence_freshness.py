@@ -54,7 +54,7 @@ def test_fresh_evidence_is_current_and_status_preserved(tmp_path):
 
 
 def test_stale_confirmation_near_event_enters_review_now_queue(tmp_path):
-    report = _run(tmp_path, [_row()], now=datetime(2026, 11, 21, 18, tzinfo=timezone.utc))
+    report = _run(tmp_path, [_row(observed="2026-11-21T16:30:00Z", reviewed="2026-11-21T16:35:00Z")], now=datetime(2026, 11, 21, 18, tzinfo=timezone.utc))
     assert report["stale_confirmed_rows"] == 1
     with (tmp_path / "freshness.csv").open(newline="", encoding="utf-8") as handle:
         row = next(csv.DictReader(handle))
@@ -65,7 +65,7 @@ def test_stale_confirmation_near_event_enters_review_now_queue(tmp_path):
 
 def test_stale_evidence_far_from_event_is_review_before_game(tmp_path):
     report = _run(
-        tmp_path, [_row(event="2026-11-22T12:00:00Z")],
+        tmp_path, [_row(observed="2026-11-21T16:30:00Z", event="2026-11-22T12:00:00Z", reviewed="2026-11-21T16:35:00Z")],
         now=datetime(2026, 11, 21, 18, tzinfo=timezone.utc),
     )
     with (tmp_path / "freshness.csv").open(newline="", encoding="utf-8") as handle:
@@ -102,7 +102,7 @@ def test_non_utc_timestamp_is_rejected(tmp_path):
 
 def test_evidence_after_event_is_rejected(tmp_path):
     with pytest.raises(ValueError, match="precede"):
-        _run(tmp_path, [_row(observed="2026-11-21T23:01:00Z")])
+        _run(tmp_path, [_row(observed="2026-11-21T23:01:00Z")], now=datetime(2026, 11, 22, 0, tzinfo=timezone.utc))
 
 
 def test_invalid_threshold_is_rejected(tmp_path):
