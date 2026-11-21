@@ -31,7 +31,7 @@ def _row(**overrides):
         "source_publisher": "Vancouver Canucks",
         "source_review_status": "VERIFIED",
         "reviewed_at_utc": "2026-11-20T15:05:00Z",
-        "source_evidence_excerpt": "Connor McDavid is confirmed dressed for tonight's game.",
+        "source_evidence_excerpt": "Example Player is confirmed dressed for tonight's game.",
         "source_evidence_locator": "Game-day lineup announcement, forward lines",
         "source_url": "https://www.nhl.com/canucks/news/lineup",
         "source_record_id": "lineup-1",
@@ -138,7 +138,7 @@ def test_confirmed_excerpt_must_include_exact_player_name(tmp_path):
 
 def test_verified_excerpt_and_locator_are_preserved_in_approved_slate(tmp_path):
     _, rows, _ = _run(tmp_path, [_row()])
-    assert rows[0]["source_evidence_excerpt"] == "Connor McDavid is confirmed dressed for tonight's game."
+    assert rows[0]["source_evidence_excerpt"] == "Example Player is confirmed dressed for tonight's game."
     assert rows[0]["source_evidence_locator"] == "Game-day lineup announcement, forward lines"
 
 def test_verified_official_nhl_domain_is_accepted(tmp_path):
