@@ -90,7 +90,7 @@ def test_new_observation_must_be_later_than_ledger(tmp_path):
 
 def test_partial_submission_row_rejected(tmp_path):
     row=_row(); row["player_name"]=""
-    with pytest.raises(ValueError,match="partially completed"):
+    with pytest.raises(ValueError,match="required source evidence fields"):
         _run(tmp_path,[row])
 
 
