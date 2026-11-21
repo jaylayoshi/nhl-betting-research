@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nhl-raw-snapshot-archive
+  group: daily-nhl-data-archive
   cancel-in-progress: false
 
 jobs:
@@ -197,8 +197,20 @@ jobs:
             # Rebase the just-created archive commit onto any concurrent main update.
             # Archive filenames are timestamped and independent, so non-overlapping
             # snapshots can be preserved without overwriting another run.
-            git pull --rebase origin main
-            git push origin HEAD:main
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                pushed=1
+                break
+              fi
+              echo "Archive push attempt $attempt failed; retrying after rebase."
+              sleep 2
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "Unable to push archive after 5 attempts."
+              exit 1
+            fi
           fi
 
       - name: Upload prospective schedule and feature artifacts
