@@ -1123,3 +1123,26 @@ feature generation, inconsistent eligibility fields, and non-UTC timestamps.
 These checks improve internal pipeline integrity only; they do not authenticate
 source truth, establish betting value, or authorize a wager. `NO_BET` remains
 active.
+
+
+## Phase 3.8W — fail-closed workflow enforcement tests
+
+The downstream eligibility audit now has a CLI-level failure-path test using
+isolated temporary CSV files. The test deliberately supplies a feature row for
+an excluded player and verifies that the real command exits nonzero while
+writing a diagnostic report with `status=FAILED`, explicit errors,
+`betting_status=NO_BET`, and `permanent_ledger_modified=false`. No production
+ledger, archive, or workflow data is touched by this test.
+
+The daily workflow makes the permanent raw snapshot archive commit explicitly
+conditional on `success()`. Because the independent eligibility audit runs
+before that commit, an audit failure prevents the archive-commit step from
+running. The prospective artifact upload remains `always()` so failed-run
+diagnostics, including the eligibility report when generated, remain available
+for inspection.
+
+A workflow-structure regression test verifies the audit/commit/upload ordering,
+the success-only archive condition, and failure-diagnostic artifact retention.
+These tests verify the designed failure path and workflow ordering; they do not
+claim that the NHL evidence is authentic or that any wager is justified.
+`NO_BET` remains active.
