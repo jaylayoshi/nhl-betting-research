@@ -736,3 +736,21 @@ availability timestamp is not necessarily the NHL publication timestamp, and
 a player ID in `rosterSpots` is not proof of participation. Any confirmed
 claim must still pass the existing official-source and human-review evidence
 gate. The system remains `NO_BET`.
+
+
+## Phase 3.8F: normalized roster-spot team and position audit
+
+The play-by-play collector now uses the observed `rosterSpots` object fields:
+player ID, team ID, position code, displayed name, and sweater number. It
+validates that each roster spot's team ID is one of the scheduled game's home
+or away team IDs, and that the play-by-play home/away identity agrees with the
+schedule when those fields are present.
+
+In addition to the game-level `roster_spot_capture.csv`, it writes
+`roster_spot_players.csv` with one timestamped row per source-listed player.
+The report includes home/away source-list counts and goalie-position counts.
+These counts describe the API's roster list only: a `G` position code is not
+a confirmed starter, and a listed skater is not confirmed dressed. The raw
+source response remains archived unchanged. Empty arrays remain distinct from
+missing fields, and invalid team IDs fail that game's normalized capture.
+The system remains `NO_BET`.
