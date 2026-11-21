@@ -775,3 +775,29 @@ or disappearing from this API list is not classified as dressed, scratched,
 or starting. Goalie position is not a starter announcement. The first
 observation timestamp is bounded by the monitor cadence, not exact NHL
 publication time. The system remains `NO_BET`.
+
+
+## Phase 3.8H: roster/evidence identity reconciliation
+
+The scheduled lineup monitor now validates the human-reviewed player evidence
+ledger and compares its latest upcoming-game player IDs with the latest
+team-specific `rosterSpots` observations. It writes:
+
+- `pregame_player_slate_source_approved.csv` and
+  `player_source_evidence_report.json`: current evidence-gate output.
+- `roster_evidence_reconciliation.csv`: one row per evidence ID and
+  source-listed roster-only ID.
+- `roster_evidence_reconciliation_report.json`: match, timing, team-conflict,
+  missing-field, empty-list, and roster-only counts.
+
+The reconciliation validates exact game/date/event/team identity. It distinguishes
+a matching roster observation captured before the evidence observation from one
+captured after it; later observations are never backdated. It also distinguishes
+a missing `rosterSpots` field from an explicit empty array. Player IDs listed
+for the opposing team are flagged as team conflicts. Roster-only IDs remain
+unclassified by participation status.
+
+A matching ID/game/team is identity consistency only. The roster history does
+not establish player position or prove that a player dressed; goalie IDs do not
+establish starting-goalie status. No automated status upgrade occurs, and the
+workflow remains `NO_BET`.
