@@ -82,7 +82,7 @@ def test_flags_evidence_player_not_in_nonempty_roster(tmp_path):
 
 def test_roster_only_ids_are_reported_without_participation_claim(tmp_path):
     report = _run(tmp_path, roster_ids="[101,202]")
-    assert report["roster_ids_without_evidence_rows"] == 1
+    assert report["roster_ids_without_evidence_rows"] == 2
     with (tmp_path/"out.csv").open(newline="", encoding="utf-8") as handle:
         rows=list(csv.DictReader(handle))
     roster_only=next(r for r in rows if r["player_id"]=="202")
