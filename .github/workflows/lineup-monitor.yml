@@ -124,6 +124,12 @@ jobs:
         run: |
           python -m nhl_research.player_source_evidence --input data/market/pregame_player_slate.csv --output data/processed/pregame_player_slate_source_approved.csv --report data/processed/player_source_evidence_report.json
 
+      - name: Audit reviewed player evidence freshness
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_evidence_freshness --input data/processed/pregame_player_slate_source_approved.csv --output data/processed/player_evidence_freshness.csv --report data/processed/player_evidence_freshness_report.json --stale-after-minutes 60 --priority-window-hours 6
+
       - name: Reconcile roster IDs with reviewed player evidence
         env:
           PYTHONPATH: src
@@ -178,6 +184,8 @@ jobs:
             data/processed/roster_source_coverage_report.json
             data/processed/pregame_player_slate_source_approved.csv
             data/processed/player_source_evidence_report.json
+            data/processed/player_evidence_freshness.csv
+            data/processed/player_evidence_freshness_report.json
             data/processed/roster_evidence_reconciliation.csv
             data/processed/roster_evidence_reconciliation_report.json
             data/processed/lineup_monitoring_history.csv
