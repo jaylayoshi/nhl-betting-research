@@ -1146,3 +1146,27 @@ the success-only archive condition, and failure-diagnostic artifact retention.
 These tests verify the designed failure path and workflow ordering; they do not
 claim that the NHL evidence is authentic or that any wager is justified.
 `NO_BET` remains active.
+
+
+## Phase 3.8X — isolated fail-closed archive integration test
+
+A separately dispatchable GitHub Actions workflow,
+`.github/workflows/fail-closed-integration-test.yml`, injects a deliberately
+invalid eligibility handoff using temporary synthetic CSV files. The test
+invokes the real prospective feature/prediction eligibility CLI and expects
+it to fail and write a diagnostic report.
+
+The simulated archive-commit step uses the same `if: success()` gate as the
+production archive commit. It must be skipped after the injected audit failure.
+The workflow uploads the failure report and an archive-commit sentinel with
+`if: always()`; a separate verification job checks that the report says
+`FAILED`, retains errors, remains `NO_BET`, marks the permanent ledger
+unmodified, and that the sentinel remains `NOT_RUN`.
+
+This test uses only synthetic files and read-only repository permissions. It
+does not write to `archive/raw`, push commits, access or alter the permanent
+player evidence ledger, or generate betting recommendations. The injected
+audit job is expected to show a failure because the test deliberately triggers
+the fail-closed condition; the verification job must pass for the integration
+test to be considered successful. The production daily archive workflow is
+not modified by this test phase.
