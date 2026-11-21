@@ -156,6 +156,12 @@ jobs:
         run: |
           python -m nhl_research.raw_archive_replay --archive-dir archive/raw --report data/processed/raw_archive_replay_report.json
 
+      - name: Reconcile current database captures against cumulative archive
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.raw_archive_reconciliation --database data/database/nhl_research.sqlite3 --archive-dir archive/raw --report data/processed/raw_archive_reconciliation_report.json
+
       - name: Export historical player-game rows for prospective features
         env:
           PYTHONPATH: src
@@ -281,6 +287,7 @@ jobs:
             data/processed/prospective_prediction_eligibility_report.json
             data/processed/raw_archive_integrity_report.json
             data/processed/raw_archive_replay_report.json
+            data/processed/raw_archive_reconciliation_report.json
             data/processed/prospective_models/
           if-no-files-found: warn
           retention-days: 90
