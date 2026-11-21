@@ -1007,3 +1007,28 @@ unsupported confirmation claims, missing review attestations, and
 post-start observations. The worksheet itself is an artifact-only aid and
 is never read as evidence by the pipeline. It does not authenticate source
 content or prove participation. The system remains `NO_BET`.
+
+
+## Phase 3.8Q: pre-submission player evidence validation
+
+A separate, header-only input file,
+`data/market/player_evidence_submission.csv`, is available for proposed
+new evidence rows. The lineup monitor validates this file against the latest
+captured schedule and the current append-only evidence ledger before the normal
+source-evidence audit.
+
+The validator checks exact game/date/event/team identity, future-event state,
+UTC observation timing before puck drop, later observations for an existing
+game/player, unique record IDs, complete rows, and the production source-evidence
+rules for official domains, claim/evidence compatibility, excerpts, locators,
+and reviewer attestations. Completely blank template rows are ignored; partial
+rows fail closed.
+
+Validated rows are written only to
+`player_evidence_submission_validated.csv` as a staging artifact. The validator
+never modifies or appends to `pregame_player_slate.csv`. A human must inspect
+the staging output, then deliberately copy approved new rows into the permanent
+ledger as new rows. The append-only ledger audit and regular source-evidence
+audit still run afterward. A passing validator does not authenticate the source
+or prove participation. No predictions or recommendations are created;
+`NO_BET` remains active.
