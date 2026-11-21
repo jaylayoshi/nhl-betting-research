@@ -15,7 +15,7 @@ from typing import Any
 HISTORY_FIELDS = (
     "captured_at_utc", "game_id", "game_date", "event_start_utc",
     "team_abbrev", "opponent_abbrev", "roster_spots_status",
-    "listed_player_count", "listed_goalie_count", "listed_player_ids_json",
+    "listed_player_count", "listed_goalie_count", "listed_player_ids_json", "listed_player_details_json",
     "added_player_ids_json", "removed_player_ids_json",
     "source_list_change_detected", "participation_confirmation",
     "snapshot_id", "payload_sha256", "source_url",
@@ -177,6 +177,21 @@ def audit_roster_spot_history(
                 (game["away_team_abbrev"], game["home_team_abbrev"]),
             ):
                 current = {p["playerId"] for p in by_team[team]}
+                details = []
+                for player in sorted(by_team[team], key=lambda item: item["playerId"]):
+                    def name_part(value):
+                        if not isinstance(value, dict):
+                            return ""
+                        return str(value.get("default") or next(iter(value.values()), ""))
+                    details.append({
+                        "player_id": player["playerId"],
+                        "player_name": " ".join(part for part in (
+                            name_part(player.get("firstName")), name_part(player.get("lastName"))
+                        ) if part),
+                        "team_id": player["teamId"],
+                        "position_code": player["positionCode"],
+                        "sweater_number": player.get("sweaterNumber", ""),
+                    })
                 old = previous.get(team)
                 added = sorted(current - old) if old is not None and present else []
                 removed = sorted(old - current) if old is not None and present else []
@@ -192,6 +207,7 @@ def audit_roster_spot_history(
                     "listed_player_count": len(by_team[team]) if present else "",
                     "listed_goalie_count": sum(p["positionCode"] == "G" for p in by_team[team]) if present else "",
                     "listed_player_ids_json": json.dumps(sorted(current)) if present else "",
+                    "listed_player_details_json": json.dumps(details, sort_keys=True) if present else "",
                     "added_player_ids_json": json.dumps(added) if present else "",
                     "removed_player_ids_json": json.dumps(removed) if present else "",
                     "source_list_change_detected": changed,
@@ -244,6 +260,7 @@ def audit_roster_spot_history(
         "betting_status": "NO_BET",
         "limitations": [
             "rosterSpots is a source-listed collection, not proof of participation.",
+            "Per-player names, IDs, team IDs, position codes, and sweater numbers are preserved as source observations, not participation or starter evidence.",
             "Goalie positionCode G is not a starting-goalie announcement.",
             "Added/removed IDs are source-response changes only, not scratch labels.",
             "First observed timestamps are bounded by capture cadence, not exact publication times.",

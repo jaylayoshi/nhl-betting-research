@@ -18,6 +18,8 @@ OUTPUT_FIELDS = (
     "roster_observed_at_utc", "roster_spots_status", "roster_identity_status",
     "roster_team_abbrev", "roster_listed_player_count", "source_list_position_known",
     "identity_consistency_only", "participation_confirmation",
+    "roster_player_name", "roster_position_code", "roster_team_id",
+    "name_consistency_status", "position_consistency_status",
 )
 STATUSES = {
     "MATCHED_TEMPORALLY_ORDERED", "MATCHED_ROSTER_CAPTURED_AFTER_EVIDENCE",
@@ -58,7 +60,7 @@ def reconcile_roster_evidence(
     history_rows = _read(roster_history_csv, {
         "captured_at_utc", "game_id", "game_date", "event_start_utc",
         "team_abbrev", "opponent_abbrev", "roster_spots_status",
-        "listed_player_count", "listed_player_ids_json", "snapshot_id",
+        "listed_player_count", "listed_player_ids_json", "listed_player_details_json", "snapshot_id",
     })
     latest_roster: dict[tuple[str, str], dict[str, Any]] = {}
     for row in history_rows:
@@ -77,6 +79,7 @@ def reconcile_roster_evidence(
         if row["roster_spots_status"] not in {"AVAILABLE", "NOT_YET_AVAILABLE"}:
             raise ValueError(f"Unsupported roster_spots_status for game {gid}.")
         ids: set[int] = set()
+        details: dict[int, dict[str, Any]] = {}
         if row["roster_spots_status"] == "AVAILABLE":
             try:
                 raw_ids = json.loads(row["listed_player_ids_json"])
@@ -88,11 +91,28 @@ def reconcile_roster_evidence(
                 if isinstance(value, bool) or not isinstance(value, int) or value <= 0 or value in ids:
                     raise ValueError(f"Invalid or duplicate roster player ID for game {gid}.")
                 ids.add(value)
+            try:
+                raw_details = json.loads(row["listed_player_details_json"])
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Invalid roster player details JSON for game {gid}.") from exc
+            if not isinstance(raw_details, list):
+                raise ValueError(f"Roster player details must be an array for game {gid}.")
+            for detail in raw_details:
+                if not isinstance(detail, dict):
+                    raise ValueError(f"Roster player detail must be an object for game {gid}.")
+                detail_id = detail.get("player_id")
+                if isinstance(detail_id, bool) or not isinstance(detail_id, int) or detail_id not in ids or detail_id in details:
+                    raise ValueError(f"Invalid or duplicate roster detail player ID for game {gid}.")
+                if detail.get("position_code") not in {"C", "L", "R", "D", "G"}:
+                    raise ValueError(f"Invalid roster detail position for game {gid}.")
+                details[detail_id] = detail
+            if set(details) != ids:
+                raise ValueError(f"Roster player details do not cover roster IDs for game {gid}.")
         key = (gid, team)
         old = latest_roster.get(key)
         if old is None or row["captured_at_utc"] > old["captured_at_utc"]:
             latest_roster[key] = {
-                **row, "_ids": ids,
+                **row, "_ids": ids, "_details": details,
             }
 
     evidence_rows = _read(approved_evidence_csv, {
@@ -153,6 +173,21 @@ def reconcile_roster_evidence(
             "source_list_position_known": "NO",
             "identity_consistency_only": "YES" if status.startswith("MATCHED") else "NO",
             "participation_confirmation": "NOT_ESTABLISHED",
+            "roster_player_name": roster.get("_details", {}).get(int(row["player_id"]), {}).get("player_name", "") if roster and str(row.get("player_id", "")).isdigit() else "",
+            "roster_position_code": roster.get("_details", {}).get(int(row["player_id"]), {}).get("position_code", "") if roster and str(row.get("player_id", "")).isdigit() else "",
+            "roster_team_id": roster.get("_details", {}).get(int(row["player_id"]), {}).get("team_id", "") if roster and str(row.get("player_id", "")).isdigit() else "",
+            "name_consistency_status": (
+                "UNKNOWN" if not roster or int(row["player_id"]) not in roster.get("_details", {})
+                else "MATCH" if not row.get("player_name") or str(row["player_name"]).casefold().strip() == str(roster["_details"][int(row["player_id"])].get("player_name", "")).casefold().strip()
+                else "MISMATCH"
+            ),
+            "position_consistency_status": (
+                "UNKNOWN" if not roster or int(row["player_id"]) not in roster.get("_details", {})
+                else "MATCH" if (
+                    (row.get("position_group") == "goalies" and roster["_details"][int(row["player_id"])]["position_code"] == "G")
+                    or (row.get("position_group") == "skaters" and roster["_details"][int(row["player_id"])]["position_code"] in {"C", "L", "R", "D"})
+                ) else "MISMATCH"
+            ),
         })
 
     for (gid, pid), evidence in sorted(latest_evidence.items()):
@@ -193,6 +228,9 @@ def reconcile_roster_evidence(
                 "event_start_utc": roster["event_start_utc"], "player_id": pid,
                 "team_abbrev": team, "opponent_abbrev": opponent,
             }
+                detail = roster.get("_details", {}).get(pid, {})
+            row["player_name"] = detail.get("player_name", "")
+            row["position_group"] = "goalies" if detail.get("position_code") == "G" else "skaters"
             emit(row, "ROSTER_ID_WITHOUT_EVIDENCE", roster, team)
 
     output.sort(key=lambda r: (r["event_start_utc"], r["game_id"], int(r["player_id"]), r["team_abbrev"]))
@@ -213,12 +251,15 @@ def reconcile_roster_evidence(
         "team_mismatch_rows": counts["TEAM_MISMATCH"],
         "evidence_not_in_latest_roster_rows": counts["EVIDENCE_ID_NOT_IN_LATEST_ROSTER"] + counts["NOT_LISTED_IN_EMPTY_SOURCE_LIST"],
         "roster_ids_without_evidence_rows": counts["ROSTER_ID_WITHOUT_EVIDENCE"],
+        "player_name_mismatch_rows": sum(r["name_consistency_status"] == "MISMATCH" for r in output),
+        "position_group_mismatch_rows": sum(r["position_consistency_status"] == "MISMATCH" for r in output),
         "status": "ROSTER_EVIDENCE_RECONCILED" if output else "NO_COMPARABLE_ROSTER_EVIDENCE",
         "betting_status": "NO_BET",
         "limitations": [
             "A matching player ID, game, and team establishes identity consistency only; it does not prove participation.",
             "A roster observation captured after the evidence observation is explicitly marked and is not backdated.",
-            "The roster history contains player IDs but not individual position or name fields; position consistency is not inferred.",
+            "Roster names and position codes are compared as identity diagnostics only; formatting differences can create false name mismatch flags.",
+            "Position-family matches do not establish that a player dressed or that a goalie started.",
             "Missing rosterSpots fields, explicit empty arrays, and no captures remain distinct.",
             "Roster-only rows are not classified as confirmed, expected, questionable, or out.",
         ],
