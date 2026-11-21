@@ -932,3 +932,30 @@ A populated NHL `rosterSpots` list does not prove dressing or starting-goalie
 status; an explicitly empty list does not mean the lineup is empty. No
 participation status is automatically promoted or downgraded, and the system
 remains `NO_BET`.
+
+
+## Phase 3.8O: append-only human-reviewed player evidence updates
+
+The lineup monitor now checks the manually maintained
+`data/market/pregame_player_slate.csv` against the immediately preceding Git
+version before running the normal source-evidence audit.
+
+The guard requires:
+- Every prior observation row to remain unchanged and present.
+- The ledger schema and column order to remain stable.
+- Each new observation to have a unique, nonblank `source_record_id`.
+- A new observation for an existing game/player to have a strictly later
+  `observed_at_utc` timestamp.
+- New observation timestamps to be explicitly UTC.
+
+A correction or changed lineup report must be entered as a new row, not by
+editing the old row. The existing evidence gate then validates source type,
+claim/evidence compatibility, source excerpt and locator, reviewer checklist,
+and timestamps. Its latest-observation logic determines the current status
+without deleting the earlier record.
+
+The workflow captures the prior committed ledger version and publishes
+`player_evidence_ledger_report.json` with the audit results. This guard
+establishes append-only record integrity, not source authenticity or truth.
+Human review remains required, participation is not inferred from roster
+listings, and `NO_BET` remains active.
