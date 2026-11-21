@@ -144,6 +144,12 @@ jobs:
         run: |
           python -m nhl_research.archive --database data/database/nhl_research.sqlite3 --output archive/raw
 
+      - name: Independently audit immutable raw archive integrity
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.raw_archive_integrity --archive-dir archive/raw --report data/processed/raw_archive_integrity_report.json
+
       - name: Export historical player-game rows for prospective features
         env:
           PYTHONPATH: src
@@ -267,6 +273,7 @@ jobs:
             data/processed/prospective_model_predictions.csv
             data/processed/prospective_model_report.json
             data/processed/prospective_prediction_eligibility_report.json
+            data/processed/raw_archive_integrity_report.json
             data/processed/prospective_models/
           if-no-files-found: warn
           retention-days: 90
