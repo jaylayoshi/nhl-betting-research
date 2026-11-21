@@ -1070,3 +1070,24 @@ replaces `pregame_player_slate.csv`. The append-only audit and production
 source-evidence audit remain mandatory after any deliberate human-approved
 ledger update. A VERIFIED projected/expected claim is not proof of participation
 or a confirmed starting goalie. Status remains `NO_BET`.
+
+
+## Phase 3.8T — independent evidence-to-SOG eligibility gate
+
+The recurring lineup monitor now independently audits the transition from the
+latest source-approved player evidence to a prospective skater SOG candidate.
+It writes `player_slate_eligibility.csv` and
+`player_slate_eligibility_report.json`.
+
+A row passes only when the latest upstream-approved evidence is explicitly
+`CONFIRMED`, identifies a skater, cites an official game roster or official
+lineup announcement, is still `FRESH` and `CURRENT`, and matches a future,
+`FUT`/`OK` schedule row with exact game/date/event/team identity. Both
+source and schedule observations must precede puck drop. Every excluded row
+is retained with a specific `eligibility_reason`; missing evidence is not
+interpreted as an injury or scratch.
+
+This is a second, independent handoff audit, not automatic evidence promotion.
+The upstream source gate continues to ensure that later unverified observations
+supersede earlier ones. The permanent ledger is never modified by this phase.
+The audit creates no probabilities or bets, and `NO_BET` remains active.
