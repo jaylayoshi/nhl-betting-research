@@ -47,6 +47,12 @@ jobs:
         run: |
           python -m nhl_research.player_source_evidence --input data/market/pregame_player_slate.csv --output data/processed/pregame_player_slate_source_approved.csv --report data/processed/player_source_evidence_report.json
 
+      - name: Audit game-day lineup and starting-goalie coverage
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.lineup_coverage --schedule data/processed/upcoming_schedule.csv --players data/processed/pregame_player_slate_source_approved.csv --output data/processed/lineup_coverage.csv --report data/processed/lineup_coverage_report.json
+
       - name: Audit prospective player-slate intake
         env:
           PYTHONPATH: src

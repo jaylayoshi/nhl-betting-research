@@ -622,3 +622,22 @@ the cited page, authenticate the reviewer, or establish actual participation.
 Official-domain, timestamp, excerpt, locator, and reviewer-checklist gates
 continue to apply. Historical model inputs and model-fitting rules are
 unchanged. The system remains `NO_BET`.
+
+
+## Phase 3.8B: game-day lineup coverage audit
+
+The daily workflow now audits approved player evidence against every game in
+the captured schedule and emits one row per scheduled team/game. It counts
+confirmed, expected, questionable, and out skater observations separately
+from goalie-start observations.
+
+Skater coverage statuses include `CONFIRMED_PARTIAL`, `PROJECTED_ONLY`,
+`QUESTIONABLE_ONLY`, `STATUS_ONLY`, and `NO_PLAYER_EVIDENCE`. Goalie
+coverage separately distinguishes `CONFIRMED_START`, `EXPECTED_START`,
+`QUESTIONABLE`, `STATUS_ONLY`, and `NO_GOALIE_EVIDENCE`.
+
+This is an evidence-coverage audit, not a claim that a lineup is complete.
+One confirmed skater means partial confirmation only; no evidence means
+unknown, not out. Confirmed goalies never count as skaters. Game/date/team
+identity and duplicate player-game keys are checked. No predictions or
+betting recommendations are generated; the system remains `NO_BET`.
