@@ -1091,3 +1091,12 @@ This is a second, independent handoff audit, not automatic evidence promotion.
 The upstream source gate continues to ensure that later unverified observations
 supersede earlier ones. The permanent ledger is never modified by this phase.
 The audit creates no probabilities or bets, and `NO_BET` remains active.
+
+
+## Phase 3.8U — independent downstream SOG eligibility audit
+
+The daily archive workflow now rebuilds reviewed-evidence freshness from the same run's source-approved evidence and captured schedule, then produces the independent player_slate_eligibility.csv gate before prospective features and model inference are evaluated. After inference, a separate audit checks that every feature row maps to an ELIGIBLE game/player record and preserves exact game/date/event/player/team identity, confirmed-skater status, and pre-event source/feature timestamps. Every prediction must map to both an eligible evidence row and a feature row, use one of the supported SOG targets, contain a valid probability, and have been made before event start.
+
+The audit writes prospective_prediction_eligibility_report.json and fails the workflow on an ineligible or unmatched downstream row, duplicate key, identity/timing mismatch, unsupported target, or invalid probability. Empty eligibility/features/prediction inputs are valid and remain NO_BET. Eligibility and audit outputs are included in the daily artifact for inspection.
+
+This is an independent integrity check of the current workflow run; it does not authenticate source truth, promote evidence, modify the append-only ledger, prove profitability, or authorize a wager. The system remains NO_BET.
