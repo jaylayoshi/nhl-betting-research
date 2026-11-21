@@ -1282,3 +1282,36 @@ The test does not modify the repository, production database, permanent archive,
 or player evidence ledger. It verifies recoverability from the Git-hosted
 committed archive, not an independent off-provider backup, NHL source
 authenticity, model quality, or betting value. `NO_BET` remains active.
+
+
+## Phase 3.9A — timestamped sportsbook market intake and evaluation
+
+The tracked `data/market/market_odds.csv` is the controlled manual market-observation
+ledger. It is intentionally header-only until genuine observations are captured.
+The daily workflow audits this ledger and then compares supported SOG prices with
+prospective predictions that were timestamped no later than the market observation.
+The resulting audited odds, market comparison CSV, and reports are uploaded as
+workflow artifacts. The workflow never invents or fills market prices.
+
+For each visible price observation, record one row for each side (OVER and UNDER
+when both are available), using the exact player/game identity from the NHL
+schedule and approved player evidence. Record the UTC time the price was actually
+seen, the exact event start, sportsbook name (for example, Bet365), exact line,
+American odds, HTTPS source page, and a unique source record ID. Do not copy a
+price from a later time and label it as historical. One-sided markets are retained
+but do not receive a no-vig probability. Two-way prices are paired only when
+observation time, event time, sportsbook, game, player, market, and line all match.
+
+The validator rejects missing or duplicate source record IDs, non-HTTPS source
+URLs, non-UTC timestamps, odds observed at/after event start, invalid odds/lines,
+and duplicate market-side snapshots. This is a manual capture process until an
+authorized, terms-compliant odds data provider is selected. Do not scrape
+authenticated sportsbook pages, bypass access controls, or use an undocumented
+Bet365 endpoint. The repository does not currently have an authorized Bet365
+feed/API integration.
+
+Market comparisons are diagnostics, not betting picks. A prediction must match
+the exact player/game/SOG threshold and be available before the odds observation.
+Unsupported lines are not approximated. The report keeps `NO_BET` regardless of
+positive model-edge or expected-value diagnostics; no parlay is generated and no
+market observation is automatically promoted or rewritten.
