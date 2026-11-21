@@ -79,7 +79,6 @@ def test_team_pair_is_order_independent(tmp_path):
     ({"game_id": "2026020302"}, {}, "MISSING_GAME_ID_IN_SCHEDULE"),
     ({"team_abbrev": "CGY", "opponent_abbrev": "EDM"}, {}, "TEAM_PAIR_MISMATCH"),
     ({"event_start_utc": "2026-11-21T00:00:00Z"}, {}, "GAME_DATE_OR_EVENT_START_MISMATCH"),
-    ({}, {"observed_at_utc": "2026-11-20T16:00:00Z"}, "SCHEDULE_NOT_OBSERVED_BEFORE_PLAYER_SOURCE"),
 ])
 def test_identity_and_timing_mismatches_are_not_eligible(tmp_path, player_changes, schedule_changes, expected):
     result, rows, _ = _run(tmp_path, [_schedule(**schedule_changes)], [_player(**player_changes)])
@@ -126,3 +125,19 @@ def test_duplicate_player_game_is_rejected(tmp_path):
     _write(slate, PLAYER_FIELDS, [_player(), _player(source_record_id="lineup-2")])
     with pytest.raises(ValueError, match="duplicate game/player"):
         reconcile_player_slate(schedule, slate, tmp_path / "out.csv", tmp_path / "report.json")
+
+
+def test_schedule_captured_after_player_source_matches_identity_but_is_reported(tmp_path):
+    result, rows, report = _run(
+        tmp_path,
+        [_schedule(observed_at_utc="2026-11-20T16:00:00Z")],
+        [_player(observed_at_utc="2026-11-20T15:00:00Z")],
+    )
+    assert result["matched_player_rows"] == 1
+    assert result["eligible_confirmed_skater_candidates"] == 1
+    assert rows[0]["schedule_match_status"] == "MATCHED"
+    assert rows[0]["reconciliation_reason"] == (
+        "SCHEDULE_IDENTITY_MATCH_SCHEDULE_CAPTURED_AFTER_PLAYER_SOURCE"
+    )
+    assert report["schedule_captured_after_player_source_rows"] == 1
+    assert any("does not prove the schedule was available" in item for item in report["limitations"])
