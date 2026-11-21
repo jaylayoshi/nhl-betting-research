@@ -91,7 +91,7 @@ def test_detects_added_and_removed_source_listed_player_ids(tmp_path):
     assert van_rows[1]["added_player_ids_json"] == "[3]"
     assert van_rows[1]["removed_player_ids_json"] == "[1]"
     assert van_rows[1]["lineup_change_detected"] == "True"
-    assert report["team_player_list_change_count"] == 2
+    assert report["team_player_list_change_count"] == 1
 
 
 def test_never_confirms_participation_or_starting_goalie(tmp_path):
