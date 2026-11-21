@@ -56,7 +56,8 @@ def test_distinguishes_no_capture_missing_empty_and_populated(tmp_path):
     ]
     report = _run(tmp_path, history)
     assert report["source_coverage_status_counts"] == {
-        "POPULATED": 1, "EMPTY_ONLY": 1, "FIELD_NOT_AVAILABLE": 0, "NO_CAPTURE": 0
+        "POPULATED": 1, "EMPTY_ONLY": 1, "FIELD_NOT_AVAILABLE": 0, "NO_CAPTURE": 0,
+        "OUTSIDE_MONITOR_WINDOW": 0
     }
     assert report["freshness_status_counts"]["FRESH"] == 2
     with (tmp_path / "coverage.csv").open(newline="", encoding="utf-8") as handle:
