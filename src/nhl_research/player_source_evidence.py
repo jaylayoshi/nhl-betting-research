@@ -17,7 +17,7 @@ SOURCE_FIELDS = (
     "observed_at_utc", "event_start_utc", "game_id", "game_date",
     "team_abbrev", "opponent_abbrev", "player_id", "player_name",
     "position_group", "source_published_at_utc", "source_type",
-    "source_claim", "source_publisher", "source_review_status",
+    "source_claim", "source_evidence_type", "source_publisher", "source_review_status",
     "reviewed_at_utc", "review_player_identity", "review_team_identity",
     "review_claim_support", "source_evidence_excerpt", "source_evidence_locator",
     "source_url", "source_record_id",
@@ -25,7 +25,7 @@ SOURCE_FIELDS = (
 OUTPUT_FIELDS = (
     "observed_at_utc", "event_start_utc", "game_id", "game_date",
     "team_abbrev", "opponent_abbrev", "player_id", "player_name",
-    "position_group", "participation_status", "source_evidence_excerpt",
+    "position_group", "participation_status", "source_evidence_type", "source_evidence_excerpt",
     "source_evidence_locator", "review_player_identity", "review_team_identity",
     "review_claim_support", "source_url", "source_record_id",
 )
@@ -76,6 +76,12 @@ OFFICIAL_TEAM_PAGES = {
     "WPG": ("Winnipeg Jets", "jets"),
 }
 CONFIRMED_CLAIMS = {"CONFIRMED_DRESSED", "GOALIE_CONFIRMED_START"}
+EVIDENCE_TYPES = {
+    "OFFICIAL_GAME_ROSTER", "OFFICIAL_LINEUP_ANNOUNCEMENT",
+    "OFFICIAL_STARTING_GOALIE_ANNOUNCEMENT", "OFFICIAL_GAME_PREVIEW",
+    "OFFICIAL_PROJECTED_LINEUP", "OFFICIAL_INJURY_REPORT", "OTHER",
+}
+SKATER_CONFIRMATION_EVIDENCE = {"OFFICIAL_GAME_ROSTER", "OFFICIAL_LINEUP_ANNOUNCEMENT"}
 
 
 def _validate_official_source(row: dict[str, Any], row_number: int) -> None:
@@ -182,6 +188,7 @@ def audit_source_evidence(
             row["position_group"] = row["position_group"].lower()
             row["source_type"] = row["source_type"].upper()
             row["source_claim"] = row["source_claim"].upper()
+            row["source_evidence_type"] = row["source_evidence_type"].upper()
             row["source_review_status"] = row["source_review_status"].upper()
             review_checks = (
                 "review_player_identity", "review_team_identity", "review_claim_support"
@@ -206,6 +213,8 @@ def audit_source_evidence(
                 raise ValueError(f"Row {row_number}: unsupported source_type.")
             if row["source_claim"] not in CLAIM_STATUS:
                 raise ValueError(f"Row {row_number}: unsupported source_claim.")
+            if row["source_evidence_type"] not in EVIDENCE_TYPES:
+                raise ValueError(f"Row {row_number}: unsupported source_evidence_type.")
             if row["source_review_status"] not in {"VERIFIED", "UNVERIFIED"}:
                 raise ValueError(f"Row {row_number}: source_review_status must be VERIFIED or UNVERIFIED.")
             if not row["source_url"].startswith("https://"):
@@ -216,6 +225,14 @@ def audit_source_evidence(
                 raise ValueError(f"Row {row_number}: skater claim conflicts with position_group.")
             if row["source_claim"] in {"GOALIE_CONFIRMED_START", "GOALIE_EXPECTED_START"} and row["position_group"] != "goalies":
                 raise ValueError(f"Row {row_number}: goalie claim conflicts with position_group.")
+            if row["source_claim"] == "CONFIRMED_DRESSED" and row["source_evidence_type"] not in SKATER_CONFIRMATION_EVIDENCE:
+                raise ValueError(
+                    f"Row {row_number}: CONFIRMED_DRESSED requires OFFICIAL_GAME_ROSTER or OFFICIAL_LINEUP_ANNOUNCEMENT evidence."
+                )
+            if row["source_claim"] == "GOALIE_CONFIRMED_START" and row["source_evidence_type"] != "OFFICIAL_STARTING_GOALIE_ANNOUNCEMENT":
+                raise ValueError(
+                    f"Row {row_number}: GOALIE_CONFIRMED_START requires OFFICIAL_STARTING_GOALIE_ANNOUNCEMENT evidence."
+                )
             if row["source_claim"] in CONFIRMED_CLAIMS and row["source_review_status"] == "VERIFIED":
                 if row["player_name"].casefold() not in excerpt.casefold():
                     raise ValueError(
@@ -269,6 +286,7 @@ def audit_source_evidence(
             "player_name": row["player_name"],
             "position_group": row["position_group"],
             "participation_status": CLAIM_STATUS[claim],
+            "source_evidence_type": row["source_evidence_type"],
             "source_evidence_excerpt": row["source_evidence_excerpt"],
             "source_evidence_locator": row["source_evidence_locator"],
             "review_player_identity": row["review_player_identity"],
@@ -295,6 +313,14 @@ def audit_source_evidence(
             row["position_group"] == "skaters" and row["participation_status"] == "CONFIRMED"
             for row in approved
         ),
+        "confirmed_starting_goalie_rows_approved": sum(
+            row["position_group"] == "goalies" and row["participation_status"] == "CONFIRMED"
+            for row in approved
+        ),
+        "source_evidence_type_counts": {
+            evidence_type: sum(row["source_evidence_type"] == evidence_type for row in approved)
+            for evidence_type in sorted(EVIDENCE_TYPES)
+        },
         "expected_rows": sum(row["participation_status"] == "EXPECTED" for row in approved),
         "questionable_rows": sum(row["participation_status"] == "QUESTIONABLE" for row in approved),
         "out_or_scratched_rows": sum(row["participation_status"] == "OUT" for row in approved),
@@ -307,7 +333,9 @@ def audit_source_evidence(
             "For verified claims, the excerpt is limited to 500 characters, the locator to 160 characters, and confirmed claims must include the exact player_name text.",
             "VERIFIED is a human review attestation that the cited page supports the entered claim, not proof of actual participation.",
             "Only VERIFIED official NHL/team confirmation claims are passed through as CONFIRMED; unverified or non-official confirmation claims are held out.",
-            "Projected lineup reports are EXPECTED, never CONFIRMED, unless a separate official dressed-player confirmation is explicitly cited.",
+            "CONFIRMED_DRESSED requires official game-roster or official lineup-announcement evidence; previews and projected lineups cannot satisfy this gate.",
+            "GOALIE_CONFIRMED_START requires an official starting-goalie announcement; confirmed goalies remain goalies and are never eligible skater SOG candidates.",
+            "Evidence-type labels are human-entered classifications; source content is not automatically fetched or semantically authenticated.",
             "For each game/player pair, the latest observation supersedes older observations, including when the latest observation is unverified.",
             "No model probabilities, expected value, market comparisons, or betting recommendations are generated.",
         ],
