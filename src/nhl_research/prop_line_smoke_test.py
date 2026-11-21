@@ -47,6 +47,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
     malformed_outcomes = 0
     player_id_prefixes: Counter[str] = Counter()
     player_id_suffix_formats: Counter[str] = Counter()
+    numeric_player_id_suffixes: set[str] = set()
     event_identity_records: list[dict[str, Any]] = []
     event_identity_complete = 0
     event_fields: set[str] = set()
@@ -127,6 +128,8 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
                         player_id_prefixes[prefix] += 1
                         suffix = player_id.split(":", 1)[1] if ":" in player_id else player_id
                         player_id_suffix_formats["numeric" if suffix.isdigit() else "non_numeric"] += 1
+                        if suffix.isdigit():
+                            numeric_player_id_suffixes.add(suffix)
                     else:
                         missing_player_ids += 1
                     shape = "two_way_with_point" if outcome.get("point") is not None else "no_point"
@@ -157,6 +160,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         "missing_player_id_outcomes": missing_player_ids,
         "player_id_prefix_counts": dict(sorted(player_id_prefixes.items())),
         "player_id_suffix_formats": dict(sorted(player_id_suffix_formats.items())),
+        "numeric_player_id_suffixes": sorted(numeric_player_id_suffixes, key=int),
         "player_id_presence_by_market": dict(sorted(player_id_presence_by_market.items())),
         "outcome_name_counts": dict(sorted(outcome_name_counts.items())),
         "outcome_shapes": dict(sorted(outcome_shapes.items())),
@@ -178,7 +182,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
             "This is a read-only connectivity/schema probe, not a production odds archive.",
             "No raw odds, credentials, player names, or prices are written to the report.",
             "Event identity records contain provider event IDs, team labels, and start times only; they are not NHL game IDs.",
-            "Schema field inventories and value-presence counts are emitted without sample values.",
+            "Schema field inventories and value-presence counts are emitted without odds or player names; numeric NHL player ID suffixes are included for canonical-ID overlap validation.",
             "Missing player IDs are not repaired by matching names.",
             "The probe does not map provider event IDs to NHL game IDs or authorize model comparisons.",
             "Free-tier historical line movement and prop resolution are not assumed available.",
