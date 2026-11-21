@@ -754,3 +754,24 @@ a confirmed starter, and a listed skater is not confirmed dressed. The raw
 source response remains archived unchanged. Empty arrays remain distinct from
 missing fields, and invalid team IDs fail that game's normalized capture.
 The system remains `NO_BET`.
+
+
+## Phase 3.8G: repeated play-by-play roster-spot history
+
+The scheduled lineup monitor now audits timestamped play-by-play snapshots
+across its three-day raw archive lookback. It distinguishes a missing
+`rosterSpots` field from an explicitly empty array and from a populated
+source list. For each scheduled team/game it records source-listed player and
+goalie-position counts, first observed field availability, first observed
+nonempty list, and player-ID additions/removals between snapshots.
+
+Outputs:
+- `roster_spot_history.csv`
+- `roster_spot_history_summary.csv`
+- `roster_spot_history_report.json`
+
+Every row remains `NOT_ESTABLISHED` for participation. A player appearing
+or disappearing from this API list is not classified as dressed, scratched,
+or starting. Goalie position is not a starter announcement. The first
+observation timestamp is bounded by the monitor cadence, not exact NHL
+publication time. The system remains `NO_BET`.
