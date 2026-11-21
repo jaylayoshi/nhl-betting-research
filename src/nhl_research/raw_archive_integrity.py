@@ -35,7 +35,7 @@ def audit_archive(archive_dir: str | Path, report_path: str | Path | None = None
     elif not files:
         errors.append("NO_ARCHIVE_FILES_FOUND")
 
-    seen_ids: set[int] = set()
+    seen_snapshot_keys: set[tuple[str, int, str]] = set()
     checked = 0
     for path in files:
         relative = path.relative_to(root).as_posix()
@@ -54,12 +54,18 @@ def audit_archive(archive_dir: str | Path, report_path: str | Path | None = None
 
         checked += 1
         snapshot_id = document.get("snapshot_id")
+        retrieved_at_value = document.get("retrieved_at")
+        source_value = document.get("source")
         if not isinstance(snapshot_id, int) or isinstance(snapshot_id, bool) or snapshot_id < 1:
             errors.append(f"INVALID_SNAPSHOT_ID: {relative}")
-        elif snapshot_id in seen_ids:
-            errors.append(f"DUPLICATE_SNAPSHOT_ID: {relative}: {snapshot_id}")
-        else:
-            seen_ids.add(snapshot_id)
+        elif isinstance(source_value, str) and isinstance(retrieved_at_value, str):
+            # Snapshot IDs are database-local and legitimately restart in each
+            # workflow capture. Detect exact repeated capture identities instead.
+            snapshot_key = (source_value, snapshot_id, retrieved_at_value)
+            if snapshot_key in seen_snapshot_keys:
+                errors.append(f"DUPLICATE_SNAPSHOT_CAPTURE: {relative}: {snapshot_key}")
+            else:
+                seen_snapshot_keys.add(snapshot_key)
 
         if document.get("validation_status") != "VALID":
             errors.append(f"INVALID_VALIDATION_STATUS: {relative}")
@@ -98,7 +104,7 @@ def audit_archive(archive_dir: str | Path, report_path: str | Path | None = None
         "archive_directory": str(root),
         "files_found": len(files),
         "files_checked": checked,
-        "unique_snapshot_ids": len(seen_ids),
+        "unique_snapshot_capture_keys": len(seen_snapshot_keys),
         "error_count": len(errors),
         "errors": errors,
         "archive_modified": False,
