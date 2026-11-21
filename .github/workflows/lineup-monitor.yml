@@ -149,6 +149,12 @@ jobs:
         run: |
           python -m nhl_research.game_day_review_queue --schedule data/processed/monitor_schedule.csv --evidence data/processed/player_evidence_freshness.csv --roster-coverage data/processed/roster_source_coverage.csv --output data/processed/game_day_review_queue.csv --report data/processed/game_day_review_queue_report.json --priority-window-hours 6
 
+      - name: Build controlled human-review evidence update worksheet
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_evidence_update_worksheet --schedule data/processed/monitor_schedule.csv --queue data/processed/game_day_review_queue.csv --output data/processed/game_day_evidence_update_worksheet.csv --report data/processed/game_day_evidence_update_worksheet_report.json
+
       - name: Reconcile roster IDs with reviewed player evidence
         env:
           PYTHONPATH: src
@@ -208,6 +214,8 @@ jobs:
             data/processed/player_evidence_freshness_report.json
             data/processed/game_day_review_queue.csv
             data/processed/game_day_review_queue_report.json
+            data/processed/game_day_evidence_update_worksheet.csv
+            data/processed/game_day_evidence_update_worksheet_report.json
             data/processed/roster_evidence_reconciliation.csv
             data/processed/roster_evidence_reconciliation_report.json
             data/processed/lineup_monitoring_history.csv
