@@ -12,7 +12,7 @@ permissions:
 # Share the archive lock with the daily pipeline so timestamped raw files
 # are never pushed concurrently by two workflows.
 concurrency:
-  group: nhl-raw-snapshot-archive
+  group: nhl-lineup-monitor-archive
   cancel-in-progress: false
 
 jobs:
@@ -97,8 +97,20 @@ jobs:
             echo "No new archive files to commit."
           else
             git commit -m "Archive repeated NHL gamecenter observations [skip ci]"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                pushed=1
+                break
+              fi
+              echo "Archive push attempt $attempt failed; retrying after rebase."
+              sleep 2
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "Unable to push archive after 5 attempts."
+              exit 1
+            fi
           fi
 
       - name: Upload lineup monitoring artifacts
