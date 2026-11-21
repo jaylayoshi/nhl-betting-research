@@ -46,6 +46,8 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
     missing_player_ids = 0
     malformed_outcomes = 0
     player_id_prefixes: Counter[str] = Counter()
+    player_id_suffix_formats: Counter[str] = Counter()
+    event_identity_records: list[dict[str, Any]] = []
     event_identity_complete = 0
     event_fields: set[str] = set()
     bookmaker_fields: set[str] = set()
@@ -65,6 +67,14 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         if all(event.get(field) not in (None, "") for field in
                ("id", "home_team", "away_team", "commence_time")):
             event_identity_complete += 1
+        event_identity_records.append({
+            "provider_event_id": event.get("id"),
+            "home_team": event.get("home_team"),
+            "away_team": event.get("away_team"),
+            "commence_time": event.get("commence_time"),
+            "home_team_id_present": event.get("home_team_id") not in (None, ""),
+            "away_team_id_present": event.get("away_team_id") not in (None, ""),
+        })
         bookmakers = event.get("bookmakers", [])
         if not isinstance(bookmakers, list):
             raise ValueError("PropLine event bookmakers field must be an array.")
@@ -115,6 +125,8 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
                         player_id_presence_by_market[key] += 1
                         prefix = player_id.split(":", 1)[0] if ":" in player_id else "unprefixed"
                         player_id_prefixes[prefix] += 1
+                        suffix = player_id.split(":", 1)[1] if ":" in player_id else player_id
+                        player_id_suffix_formats["numeric" if suffix.isdigit() else "non_numeric"] += 1
                     else:
                         missing_player_ids += 1
                     shape = "two_way_with_point" if outcome.get("point") is not None else "no_point"
@@ -129,6 +141,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         "response_shape": "event_list",
         "events_returned": len(events),
         "events_with_complete_identity": event_identity_complete,
+        "event_identity_records": event_identity_records,
         "schema_fields": {
             "event": sorted(event_fields),
             "bookmaker": sorted(bookmaker_fields),
@@ -143,6 +156,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         "unique_nonempty_player_ids": len(player_ids),
         "missing_player_id_outcomes": missing_player_ids,
         "player_id_prefix_counts": dict(sorted(player_id_prefixes.items())),
+        "player_id_suffix_formats": dict(sorted(player_id_suffix_formats.items())),
         "player_id_presence_by_market": dict(sorted(player_id_presence_by_market.items())),
         "outcome_name_counts": dict(sorted(outcome_name_counts.items())),
         "outcome_shapes": dict(sorted(outcome_shapes.items())),
@@ -163,6 +177,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         "limitations": [
             "This is a read-only connectivity/schema probe, not a production odds archive.",
             "No raw odds, credentials, player names, or prices are written to the report.",
+            "Event identity records contain provider event IDs, team labels, and start times only; they are not NHL game IDs.",
             "Schema field inventories and value-presence counts are emitted without sample values.",
             "Missing player IDs are not repaired by matching names.",
             "The probe does not map provider event IDs to NHL game IDs or authorize model comparisons.",
