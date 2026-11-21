@@ -67,9 +67,12 @@ def audit_append_only_player_evidence(
             f"Append-only ledger violation: {sum(removed_or_modified.values())} prior observation row(s) were removed or modified"
         )
 
-    baseline_ids = {row["source_record_id"] for row in baseline_rows}
+    baseline_id_list = [row["source_record_id"] for row in baseline_rows]
+    baseline_ids = set(baseline_id_list)
     if any(not record_id for record_id in baseline_ids):
         raise ValueError("Baseline contains a blank source_record_id")
+    if len(baseline_ids) != len(baseline_id_list):
+        raise ValueError("Baseline contains duplicate source_record_id values")
     new_rows: list[dict[str, str]] = []
     remaining = baseline_signatures.copy()
     for row in current_rows:
