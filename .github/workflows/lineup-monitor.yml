@@ -137,6 +137,18 @@ jobs:
         run: |
           python -m nhl_research.player_evidence_submission --submission data/market/player_evidence_submission.csv --schedule data/processed/monitor_schedule.csv --ledger data/market/pregame_player_slate.csv --output data/processed/player_evidence_submission_validated.csv --report data/processed/player_evidence_submission_validation_report.json
 
+      - name: Audit submitted player-source evidence (staging only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_source_evidence --input data/processed/player_evidence_submission_validated.csv --output data/processed/player_evidence_submission_source_approved.csv --report data/processed/player_evidence_submission_source_report.json
+
+      - name: Build human-review-only evidence promotion shortlist
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_evidence_promotion_review --validated data/processed/player_evidence_submission_validated.csv --source-approved data/processed/player_evidence_submission_source_approved.csv --ledger data/market/pregame_player_slate.csv --output data/processed/player_evidence_promotion_review.csv --report data/processed/player_evidence_promotion_review_report.json
+
       - name: Audit reviewed player-source evidence
         env:
           PYTHONPATH: src
@@ -215,6 +227,10 @@ jobs:
             data/processed/roster_source_coverage_report.json
             data/processed/player_evidence_submission_validated.csv
             data/processed/player_evidence_submission_validation_report.json
+            data/processed/player_evidence_submission_source_approved.csv
+            data/processed/player_evidence_submission_source_report.json
+            data/processed/player_evidence_promotion_review.csv
+            data/processed/player_evidence_promotion_review_report.json
             data/processed/pregame_player_slate_source_approved.csv
             data/processed/player_evidence_ledger_report.json
             data/processed/player_source_evidence_report.json
