@@ -41,6 +41,7 @@ def test_inspects_nhl_props_and_stable_player_ids():
     assert report["missing_player_id_outcomes"] == 1
     assert report["player_id_prefix_counts"] == {"nhl": 2}
     assert report["player_id_suffix_formats"] == {"numeric": 2}
+    assert report["numeric_player_id_suffixes"] == ["8478402"]
     assert report["quota"]["daily_limit"] == "1000"
     assert report["betting_status"] == "NO_BET"
 
