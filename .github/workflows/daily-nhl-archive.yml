@@ -41,6 +41,12 @@ jobs:
         run: |
           python -m nhl_research.cli schedule-ledger --date now --database data/database/nhl_research.sqlite3 --schedule-output data/processed/upcoming_schedule.csv --schedule-report data/processed/upcoming_schedule_report.json
 
+      - name: Capture upcoming NHL gamecenter boxscore observations
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.lineup_source_capture --schedule data/processed/upcoming_schedule.csv --database data/database/nhl_research.sqlite3 --output data/processed/lineup_source_capture.csv --report data/processed/lineup_source_capture_report.json --window-hours 36 --max-games 20
+
       - name: Review prospective player-source evidence
         env:
           PYTHONPATH: src
@@ -190,6 +196,8 @@ jobs:
             data/processed/player_source_evidence_report.json
             data/processed/lineup_coverage.csv
             data/processed/lineup_coverage_report.json
+            data/processed/lineup_source_capture.csv
+            data/processed/lineup_source_capture_report.json
             data/processed/pregame_player_slate_audited.csv
             data/processed/pregame_player_slate_report.json
             data/processed/player_slate_reconciliation.csv

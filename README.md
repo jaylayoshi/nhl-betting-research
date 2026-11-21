@@ -641,3 +641,22 @@ One confirmed skater means partial confirmation only; no evidence means
 unknown, not out. Confirmed goalies never count as skaters. Game/date/team
 identity and duplicate player-game keys are checked. No predictions or
 betting recommendations are generated; the system remains `NO_BET`.
+
+
+## Phase 3.8C: timestamped NHL gamecenter lineup-source capture
+
+The daily archive workflow now captures the NHL gamecenter boxscore endpoint for
+scheduled games in the next 36 hours (maximum 20 games per run). Each accepted
+response is identity-checked against the schedule and appended to SQLite with its
+retrieval timestamp, source URL, event ID, and content hash. The existing immutable
+archive step then exports these raw observations alongside schedule and scoreboard
+snapshots.
+
+The capture report and team-level CSV record the number of forwards, defensemen,
+and goalies listed by the source. These are **source-listed player counts only**:
+this collector does not infer who dressed, who is scratched, or which goalie starts.
+It does not create approved player-source evidence, change participation status, or
+create model candidates. Any confirmed lineup or starter claim must still pass the
+human-reviewed evidence gate with an appropriate official source, excerpt, locator,
+and reviewer checklist. Failed captures and identity mismatches are reported rather
+than silently treated as empty rosters. Status remains `NO_BET`.
