@@ -141,3 +141,34 @@ def test_schedule_captured_after_player_source_matches_identity_but_is_reported(
     )
     assert report["schedule_captured_after_player_source_rows"] == 1
     assert any("does not prove the schedule was available" in item for item in report["limitations"])
+
+ 
+def test_past_schedule_rows_are_retained_for_identity_but_never_eligible(tmp_path):
+    result, rows, report = _run(
+        tmp_path,
+        [_schedule(
+            observed_at_utc="2026-11-21T18:06:03Z",
+            event_start_utc="2026-11-20T23:00:00Z",
+            game_state="FINAL",
+        )],
+        [_player()],
+    )
+    assert result["matched_player_rows"] == 1
+    assert result["eligible_confirmed_skater_candidates"] == 0
+    assert rows[0]["schedule_match_status"] == "MATCHED"
+    assert rows[0]["eligible_sog_candidate"] == "false"
+    assert any("past or in-progress" in item for item in report["limitations"])
+
+
+def test_future_game_state_with_past_event_time_is_not_eligible(tmp_path):
+    _, rows, _ = _run(
+        tmp_path,
+        [_schedule(
+            observed_at_utc="2026-11-21T18:06:03Z",
+            event_start_utc="2026-11-20T23:00:00Z",
+            game_state="FUT",
+        )],
+        [_player()],
+    )
+    assert rows[0]["schedule_match_status"] == "MATCHED"
+    assert rows[0]["eligible_sog_candidate"] == "false"

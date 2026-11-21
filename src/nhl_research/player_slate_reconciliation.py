@@ -65,8 +65,6 @@ def reconcile_player_slate(schedule_csv: str | Path, player_csv: str | Path,
             raise ValueError(f"Schedule row {index}: duplicate game_id {game_id}.")
         observed = _parse_utc(row["observed_at_utc"], "schedule observed_at_utc", index)
         start = _parse_utc(row["event_start_utc"], "schedule event_start_utc", index)
-        if observed >= start:
-            raise ValueError(f"Schedule row {index}: schedule observation must precede event start.")
         if row["home_team_abbrev"].upper() == row["away_team_abbrev"].upper():
             raise ValueError(f"Schedule row {index}: home and away teams must differ.")
         schedule_by_game[game_id] = row
@@ -121,8 +119,19 @@ def reconcile_player_slate(schedule_csv: str | Path, player_csv: str | Path,
                 )
                 matched_count += 1
 
+        schedule_was_future_at_capture = False
+        if schedule is not None:
+            schedule_start_for_eligibility = _parse_utc(
+                schedule["event_start_utc"], "schedule event_start_utc", index
+            )
+            schedule_observed_for_eligibility = _parse_utc(
+                schedule["observed_at_utc"], "schedule observed_at_utc", index
+            )
+            schedule_was_future_at_capture = schedule_observed_for_eligibility < schedule_start_for_eligibility
+
         eligible = (
             status == "MATCHED"
+            and schedule_was_future_at_capture
             and player["position_group"].lower() == "skaters"
             and player["participation_status"].upper() == "CONFIRMED"
             and schedule is not None
@@ -165,7 +174,8 @@ def reconcile_player_slate(schedule_csv: str | Path, player_csv: str | Path,
         ),
         "betting_status": "NO_BET",
         "limitations": [
-            "A schedule match validates game identity, team pairing, event time, and current schedule state.",
+            "A schedule match validates game identity, team pairing, and event time even when the schedule response includes games whose start time has already passed.",
+            "A schedule row is eligible for prospective candidates only when its capture timestamp precedes the event start; past or in-progress schedule observations remain identity-only.",
             "When the workflow captures the schedule after a player-source observation, that schedule validates identity only; it does not prove the schedule was available at the earlier player-source timestamp.",
             "A CONFIRMED player status is accepted as supplied; this process does not independently verify the source or actual lineup.",
             "Eligible SOG candidates are confirmed skaters on a matched future game with schedule state OK; they are not projections or bets.",
