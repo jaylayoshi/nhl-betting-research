@@ -115,3 +115,24 @@ def test_latest_explicit_empty_roster_preserves_zero_counts(tmp_path):
     assert van["latest_listed_player_count"] == "0"
     assert van["latest_listed_goalie_count"] == "0"
     assert edm["latest_listed_player_count"] == ""
+
+
+
+def test_unselected_game_beyond_capture_window_is_not_a_capture_failure(tmp_path):
+    schedule, history = _fixtures(tmp_path, [])
+    with schedule.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=SCHEDULE_FIELDS)
+        writer.writeheader()
+        writer.writerow({
+            "game_id": "2026020301", "game_date": "2026-11-22",
+            "event_start_utc": "2026-11-22T23:00:00Z", "game_state": "FUT", "schedule_state": "OK",
+            "home_team_abbrev": "VAN", "away_team_abbrev": "EDM",
+        })
+    report = audit_roster_source_coverage(
+        schedule, history, tmp_path / "coverage.csv", tmp_path / "report.json",
+        now_utc=datetime(2026, 11, 21, 18, tzinfo=timezone.utc),
+        monitor_window_hours=12,
+    )
+    assert report["source_coverage_status_counts"]["OUTSIDE_MONITOR_WINDOW"] == 2
+    assert report["source_coverage_status_counts"]["NO_CAPTURE"] == 0
+    assert report["freshness_status_counts"]["NOT_IN_WINDOW"] == 2
