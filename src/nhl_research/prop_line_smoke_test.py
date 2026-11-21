@@ -47,8 +47,21 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
     malformed_outcomes = 0
     player_id_prefixes: Counter[str] = Counter()
     event_identity_complete = 0
+    event_fields: set[str] = set()
+    bookmaker_fields: set[str] = set()
+    market_fields: set[str] = set()
+    outcome_fields: set[str] = set()
+    outcome_shapes: Counter[str] = Counter()
+    player_id_presence_by_market: Counter[str] = Counter()
+    outcome_name_counts: Counter[str] = Counter()
+    price_present = 0
+    point_present = 0
+    outcome_id_present = 0
+    book_outcome_id_present = 0
+    market_update_present = 0
 
     for event in events:
+        event_fields.update(str(key) for key in event)
         if all(event.get(field) not in (None, "") for field in
                ("id", "home_team", "away_team", "commence_time")):
             event_identity_complete += 1
@@ -58,6 +71,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         for bookmaker in bookmakers:
             if not isinstance(bookmaker, dict):
                 raise ValueError("PropLine bookmaker entry must be an object.")
+            bookmaker_fields.update(str(key) for key in bookmaker)
             book_key = bookmaker.get("key")
             if isinstance(book_key, str) and book_key:
                 books.add(book_key)
@@ -67,10 +81,13 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
             for market in markets:
                 if not isinstance(market, dict):
                     raise ValueError("PropLine market entry must be an object.")
+                market_fields.update(str(field) for field in market)
                 key = market.get("key")
                 if key not in MARKETS:
                     continue
                 market_counts[key] += 1
+                if market.get("last_update") not in (None, ""):
+                    market_update_present += 1
                 outcomes = market.get("outcomes", [])
                 if not isinstance(outcomes, list):
                     raise ValueError("PropLine outcomes field must be an array.")
@@ -79,14 +96,29 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
                     if not isinstance(outcome, dict):
                         malformed_outcomes += 1
                         continue
+                    outcome_fields.update(str(field) for field in outcome)
+                    name = outcome.get("name")
+                    if isinstance(name, str):
+                        outcome_name_counts[name] += 1
+                    if outcome.get("price") is not None:
+                        price_present += 1
+                    if outcome.get("point") is not None:
+                        point_present += 1
+                    if outcome.get("outcome_id") not in (None, ""):
+                        outcome_id_present += 1
+                    if outcome.get("book_outcome_id") not in (None, ""):
+                        book_outcome_id_present += 1
                     player_id = outcome.get("player_id")
                     if isinstance(player_id, str) and player_id.strip():
                         player_id = player_id.strip()
                         player_ids.add(player_id)
+                        player_id_presence_by_market[key] += 1
                         prefix = player_id.split(":", 1)[0] if ":" in player_id else "unprefixed"
                         player_id_prefixes[prefix] += 1
                     else:
                         missing_player_ids += 1
+                    shape = "two_way_with_point" if outcome.get("point") is not None else "no_point"
+                    outcome_shapes[shape] += 1
 
     quota_headers = headers or {}
     supported = sum(market_counts.values())
@@ -97,6 +129,12 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         "response_shape": "event_list",
         "events_returned": len(events),
         "events_with_complete_identity": event_identity_complete,
+        "schema_fields": {
+            "event": sorted(event_fields),
+            "bookmaker": sorted(bookmaker_fields),
+            "market": sorted(market_fields),
+            "outcome": sorted(outcome_fields),
+        },
         "bookmaker_keys": sorted(books),
         "bookmaker_count": len(books),
         "market_rows_by_key": dict(sorted(market_counts.items())),
@@ -105,6 +143,14 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         "unique_nonempty_player_ids": len(player_ids),
         "missing_player_id_outcomes": missing_player_ids,
         "player_id_prefix_counts": dict(sorted(player_id_prefixes.items())),
+        "player_id_presence_by_market": dict(sorted(player_id_presence_by_market.items())),
+        "outcome_name_counts": dict(sorted(outcome_name_counts.items())),
+        "outcome_shapes": dict(sorted(outcome_shapes.items())),
+        "price_present_outcomes": price_present,
+        "point_present_outcomes": point_present,
+        "outcome_id_present_outcomes": outcome_id_present,
+        "book_outcome_id_present_outcomes": book_outcome_id_present,
+        "markets_with_last_update": market_update_present,
         "malformed_outcomes": malformed_outcomes,
         "quota": {
             "daily_limit": quota_headers.get("X-Daily-Limit"),
@@ -117,6 +163,7 @@ def inspect_payload(payload: Any, headers: dict[str, str] | None = None) -> dict
         "limitations": [
             "This is a read-only connectivity/schema probe, not a production odds archive.",
             "No raw odds, credentials, player names, or prices are written to the report.",
+            "Schema field inventories and value-presence counts are emitted without sample values.",
             "Missing player IDs are not repaired by matching names.",
             "The probe does not map provider event IDs to NHL game IDs or authorize model comparisons.",
             "Free-tier historical line movement and prop resolution are not assumed available.",
@@ -160,7 +207,8 @@ def main() -> int:
     print("PropLine NHL API probe complete.")
     for key in ("http_status", "status", "events_returned", "bookmaker_count",
                 "market_rows_by_key", "outcomes_seen", "unique_nonempty_player_ids",
-                "missing_player_id_outcomes", "player_id_prefix_counts", "quota"):
+                "missing_player_id_outcomes", "player_id_prefix_counts",
+                "player_id_presence_by_market", "outcome_shapes", "schema_fields", "quota"):
         print(f"{key}: {report.get(key)}")
     print("No raw odds were archived and no betting recommendation was generated.")
     print("Betting status: NO_BET")
