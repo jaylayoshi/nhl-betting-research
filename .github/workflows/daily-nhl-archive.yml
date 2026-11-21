@@ -171,6 +171,10 @@ jobs:
             echo "No new archive files to commit."
           else
             git commit -m "Archive NHL raw snapshots [skip ci]"
+            # Rebase the just-created archive commit onto any concurrent main update.
+            # Archive filenames are timestamped and independent, so non-overlapping
+            # snapshots can be preserved without overwriting another run.
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 
@@ -184,6 +188,8 @@ jobs:
             data/processed/upcoming_schedule_report.json
             data/processed/pregame_player_slate_source_approved.csv
             data/processed/player_source_evidence_report.json
+            data/processed/lineup_coverage.csv
+            data/processed/lineup_coverage_report.json
             data/processed/pregame_player_slate_audited.csv
             data/processed/pregame_player_slate_report.json
             data/processed/player_slate_reconciliation.csv
