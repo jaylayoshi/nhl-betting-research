@@ -96,3 +96,49 @@ def test_rejects_observation_at_or_after_event_start(tmp_path):
     _write_rows(source, [row])
     with pytest.raises(ValueError, match="must precede event start"):
         audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
+
+
+def test_rejects_non_https_source_url(tmp_path):
+    source = tmp_path / "market_odds.csv"
+    row = _row("OVER", -110, "over-1")
+    row["source_url"] = "http://example.com/market"
+    _write_rows(source, [row])
+
+    with pytest.raises(ValueError, match="valid HTTPS URL"):
+        audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
+
+
+def test_rejects_duplicate_source_record_ids(tmp_path):
+    source = tmp_path / "market_odds.csv"
+    _write_rows(source, [
+        _row("OVER", -110, "same-source-record"),
+        _row("UNDER", -110, "same-source-record"),
+    ])
+
+    with pytest.raises(ValueError, match="duplicate source_record_id"):
+        audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
+
+
+def test_two_way_pair_requires_exact_same_event_start(tmp_path):
+    source = tmp_path / "market_odds.csv"
+    over = _row("OVER", -110, "over-1")
+    under = _row("UNDER", -110, "under-1")
+    under["event_start_utc"] = "2026-11-21T00:00:00Z"
+    _write_rows(source, [over, under])
+
+    result = audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
+    with (tmp_path / "out.csv").open("r", newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+
+    assert result["complete_two_way_market_pairs"] == 0
+    assert result["incomplete_two_way_market_groups"] == 2
+    assert all(row["no_vig_probability"] == "" for row in rows)
+
+
+def test_rejects_missing_source_record_id(tmp_path):
+    source = tmp_path / "market_odds.csv"
+    row = _row("OVER", -110, "")
+    _write_rows(source, [row])
+
+    with pytest.raises(ValueError, match="source_record_id must be populated"):
+        audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
