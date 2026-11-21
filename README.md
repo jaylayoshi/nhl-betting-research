@@ -878,3 +878,27 @@ Coverage counts describe only the observations captured by this monitor.
 They do not establish exact NHL publication times, player participation,
 scratch status, or starting-goalie status. Empty and missing source data remain
 distinct, and the system remains `NO_BET`.
+
+
+## Phase 3.8M: reviewed player-evidence freshness and review queue
+
+The recurring lineup monitor now audits the age of each latest approved player
+source observation and writes `player_evidence_freshness.csv` and
+`player_evidence_freshness_report.json`. The default review threshold is
+60 minutes, with a six-hour priority window before scheduled event start.
+
+Rows are classified as:
+- `FRESH`: source observation is no older than the configured threshold.
+- `STALE`: source observation is older than the threshold and is queued for
+  human review before game time.
+- `EVENT_STARTED`: scheduled event start has passed; the row is closed for
+  pregame review.
+
+Review priorities distinguish `CURRENT`, `REVIEW_BEFORE_GAME`,
+`REVIEW_NOW`, and `CLOSED`. The output preserves the original participation
+status and source/reviewer timestamps. A stale confirmation is not automatically
+downgraded, and this audit does not infer scratches, dressing status, or a
+starting goalie. Age is measured from observation time, not source publication
+time; thresholds are review conventions, not proof that evidence is true or
+false. No probabilities or betting recommendations are generated, and
+`NO_BET` remains active.
