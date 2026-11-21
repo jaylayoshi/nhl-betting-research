@@ -1,0 +1,123 @@
+import csv
+import json
+import pytest
+
+from nhl_research.player_source_evidence import (
+    SOURCE_FIELDS, audit_source_evidence,
+)
+
+
+def _write(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=SOURCE_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _row(**overrides):
+    row = {
+        "observed_at_utc": "2026-11-20T15:00:00Z",
+        "event_start_utc": "2026-11-20T23:00:00Z",
+        "game_id": "2026020301",
+        "game_date": "2026-11-20",
+        "team_abbrev": "VAN",
+        "opponent_abbrev": "EDM",
+        "player_id": "8470001",
+        "player_name": "Example Player",
+        "position_group": "skaters",
+        "source_published_at_utc": "2026-11-20T14:45:00Z",
+        "source_type": "OFFICIAL_TEAM",
+        "source_claim": "CONFIRMED_DRESSED",
+        "source_publisher": "Official Team",
+        "source_review_status": "VERIFIED",
+        "reviewed_at_utc": "2026-11-20T15:05:00Z",
+        "source_url": "https://example.com/lineup",
+        "source_record_id": "lineup-1",
+    }
+    row.update(overrides)
+    return row
+
+
+def _run(tmp_path, rows):
+    source, output, report = (tmp_path / name for name in ("in.csv", "out.csv", "report.json"))
+    _write(source, rows)
+    result = audit_source_evidence(source, output, report)
+    with output.open(newline="", encoding="utf-8") as handle:
+        output_rows = list(csv.DictReader(handle))
+    return result, output_rows, json.loads(report.read_text(encoding="utf-8"))
+
+
+def test_empty_evidence_template_is_valid_no_bet(tmp_path):
+    result, rows, report = _run(tmp_path, [])
+    assert rows == []
+    assert result["status"] == "NO_PLAYER_SOURCE_EVIDENCE"
+    assert report["betting_status"] == "NO_BET"
+
+
+def test_verified_official_confirmed_skater_enters_slate(tmp_path):
+    result, rows, _ = _run(tmp_path, [_row()])
+    assert result["source_approved_slate_rows"] == 1
+    assert rows[0]["participation_status"] == "CONFIRMED"
+    assert rows[0]["player_id"] == "8470001"
+
+
+@pytest.mark.parametrize("changes", [
+    {"source_type": "CREDIBLE_MEDIA"},
+    {"source_review_status": "UNVERIFIED", "reviewed_at_utc": ""},
+])
+def test_unverified_or_nonofficial_confirmation_is_held(tmp_path, changes):
+    result, rows, report = _run(tmp_path, [_row(**changes)])
+    assert rows == []
+    assert result["held_unverified_or_nonofficial_confirmation_rows"] == 1
+    assert report["betting_status"] == "NO_BET"
+
+
+def test_projected_official_lineup_is_expected_not_confirmed(tmp_path):
+    result, rows, _ = _run(tmp_path, [_row(source_claim="PROJECTED_TO_PLAY")])
+    assert result["source_approved_slate_rows"] == 1
+    assert rows[0]["participation_status"] == "EXPECTED"
+
+
+def test_latest_observation_supersedes_earlier_confirmation(tmp_path):
+    earlier = _row()
+    later = _row(
+        observed_at_utc="2026-11-20T16:00:00Z",
+        source_published_at_utc="2026-11-20T15:55:00Z",
+        source_claim="QUESTIONABLE",
+        source_review_status="UNVERIFIED",
+        reviewed_at_utc="",
+        source_record_id="later-status",
+    )
+    _, rows, _ = _run(tmp_path, [earlier, later])
+    assert len(rows) == 1
+    assert rows[0]["participation_status"] == "QUESTIONABLE"
+    assert rows[0]["source_record_id"] == "later-status"
+
+
+@pytest.mark.parametrize("changes, message", [
+    ({"source_published_at_utc": "2026-11-20T15:01:00Z"}, "cannot be after observation"),
+    ({"reviewed_at_utc": "2026-11-20T14:59:00Z"}, "review must be at/after"),
+    ({"observed_at_utc": "2026-11-20T23:00:00Z"}, "observation must precede"),
+    ({"source_url": "http://example.com/lineup"}, "must use HTTPS"),
+    ({"source_claim": "GOALIE_CONFIRMED_START"}, "goalie claim conflicts"),
+    ({"source_review_status": "VERIFIED", "reviewed_at_utc": ""}, "requires reviewed_at_utc"),
+])
+def test_invalid_source_evidence_is_rejected(tmp_path, changes, message):
+    with pytest.raises(ValueError, match=message):
+        _run(tmp_path, [_row(**changes)])
+
+
+def test_duplicate_player_game_observation_timestamp_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="duplicate player/game observation"):
+        _run(tmp_path, [_row(), _row(source_record_id="different-id")])
+
+
+def test_unverified_projected_report_can_be_retained_as_expected(tmp_path):
+    result, rows, _ = _run(tmp_path, [_row(
+        source_claim="PROJECTED_TO_PLAY",
+        source_review_status="UNVERIFIED",
+        reviewed_at_utc="",
+        source_published_at_utc="",
+    )])
+    assert result["source_approved_slate_rows"] == 1
+    assert rows[0]["participation_status"] == "EXPECTED"

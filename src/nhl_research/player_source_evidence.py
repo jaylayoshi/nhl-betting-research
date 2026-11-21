@@ -1,0 +1,224 @@
+"""Validate reviewed, timestamped evidence before creating the prospective player slate.
+
+This is a human-reviewed evidence gate. It does not scrape lineups or authenticate
+the publisher automatically. Unreviewed/non-official confirmation claims are held.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+SOURCE_FIELDS = (
+    "observed_at_utc", "event_start_utc", "game_id", "game_date",
+    "team_abbrev", "opponent_abbrev", "player_id", "player_name",
+    "position_group", "source_published_at_utc", "source_type",
+    "source_claim", "source_publisher", "source_review_status",
+    "reviewed_at_utc", "source_url", "source_record_id",
+)
+OUTPUT_FIELDS = (
+    "observed_at_utc", "event_start_utc", "game_id", "game_date",
+    "team_abbrev", "opponent_abbrev", "player_id", "player_name",
+    "position_group", "participation_status", "source_url", "source_record_id",
+)
+SOURCE_TYPES = {"OFFICIAL_NHL", "OFFICIAL_TEAM", "CREDIBLE_MEDIA", "OTHER"}
+CLAIM_STATUS = {
+    "CONFIRMED_DRESSED": "CONFIRMED",
+    "PROJECTED_TO_PLAY": "EXPECTED",
+    "QUESTIONABLE": "QUESTIONABLE",
+    "OUT": "OUT",
+    "SCRATCHED": "OUT",
+    "GOALIE_CONFIRMED_START": "CONFIRMED",
+    "GOALIE_EXPECTED_START": "EXPECTED",
+}
+OFFICIAL_TYPES = {"OFFICIAL_NHL", "OFFICIAL_TEAM"}
+CONFIRMED_CLAIMS = {"CONFIRMED_DRESSED", "GOALIE_CONFIRMED_START"}
+
+
+def _utc(value: str, field: str, row_number: int) -> datetime:
+    try:
+        parsed = datetime.fromisoformat((value or "").strip().replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"Row {row_number}: {field} must be an ISO-8601 UTC timestamp.") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None or parsed.utcoffset().total_seconds() != 0:
+        raise ValueError(f"Row {row_number}: {field} must explicitly use UTC (Z or +00:00).")
+    return parsed.astimezone(timezone.utc)
+
+
+def audit_source_evidence(
+    input_csv: str | Path, output_csv: str | Path, report_json: str | Path
+) -> dict[str, Any]:
+    source = Path(input_csv)
+    if not source.is_file():
+        raise FileNotFoundError(f"Player source evidence CSV not found: {source}")
+    observations: list[dict[str, Any]] = []
+    seen_observations: set[tuple[str, str, str]] = set()
+
+    with source.open("r", newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        missing = sorted(set(SOURCE_FIELDS) - set(reader.fieldnames or []))
+        if missing:
+            raise ValueError("Player source evidence CSV is missing columns: " + ", ".join(missing))
+        for row_number, source_row in enumerate(reader, start=2):
+            row = {field: (source_row.get(field) or "").strip() for field in SOURCE_FIELDS}
+            required = set(SOURCE_FIELDS) - {"source_published_at_utc", "reviewed_at_utc"}
+            if any(not row[field] for field in required):
+                raise ValueError(f"Row {row_number}: required source evidence fields must be populated.")
+
+            observed = _utc(row["observed_at_utc"], "observed_at_utc", row_number)
+            event_start = _utc(row["event_start_utc"], "event_start_utc", row_number)
+            if not observed < event_start:
+                raise ValueError(f"Row {row_number}: observation must precede event start.")
+            if row["source_published_at_utc"]:
+                published = _utc(row["source_published_at_utc"], "source_published_at_utc", row_number)
+                if published > observed:
+                    raise ValueError(f"Row {row_number}: source publication cannot be after observation.")
+            elif row["source_review_status"].upper() == "VERIFIED":
+                raise ValueError(f"Row {row_number}: verified evidence requires source_published_at_utc.")
+
+            try:
+                game_id, player_id = int(row["game_id"]), int(row["player_id"])
+                datetime.strptime(row["game_date"], "%Y-%m-%d")
+            except ValueError as exc:
+                raise ValueError(f"Row {row_number}: invalid game_id, player_id, or game_date.") from exc
+            if game_id <= 0 or player_id <= 0:
+                raise ValueError(f"Row {row_number}: game_id and player_id must be positive integers.")
+
+            row["team_abbrev"] = row["team_abbrev"].upper()
+            row["opponent_abbrev"] = row["opponent_abbrev"].upper()
+            row["position_group"] = row["position_group"].lower()
+            row["source_type"] = row["source_type"].upper()
+            row["source_claim"] = row["source_claim"].upper()
+            row["source_review_status"] = row["source_review_status"].upper()
+            if row["team_abbrev"] == row["opponent_abbrev"]:
+                raise ValueError(f"Row {row_number}: team and opponent must differ.")
+            if row["position_group"] not in {"skaters", "goalies"}:
+                raise ValueError(f"Row {row_number}: position_group must be skaters or goalies.")
+            if row["source_type"] not in SOURCE_TYPES:
+                raise ValueError(f"Row {row_number}: unsupported source_type.")
+            if row["source_claim"] not in CLAIM_STATUS:
+                raise ValueError(f"Row {row_number}: unsupported source_claim.")
+            if row["source_review_status"] not in {"VERIFIED", "UNVERIFIED"}:
+                raise ValueError(f"Row {row_number}: source_review_status must be VERIFIED or UNVERIFIED.")
+            if not row["source_url"].startswith("https://"):
+                raise ValueError(f"Row {row_number}: source_url must use HTTPS.")
+            if row["source_claim"] in {"CONFIRMED_DRESSED", "PROJECTED_TO_PLAY"} and row["position_group"] != "skaters":
+                raise ValueError(f"Row {row_number}: skater claim conflicts with position_group.")
+            if row["source_claim"] in {"GOALIE_CONFIRMED_START", "GOALIE_EXPECTED_START"} and row["position_group"] != "goalies":
+                raise ValueError(f"Row {row_number}: goalie claim conflicts with position_group.")
+
+            if row["source_review_status"] == "VERIFIED":
+                if not row["reviewed_at_utc"]:
+                    raise ValueError(f"Row {row_number}: VERIFIED evidence requires reviewed_at_utc.")
+                reviewed = _utc(row["reviewed_at_utc"], "reviewed_at_utc", row_number)
+                if not observed <= reviewed < event_start:
+                    raise ValueError(f"Row {row_number}: review must be at/after observation and before event.")
+            elif row["reviewed_at_utc"]:
+                raise ValueError(f"Row {row_number}: UNVERIFIED evidence must not have reviewed_at_utc.")
+
+            key = (str(game_id), str(player_id), row["observed_at_utc"])
+            if key in seen_observations:
+                raise ValueError(f"Row {row_number}: duplicate player/game observation timestamp.")
+            seen_observations.add(key)
+            row["game_id"], row["player_id"] = game_id, player_id
+            row["_observed"] = observed
+            observations.append(row)
+
+    latest: dict[tuple[int, int], dict[str, Any]] = {}
+    for row in observations:
+        key = (row["game_id"], row["player_id"])
+        prior = latest.get(key)
+        if prior is None or row["_observed"] > prior["_observed"]:
+            latest[key] = row
+
+    approved: list[dict[str, Any]] = []
+    held_confirmations = 0
+    for row in latest.values():
+        claim = row["source_claim"]
+        confirmed_claim = claim in CONFIRMED_CLAIMS
+        confirmed_is_approved = (
+            row["source_review_status"] == "VERIFIED"
+            and row["source_type"] in OFFICIAL_TYPES
+        )
+        if confirmed_claim and not confirmed_is_approved:
+            held_confirmations += 1
+            continue
+        approved.append({
+            "observed_at_utc": row["observed_at_utc"],
+            "event_start_utc": row["event_start_utc"],
+            "game_id": row["game_id"],
+            "game_date": row["game_date"],
+            "team_abbrev": row["team_abbrev"],
+            "opponent_abbrev": row["opponent_abbrev"],
+            "player_id": row["player_id"],
+            "player_name": row["player_name"],
+            "position_group": row["position_group"],
+            "participation_status": CLAIM_STATUS[claim],
+            "source_url": row["source_url"],
+            "source_record_id": row["source_record_id"],
+        })
+
+    approved.sort(key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
+    out = Path(output_csv)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS)
+        writer.writeheader()
+        writer.writerows(approved)
+
+    report = {
+        "source_observation_rows": len(observations),
+        "current_player_game_rows": len(latest),
+        "source_approved_slate_rows": len(approved),
+        "held_unverified_or_nonofficial_confirmation_rows": held_confirmations,
+        "confirmed_skater_rows_approved": sum(
+            row["position_group"] == "skaters" and row["participation_status"] == "CONFIRMED"
+            for row in approved
+        ),
+        "expected_rows": sum(row["participation_status"] == "EXPECTED" for row in approved),
+        "questionable_rows": sum(row["participation_status"] == "QUESTIONABLE" for row in approved),
+        "out_or_scratched_rows": sum(row["participation_status"] == "OUT" for row in approved),
+        "status": "NO_PLAYER_SOURCE_EVIDENCE" if not observations else "SOURCE_EVIDENCE_AUDITED",
+        "betting_status": "NO_BET",
+        "limitations": [
+            "The evidence ledger is manually maintained; this module does not scrape pages or authenticate source domains.",
+            "VERIFIED is a human review attestation that the cited page supports the entered claim, not proof of actual participation.",
+            "Only VERIFIED official NHL/team confirmation claims are passed through as CONFIRMED; unverified or non-official confirmation claims are held out.",
+            "Projected lineup reports are EXPECTED, never CONFIRMED, unless a separate official dressed-player confirmation is explicitly cited.",
+            "For each game/player pair, the latest observation supersedes older observations, including when the latest observation is unverified.",
+            "No model probabilities, expected value, market comparisons, or betting recommendations are generated.",
+        ],
+    }
+    report_path = Path(report_json)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return {
+        "source_observation_rows": len(observations),
+        "current_player_game_rows": len(latest),
+        "source_approved_slate_rows": len(approved),
+        "held_unverified_or_nonofficial_confirmation_rows": held_confirmations,
+        "status": report["status"],
+        "betting_status": "NO_BET",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Audit reviewed prospective NHL player-source evidence.")
+    parser.add_argument("--input", default="data/market/pregame_player_slate.csv")
+    parser.add_argument("--output", default="data/processed/pregame_player_slate_source_approved.csv")
+    parser.add_argument("--report", default="data/processed/player_source_evidence_report.json")
+    args = parser.parse_args()
+    result = audit_source_evidence(args.input, args.output, args.report)
+    print("Prospective NHL player-source evidence audit complete.")
+    for key, value in result.items():
+        print(f"{key}: {value}")
+    print("No player projections or betting recommendations were generated.")
+    print("Betting status: NO_BET")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

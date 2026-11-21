@@ -476,3 +476,41 @@ This phase creates reproducible prospective research forecasts; it does not
 establish profitability, positive expected value, closing-line value, or
 independence between parlay legs. The market comparison remains a separate
 evaluation step, and the system remains `NO_BET`.
+
+
+## Phase 3.7A: reviewed prospective player-source evidence
+
+The player-slate intake is now an evidence ledger rather than a direct list of
+manually asserted participation statuses. Each row records the game/player
+identity, source URL and publisher, source class, source claim, source publication
+time when available, capture time, and a review state.
+
+Supported source classes are `OFFICIAL_NHL`, `OFFICIAL_TEAM`,
+`CREDIBLE_MEDIA`, and `OTHER`. Supported claims distinguish
+`CONFIRMED_DRESSED`, `PROJECTED_TO_PLAY`, `QUESTIONABLE`, `OUT`,
+`SCRATCHED`, `GOALIE_CONFIRMED_START`, and `GOALIE_EXPECTED_START`.
+Claims are translated into the existing player-slate participation states.
+
+A confirmed dressed skater or confirmed starting goalie is passed into the
+player-slate audit as `CONFIRMED` only when the row is marked `VERIFIED`,
+the source class is official NHL or official team, and the reviewer supplies
+a UTC review timestamp. A confirmed claim from a non-official or unreviewed
+source is held out of the model pipeline. Projected, questionable, out, and
+scratched claims remain non-confirmed states and cannot become SOG candidates.
+For each game/player pair, the latest observation supersedes older observations;
+same-time conflicts are rejected.
+
+The source evidence workflow checks timestamp ordering, identities, allowed
+source/claim values, review-state consistency, and duplicate observations.
+The evidence report and source-approved slate are uploaded as workflow artifacts.
+The source evidence CSV is a manually maintained input; no lineup scraper or
+automatic source authentication is claimed. `VERIFIED` is a human review
+attestation that the cited page supports the entered claim, not proof that the
+player ultimately participates. NHL.com projected-lineup articles remain
+`PROJECTED_TO_PLAY`, not confirmed. The NHL rulebook describes the official
+game lineup submission close to face-off, so an earlier projected article
+must never be promoted to confirmed status.
+
+This phase strengthens provenance and prevents unverified claims from
+triggering prospective inference. It does not generate probabilities or
+betting recommendations. Status remains `NO_BET`.
