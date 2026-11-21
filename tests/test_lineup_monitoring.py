@@ -129,3 +129,11 @@ def test_summary_includes_upcoming_games_without_any_capture(tmp_path):
     assert row["gamecenter_snapshot_count"] == "0"
     assert row["latest_player_stats_status"] == "NO_CAPTURE"
     assert report["games_with_gamecenter_history"] == 0
+
+
+def test_ignores_archive_dates_outside_recent_lookback(tmp_path):
+    archive = tmp_path / "archive"
+    _archive_snapshot(archive, 1, "2026-11-17T12:30:00Z", _payload([1]))
+    report = _run(tmp_path)
+    assert report["gamecenter_snapshot_count"] == 0
+    assert report["archive_scan_cutoff_date"] == "2026-11-18"
