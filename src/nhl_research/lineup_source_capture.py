@@ -97,14 +97,14 @@ def capture_upcoming_boxscores(
     now = now.astimezone(timezone.utc)
     end = now + timedelta(hours=window_hours)
     schedule = _read_schedule(schedule_csv)
-    selected = [
+    eligible = [
         row for row in schedule
         if row["game_state"].upper() == "FUT"
         and row["schedule_state"].upper() == "OK"
         and now < _utc(row["event_start_utc"], "event_start_utc") <= end
     ]
-    selected.sort(key=lambda row: (_utc(row["event_start_utc"], "event_start_utc"), int(row["game_id"])))
-    selected = selected[:max_games]
+    eligible.sort(key=lambda row: (_utc(row["event_start_utc"], "event_start_utc"), int(row["game_id"])))
+    selected = eligible[:max_games]
 
     connection = connect(database_path)
     output: list[dict[str, Any]] = []
@@ -137,7 +137,7 @@ def capture_upcoming_boxscores(
                         "game_date": game["game_date"], "game_id": game["game_id"],
                         "team_abbrev": team, "opponent_abbrev": opponent, **counts,
                         "listed_player_rows": sum(counts.values()),
-                        "capture_status": "BOXscore_CAPTURED",
+                        "capture_status": "BOXSCORE_CAPTURED",
                         "participation_confirmation": "NOT_ESTABLISHED",
                         "source_url": source_url,
                         "source_record_id": f"{game['game_id']}:{snapshot_id}",
@@ -175,7 +175,8 @@ def capture_upcoming_boxscores(
         "max_games": max_games,
         "window_start_utc": now.isoformat().replace("+00:00", "Z"),
         "window_end_utc": end.isoformat().replace("+00:00", "Z"),
-        "scheduled_games_in_window": len(selected),
+        "scheduled_games_in_window": len(eligible),
+        "games_selected_for_capture": len(selected),
         "captured_games": captured_games,
         "failed_games": failed_games,
         "team_observation_rows": len(output),
@@ -212,7 +213,7 @@ def main() -> int:
         window_hours=args.window_hours, max_games=args.max_games,
     )
     print("NHL gamecenter lineup-source capture complete.")
-    for key in ("scheduled_games_in_window", "captured_games", "failed_games",
+    for key in ("scheduled_games_in_window", "games_selected_for_capture", "captured_games", "failed_games",
                 "team_observation_rows", "listed_player_rows", "status", "betting_status"):
         print(f"{key}: {report[key]}")
     print("Listed players are source observations only; participation and starting-goalie status are not confirmed.")

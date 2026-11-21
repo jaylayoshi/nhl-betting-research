@@ -74,7 +74,7 @@ def test_capture_records_listed_players_but_never_confirms_participation(tmp_pat
 def test_capture_skips_games_outside_window_or_not_future_ok(tmp_path, monkeypatch):
     schedule = tmp_path / "schedule.csv"
     _schedule(schedule, [
-        _game("2026020301", "2026-11-21T13:00:00Z"),
+        _game("2026020301", "2026-11-21T11:00:00Z"),
         _game("2026020302", "2026-11-24T13:00:00Z"),
         _game("2026020303", "2026-11-21T23:00:00Z", game_state="LIVE"),
         _game("2026020304", "2026-11-21T23:00:00Z", schedule_state="TBD"),
