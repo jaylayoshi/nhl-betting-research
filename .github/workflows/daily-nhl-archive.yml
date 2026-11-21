@@ -71,6 +71,18 @@ jobs:
         run: |
           python -m nhl_research.player_slate_reconciliation --schedule data/processed/upcoming_schedule.csv --players data/processed/pregame_player_slate_audited.csv --output data/processed/player_slate_reconciliation.csv --report data/processed/player_slate_reconciliation_report.json
 
+      - name: Independently refresh reviewed evidence for prospective eligibility
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_evidence_freshness --input data/processed/pregame_player_slate_source_approved.csv --output data/processed/player_evidence_freshness.csv --report data/processed/player_evidence_freshness_report.json --stale-after-minutes 60 --priority-window-hours 6
+
+      - name: Independently audit prospective SOG eligibility
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_slate_eligibility --schedule data/processed/upcoming_schedule.csv --freshness data/processed/player_evidence_freshness.csv --output data/processed/player_slate_eligibility.csv --report data/processed/player_slate_eligibility_report.json
+
       - name: Capture NHL scoreboard
         env:
           PYTHONPATH: src
@@ -185,6 +197,12 @@ jobs:
         run: |
           python -m nhl_research.prospective_model --historical-features data/processed/pregame_features.csv --historical-targets data/processed/prediction_targets.csv --prospective-features data/processed/prospective_player_features.csv --predictions data/processed/prospective_model_predictions.csv --model-dir data/processed/prospective_models --report data/processed/prospective_model_report.json --compatibility-report data/processed/prospective_model_compatibility_report.json
 
+      - name: Independently audit eligibility lineage through features and predictions
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prospective_prediction_eligibility --eligibility data/processed/player_slate_eligibility.csv --features data/processed/prospective_player_features.csv --predictions data/processed/prospective_model_predictions.csv --report data/processed/prospective_prediction_eligibility_report.json
+
       - name: Commit permanent raw snapshot archive
         run: |
           git config user.name "github-actions[bot]"
@@ -231,6 +249,10 @@ jobs:
             data/processed/pregame_player_slate_report.json
             data/processed/player_slate_reconciliation.csv
             data/processed/player_slate_reconciliation_report.json
+            data/processed/player_evidence_freshness.csv
+            data/processed/player_evidence_freshness_report.json
+            data/processed/player_slate_eligibility.csv
+            data/processed/player_slate_eligibility_report.json
             data/processed/player_games_quality.json
             data/processed/pregame_features.csv
             data/processed/pregame_features_report.json
@@ -243,6 +265,7 @@ jobs:
             data/processed/prospective_model_compatibility_report.json
             data/processed/prospective_model_predictions.csv
             data/processed/prospective_model_report.json
+            data/processed/prospective_prediction_eligibility_report.json
             data/processed/prospective_models/
           if-no-files-found: warn
           retention-days: 90
