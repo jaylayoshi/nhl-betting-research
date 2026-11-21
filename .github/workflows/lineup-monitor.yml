@@ -161,6 +161,12 @@ jobs:
         run: |
           python -m nhl_research.player_evidence_freshness --input data/processed/pregame_player_slate_source_approved.csv --output data/processed/player_evidence_freshness.csv --report data/processed/player_evidence_freshness_report.json --stale-after-minutes 60 --priority-window-hours 6
 
+      - name: Independently audit prospective SOG slate eligibility
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_slate_eligibility --schedule data/processed/monitor_schedule.csv --freshness data/processed/player_evidence_freshness.csv --output data/processed/player_slate_eligibility.csv --report data/processed/player_slate_eligibility_report.json
+
       - name: Build prioritized game-day human review queue
         env:
           PYTHONPATH: src
@@ -236,6 +242,8 @@ jobs:
             data/processed/player_source_evidence_report.json
             data/processed/player_evidence_freshness.csv
             data/processed/player_evidence_freshness_report.json
+            data/processed/player_slate_eligibility.csv
+            data/processed/player_slate_eligibility_report.json
             data/processed/game_day_review_queue.csv
             data/processed/game_day_review_queue_report.json
             data/processed/game_day_evidence_update_worksheet.csv
