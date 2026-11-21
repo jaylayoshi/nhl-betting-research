@@ -959,3 +959,51 @@ The workflow captures the prior committed ledger version and publishes
 establishes append-only record integrity, not source authenticity or truth.
 Human review remains required, participation is not inferred from roster
 listings, and `NO_BET` remains active.
+
+
+## Phase 3.8P: controlled game-day player evidence update worksheet
+
+The lineup monitor now builds
+`game_day_evidence_update_worksheet.csv` and its JSON report from the
+current future-game review queue. The worksheet includes only actionable
+team/game review rows (`REVIEW_NOW`, `REVIEW_BEFORE_GAME`, and
+`CHECK_SOURCE_COVERAGE`).
+
+The worksheet pre-fills only game ID, game date, event start, team, and
+opponent from the captured schedule. Player identity, position, source
+publication time, source type, claim, evidence type, publisher, reviewer
+attestations, excerpt, locator, URL, and record ID are left blank. It never
+copies IDs or names from `rosterSpots` and never creates a participation
+claim.
+
+**Manual update procedure:**
+1. Open the latest `nhl-lineup-monitoring` workflow artifact and inspect
+   `game_day_evidence_update_worksheet.csv` for the team/game needing review.
+2. Independently open an appropriate official NHL or official team source.
+   Confirm the exact player identity, team, game, and what the source actually
+   says. A projected lineup or preview is not proof that a skater dressed.
+3. If the source supports a new observation, complete a new row using the
+   worksheet's prefilled game identity. Use a fresh UTC `observed_at_utc`,
+   the source publication time when available, the supported source claim and
+   evidence type, source URL, a short exact excerpt, locator, and unique
+   `source_record_id`.
+4. For a confirmed skater, use `CONFIRMED_DRESSED` only when the official
+   game roster or official lineup announcement actually supports it. For a
+   confirmed goalie starter, use `GOALIE_CONFIRMED_START` only with an
+   official starting-goalie announcement. Otherwise retain an appropriate
+   non-confirmed claim such as `PROJECTED_TO_PLAY`, `QUESTIONABLE`, or
+   `GOALIE_EXPECTED_START`.
+5. For `VERIFIED` rows, enter the source publication timestamp, review
+   timestamp, all three reviewer checklist values as `YES`, excerpt and
+   locator. Review must occur after observation and before event start.
+6. Add the completed observation as a **new row** to
+   `data/market/pregame_player_slate.csv` in GitHub's web editor. Do not
+   change or delete existing rows. Commit the change, then run the lineup
+   monitor.
+
+The append-only ledger audit and source-evidence audit will reject modified
+history, duplicate record IDs/timestamps, invalid source classifications,
+unsupported confirmation claims, missing review attestations, and
+post-start observations. The worksheet itself is an artifact-only aid and
+is never read as evidence by the pipeline. It does not authenticate source
+content or prove participation. The system remains `NO_BET`.
