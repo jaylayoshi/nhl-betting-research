@@ -676,3 +676,40 @@ Actual fetch and validation failures now include a bounded error message in the
 capture CSV, in addition to the exception class, to make subsequent failures
 diagnosable. This collector still does not confirm dressed players or starting
 goalies. Betting status remains `NO_BET`.
+
+
+## Phase 3.8D: repeated game-day lineup monitoring
+
+A separate GitHub Actions workflow, `.github/workflows/lineup-monitor.yml`, now
+checks the NHL schedule and captures gamecenter boxscore observations every
+30 minutes. It is also available for manual dispatch. Each run checks games
+scheduled to start within the next 12 hours (maximum 20 games), captures a
+fresh timestamped response, and appends the raw payload to the immutable
+`archive/raw` history.
+
+The monitor analyzes all archived gamecenter snapshots for games still marked
+future on the latest schedule and produces:
+
+- `lineup_monitoring_history.csv`: one row per game/team/snapshot, with capture
+  time, source-listed forward/defense/goalie IDs and counts, and added/removed
+  player IDs relative to the previous snapshot where player statistics were
+  available.
+- `lineup_monitoring_summary.csv`: one row per upcoming game, including the
+  number of archived observations, first observed player-statistics availability,
+  latest availability state, and count of team player-list changes.
+- `lineup_monitoring_report.json`: coverage totals, history counts, limitations,
+  and explicit `NO_BET` status.
+
+The reported first availability timestamp is only the first time this collector
+observed player statistics; the NHL may have published them earlier between
+checks. Added/removed IDs describe changes in the API response only. They do
+not establish scratches, dressing status, or a starting goalie. A listed goalie
+is not automatically a confirmed starter. Any confirmed player or goalie claim
+must still pass the existing human-reviewed official-source evidence gate.
+
+The daily archive workflow and recurring monitor share a single GitHub Actions
+concurrency group so their immutable raw archive commits are serialized. Both
+workflows retain timestamped raw snapshots; monitoring artifacts are retained
+for 90 days. This phase creates a repeat-observation history only: no player
+probabilities or betting recommendations are generated, and status remains
+`NO_BET`.
