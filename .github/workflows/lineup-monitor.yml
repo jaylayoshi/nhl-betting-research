@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -118,6 +120,17 @@ jobs:
         run: |
           python -m nhl_research.roster_source_coverage --schedule data/processed/monitor_schedule.csv --history data/processed/roster_spot_history.csv --output data/processed/roster_source_coverage.csv --report data/processed/roster_source_coverage_report.json --stale-after-minutes 60 --monitor-window-hours 12
 
+      - name: Capture prior player evidence ledger version
+        run: |
+          mkdir -p data/processed
+          git show HEAD^:data/market/pregame_player_slate.csv > data/processed/pregame_player_slate_baseline.csv
+
+      - name: Audit append-only player evidence ledger
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.player_evidence_ledger --baseline data/processed/pregame_player_slate_baseline.csv --current data/market/pregame_player_slate.csv --report data/processed/player_evidence_ledger_report.json
+
       - name: Audit reviewed player-source evidence
         env:
           PYTHONPATH: src
@@ -189,6 +202,7 @@ jobs:
             data/processed/roster_source_coverage.csv
             data/processed/roster_source_coverage_report.json
             data/processed/pregame_player_slate_source_approved.csv
+            data/processed/player_evidence_ledger_report.json
             data/processed/player_source_evidence_report.json
             data/processed/player_evidence_freshness.csv
             data/processed/player_evidence_freshness_report.json
