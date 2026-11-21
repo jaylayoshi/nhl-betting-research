@@ -31,6 +31,9 @@ def _row(**overrides):
         "source_publisher": "Vancouver Canucks",
         "source_review_status": "VERIFIED",
         "reviewed_at_utc": "2026-11-20T15:05:00Z",
+        "review_player_identity": "YES",
+        "review_team_identity": "YES",
+        "review_claim_support": "YES",
         "source_evidence_excerpt": "Example Player is confirmed dressed for tonight's game.",
         "source_evidence_locator": "Game-day lineup announcement, forward lines",
         "source_url": "https://www.nhl.com/canucks/news/lineup",
@@ -65,7 +68,7 @@ def test_verified_official_confirmed_skater_enters_slate(tmp_path):
 
 @pytest.mark.parametrize("changes", [
     {"source_type": "CREDIBLE_MEDIA"},
-    {"source_review_status": "UNVERIFIED", "reviewed_at_utc": ""},
+    {"source_review_status": "UNVERIFIED", "reviewed_at_utc": "", "review_player_identity": "", "review_team_identity": "", "review_claim_support": ""},
 ])
 def test_unverified_or_nonofficial_confirmation_is_held(tmp_path, changes):
     result, rows, report = _run(tmp_path, [_row(**changes)])
@@ -120,6 +123,9 @@ def test_unverified_projected_report_can_be_retained_as_expected(tmp_path):
         source_review_status="UNVERIFIED",
         reviewed_at_utc="",
         source_published_at_utc="",
+        review_player_identity="",
+        review_team_identity="",
+        review_claim_support="",
     )])
     assert result["source_approved_slate_rows"] == 1
     assert rows[0]["participation_status"] == "EXPECTED"
@@ -168,3 +174,39 @@ def test_official_nhl_publisher_must_be_canonical(tmp_path):
             source_publisher="NHL News",
             source_url="https://www.nhl.com/news/lineup",
         )])
+
+
+@pytest.mark.parametrize("field", [
+    "review_player_identity", "review_team_identity", "review_claim_support",
+])
+def test_verified_confirmation_requires_each_reviewer_checklist_attestation(tmp_path, field):
+    with pytest.raises(ValueError, match=f"requires {field}=YES"):
+        _run(tmp_path, [_row(**{field: ""})])
+
+
+@pytest.mark.parametrize("field", [
+    "review_player_identity", "review_team_identity", "review_claim_support",
+])
+def test_negative_reviewer_checklist_attestation_blocks_verified_confirmation(tmp_path, field):
+    with pytest.raises(ValueError, match=f"requires {field}=YES"):
+        _run(tmp_path, [_row(**{field: "NO"})])
+
+
+def test_invalid_reviewer_checklist_value_is_not_accepted(tmp_path):
+    with pytest.raises(ValueError, match="requires review_player_identity=YES"):
+        _run(tmp_path, [_row(review_player_identity="MAYBE")])
+
+
+def test_unverified_observation_must_leave_reviewer_checklist_blank(tmp_path):
+    with pytest.raises(ValueError, match="UNVERIFIED evidence must leave reviewer checklist fields blank"):
+        _run(tmp_path, [_row(
+            source_review_status="UNVERIFIED",
+            reviewed_at_utc="",
+        )])
+
+
+def test_reviewer_checklist_is_preserved_in_approved_output(tmp_path):
+    _, rows, _ = _run(tmp_path, [_row()])
+    assert rows[0]["review_player_identity"] == "YES"
+    assert rows[0]["review_team_identity"] == "YES"
+    assert rows[0]["review_claim_support"] == "YES"

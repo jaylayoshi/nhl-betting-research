@@ -569,3 +569,29 @@ articles remain `PROJECTED_TO_PLAY` and cannot be upgraded by this check.
 The current unverified McDavid projection remains valid with blank excerpt and
 locator fields because it is not a verified confirmation. No model or betting
 status changes: the default remains `NO_BET`.
+
+
+## Phase 3.7D: explicit reviewer confirmation checklist
+
+The player-source evidence ledger now requires three separate reviewer attestations
+for every `VERIFIED` observation:
+
+- `review_player_identity=YES`: the reviewer checked that the source refers to
+  the exact player represented by the entered NHL player ID and name.
+- `review_team_identity=YES`: the reviewer checked that the source refers to
+  the player's entered team for the exact game.
+- `review_claim_support=YES`: the reviewer checked that the cited source
+  explicitly supports the selected participation claim (for example,
+  confirmed dressed versus merely projected).
+
+All three must be exactly `YES` before a verified observation can pass. A
+`NO`, blank, or other value fails the audit. Unverified observations must leave
+all three checklist fields blank. The three attestations are preserved in the
+source-approved artifact for later review.
+
+These are explicit human review checkpoints, not automated proof. The program
+does not authenticate the reviewer, fetch or interpret the cited page, verify
+the player ID against a live roster, or establish actual participation. The
+official-source, timestamp, excerpt, locator, and confirmed-claim controls
+continue to apply. Projected observations remain non-confirmed, and the system
+remains `NO_BET`.

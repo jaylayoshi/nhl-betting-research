@@ -18,14 +18,16 @@ SOURCE_FIELDS = (
     "team_abbrev", "opponent_abbrev", "player_id", "player_name",
     "position_group", "source_published_at_utc", "source_type",
     "source_claim", "source_publisher", "source_review_status",
-    "reviewed_at_utc", "source_evidence_excerpt", "source_evidence_locator",
+    "reviewed_at_utc", "review_player_identity", "review_team_identity",
+    "review_claim_support", "source_evidence_excerpt", "source_evidence_locator",
     "source_url", "source_record_id",
 )
 OUTPUT_FIELDS = (
     "observed_at_utc", "event_start_utc", "game_id", "game_date",
     "team_abbrev", "opponent_abbrev", "player_id", "player_name",
     "position_group", "participation_status", "source_evidence_excerpt",
-    "source_evidence_locator", "source_url", "source_record_id",
+    "source_evidence_locator", "review_player_identity", "review_team_identity",
+    "review_claim_support", "source_url", "source_record_id",
 )
 SOURCE_TYPES = {"OFFICIAL_NHL", "OFFICIAL_TEAM", "CREDIBLE_MEDIA", "OTHER"}
 CLAIM_STATUS = {
@@ -140,7 +142,7 @@ def audit_source_evidence(
             raise ValueError("Player source evidence CSV is missing columns: " + ", ".join(missing))
         for row_number, source_row in enumerate(reader, start=2):
             row = {field: (source_row.get(field) or "").strip() for field in SOURCE_FIELDS}
-            required = set(SOURCE_FIELDS) - {"source_published_at_utc", "reviewed_at_utc", "source_evidence_excerpt", "source_evidence_locator"}
+            required = set(SOURCE_FIELDS) - {"source_published_at_utc", "reviewed_at_utc", "source_evidence_excerpt", "source_evidence_locator", "review_player_identity", "review_team_identity", "review_claim_support"}
             if any(not row[field] for field in required):
                 raise ValueError(f"Row {row_number}: required source evidence fields must be populated.")
 
@@ -181,6 +183,21 @@ def audit_source_evidence(
             row["source_type"] = row["source_type"].upper()
             row["source_claim"] = row["source_claim"].upper()
             row["source_review_status"] = row["source_review_status"].upper()
+            review_checks = (
+                "review_player_identity", "review_team_identity", "review_claim_support"
+            )
+            for field in review_checks:
+                row[field] = row[field].upper()
+            if row["source_review_status"] == "VERIFIED":
+                for field in review_checks:
+                    if row[field] != "YES":
+                        raise ValueError(
+                            f"Row {row_number}: VERIFIED evidence requires {field}=YES."
+                        )
+            elif any(row[field] for field in review_checks):
+                raise ValueError(
+                    f"Row {row_number}: UNVERIFIED evidence must leave reviewer checklist fields blank."
+                )
             if row["team_abbrev"] == row["opponent_abbrev"]:
                 raise ValueError(f"Row {row_number}: team and opponent must differ.")
             if row["position_group"] not in {"skaters", "goalies"}:
@@ -254,6 +271,9 @@ def audit_source_evidence(
             "participation_status": CLAIM_STATUS[claim],
             "source_evidence_excerpt": row["source_evidence_excerpt"],
             "source_evidence_locator": row["source_evidence_locator"],
+            "review_player_identity": row["review_player_identity"],
+            "review_team_identity": row["review_team_identity"],
+            "review_claim_support": row["review_claim_support"],
             "source_url": row["source_url"],
             "source_record_id": row["source_record_id"],
         })
@@ -282,7 +302,8 @@ def audit_source_evidence(
         "betting_status": "NO_BET",
         "limitations": [
             "The evidence ledger is manually maintained; this module does not scrape pages or authenticate source content.",
-            "VERIFIED records preserve a short source excerpt and page locator; these are human-entered review evidence, not automated semantic verification.",
+            "VERIFIED records preserve a short source excerpt, page locator, and three explicit reviewer checklist attestations for player identity, team identity, and claim support.",
+            "Reviewer checklist fields are human attestations only; they do not independently authenticate the source, reviewer, or truth of the participation claim.",
             "For verified claims, the excerpt is limited to 500 characters, the locator to 160 characters, and confirmed claims must include the exact player_name text.",
             "VERIFIED is a human review attestation that the cited page supports the entered claim, not proof of actual participation.",
             "Only VERIFIED official NHL/team confirmation claims are passed through as CONFIRMED; unverified or non-official confirmation claims are held out.",
