@@ -14,7 +14,9 @@ def _csv(path, fields, rows):
 
 
 def _fixtures(tmp_path, roster_ids="[101,202]", roster_status="AVAILABLE",
-              evidence_team="VAN", evidence_id="101", evidence_time="2026-11-21T12:00:00Z"):
+              evidence_team="VAN", evidence_id="101", evidence_time="2026-11-21T12:00:00Z",
+              opposing_ids="[303]"):
+    tmp_path.mkdir(parents=True, exist_ok=True)
     schedule = tmp_path / "schedule.csv"
     _csv(schedule, ["game_id","game_date","event_start_utc","home_team_abbrev","away_team_abbrev"], [{
         "game_id":"2026020301","game_date":"2026-11-21","event_start_utc":"2026-11-21T23:00:00Z",
@@ -29,7 +31,7 @@ def _fixtures(tmp_path, roster_ids="[101,202]", roster_status="AVAILABLE",
          "listed_player_ids_json":roster_ids,"snapshot_id":"1"},
         {"captured_at_utc":"2026-11-21T13:00:00Z","game_id":"2026020301","game_date":"2026-11-21",
          "event_start_utc":"2026-11-21T23:00:00Z","team_abbrev":"EDM","opponent_abbrev":"VAN",
-         "roster_spots_status":"AVAILABLE","listed_player_count":"1","listed_player_ids_json":"[303]","snapshot_id":"2"},
+         "roster_spots_status":"AVAILABLE","listed_player_count":"1","listed_player_ids_json":opposing_ids,"snapshot_id":"2"},
     ])
     evidence = tmp_path / "evidence.csv"
     _csv(evidence, ["observed_at_utc","game_id","game_date","event_start_utc","team_abbrev",
@@ -61,7 +63,7 @@ def test_matching_identity_but_roster_capture_after_evidence_is_flagged(tmp_path
 
 
 def test_detects_player_id_listed_for_opposing_team(tmp_path):
-    report = _run(tmp_path, roster_ids="[202]", evidence_team="VAN")
+    report = _run(tmp_path, roster_ids="[202]", evidence_team="VAN", opposing_ids="[101]")
     assert report["team_mismatch_rows"] == 1
 
 
