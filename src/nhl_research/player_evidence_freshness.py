@@ -65,10 +65,10 @@ def audit_player_evidence_freshness(
         observed = _utc(row["observed_at_utc"], f"row {number} observed_at_utc")
         event = _utc(row["event_start_utc"], f"row {number} event_start_utc")
         reviewed = _utc(row["reviewed_at_utc"], f"row {number} reviewed_at_utc") if row["reviewed_at_utc"] else None
-        if observed > now or (reviewed and reviewed > now):
-            raise ValueError(f"row {number}: evidence/review timestamp is in the future")
         if observed >= event or (reviewed and reviewed >= event):
             raise ValueError(f"row {number}: evidence and review must precede event start")
+        if observed > now or (reviewed and reviewed > now):
+            raise ValueError(f"row {number}: evidence/review timestamp is in the future")
         if not row["game_id"].isdigit() or int(row["game_id"]) <= 0 or not row["player_id"].isdigit() or int(row["player_id"]) <= 0:
             raise ValueError(f"row {number}: game_id and player_id must be positive integers")
         age = max(0.0, (now - observed).total_seconds() / 60)
