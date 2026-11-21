@@ -221,6 +221,20 @@ jobs:
         run: |
           python -m nhl_research.prospective_prediction_eligibility --eligibility data/processed/player_slate_eligibility.csv --features data/processed/prospective_player_features.csv --predictions data/processed/prospective_model_predictions.csv --report data/processed/prospective_prediction_eligibility_report.json
 
+      - name: Audit timestamped sportsbook market observations
+        if: success()
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.market_odds --input data/market/market_odds.csv --output data/processed/market_odds_audited.csv --report data/processed/market_odds_report.json
+
+      - name: Compare eligible prospective predictions with audited market prices
+        if: success()
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.market_evaluation --odds data/processed/market_odds_audited.csv --predictions data/processed/prospective_model_predictions.csv --output data/processed/market_model_comparisons.csv --report data/processed/market_model_comparison_report.json
+
       - name: Commit permanent raw snapshot archive
         if: success()
         run: |
@@ -303,6 +317,10 @@ jobs:
             data/processed/raw_archive_reconciliation_report.json
             data/processed/raw_archive_commit_verification_report.json
             data/processed/raw_archive_remote_recovery_report.json
+            data/processed/market_odds_audited.csv
+            data/processed/market_odds_report.json
+            data/processed/market_model_comparisons.csv
+            data/processed/market_model_comparison_report.json
             data/processed/prospective_models/
           if-no-files-found: warn
           retention-days: 90
