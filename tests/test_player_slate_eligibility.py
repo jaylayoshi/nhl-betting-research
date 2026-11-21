@@ -86,7 +86,7 @@ def test_schedule_not_future_or_capture_after_event_is_excluded(tmp_path):
     _, rows, _ = _run(tmp_path, [_evidence()], [_schedule(game_state="LIVE")])
     assert rows[0]["eligibility_reason"] == "SCHEDULE_NOT_FUTURE_OR_OK"
     _, rows, _ = _run(tmp_path, [_evidence()], [_schedule(observed_at_utc="2026-11-22T00:00:00Z")])
-    assert rows[0]["eligibility_reason"] == "SCHEDULE_NOT_FUTURE_OR_OK"
+    assert rows[0]["eligibility_reason"] == "SCHEDULE_CAPTURE_NOT_PRE_EVENT"
 
 
 def test_missing_schedule_game_is_excluded(tmp_path):
