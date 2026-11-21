@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -148,3 +151,45 @@ def test_rejects_non_utc_timestamps(tmp_path: Path):
     write(features, FEATURES, [row])
     with pytest.raises(ValueError, match="must explicitly use UTC"):
         audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
+
+
+def test_cli_failure_writes_failed_report_and_exits_nonzero(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with eligibility.open(newline="", encoding="utf-8") as handle:
+        row = next(csv.DictReader(handle))
+    row.update(sog_eligibility="EXCLUDED", eligibility_reason="PARTICIPATION_NOT_CONFIRMED")
+    write(eligibility, ELIGIBILITY, [row])
+    report = tmp_path / "failed_report.json"
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
+    result = subprocess.run(
+        [
+            sys.executable, "-m", "nhl_research.prospective_prediction_eligibility",
+            "--eligibility", str(eligibility),
+            "--features", str(features),
+            "--predictions", str(predictions),
+            "--report", str(report),
+        ],
+        capture_output=True, text=True, env=env, check=False,
+    )
+    assert result.returncode != 0
+    assert "Prospective eligibility audit failed" in result.stderr
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    assert payload["status"] == "FAILED"
+    assert payload["errors"]
+    assert payload["betting_status"] == "NO_BET"
+    assert payload["permanent_ledger_modified"] is False
+
+
+def test_workflow_gates_archive_commit_on_success_but_keeps_failure_diagnostics():
+    workflow_path = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "daily-nhl-archive.yml"
+    workflow = workflow_path.read_text(encoding="utf-8")
+    audit_step = workflow.index("- name: Independently audit eligibility lineage through features and predictions")
+    archive_step = workflow.index("- name: Commit permanent raw snapshot archive")
+    upload_step = workflow.index("- name: Upload prospective schedule and feature artifacts")
+    archive_block = workflow[archive_step:upload_step]
+    upload_block = workflow[upload_step:]
+    assert audit_step < archive_step < upload_step
+    assert "if: success()" in archive_block
+    assert "if: always()" in upload_block
+    assert "data/processed/prospective_prediction_eligibility_report.json" in upload_block
