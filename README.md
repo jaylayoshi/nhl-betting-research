@@ -902,3 +902,33 @@ starting goalie. Age is measured from observation time, not source publication
 time; thresholds are review conventions, not proof that evidence is true or
 false. No probabilities or betting recommendations are generated, and
 `NO_BET` remains active.
+
+
+## Phase 3.8N: prioritized game-day human review queue
+
+The recurring lineup monitor now combines the approved-player evidence freshness
+audit with per-team roster-source coverage and writes:
+
+- `game_day_review_queue.csv`: ranked team/game review items plus individual
+  player-evidence review items.
+- `game_day_review_queue_report.json`: queue totals, priority counts, missing
+  evidence counts, stale-evidence counts, limitations, and `NO_BET` status.
+
+Team-level items are included for every future scheduled team/game, even when
+there are no approved player observations. Missing evidence is explicitly
+unknown coverage, never an `OUT` or scratched designation. Team rows prioritize
+manual official-source checks when a game is approaching and no approved
+evidence exists. Roster source statuses such as empty, unavailable, or no
+capture are surfaced as review context, not interpreted as lineup status.
+
+Player-level items preserve each audited participation status and freshness
+classification. Stale player observations are prioritized for human re-check;
+fresh observations remain monitoring items. Completed or already-started games
+are excluded from the pregame queue while remaining visible in the separate
+evidence-freshness audit.
+
+The queue is an operational checklist, not a prediction or betting signal.
+A populated NHL `rosterSpots` list does not prove dressing or starting-goalie
+status; an explicitly empty list does not mean the lineup is empty. No
+participation status is automatically promoted or downgraded, and the system
+remains `NO_BET`.
