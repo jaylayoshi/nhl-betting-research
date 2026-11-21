@@ -116,7 +116,7 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python -m nhl_research.roster_source_coverage --schedule data/processed/monitor_schedule.csv --history data/processed/roster_spot_history.csv --output data/processed/roster_source_coverage.csv --report data/processed/roster_source_coverage_report.json --stale-after-minutes 60
+          python -m nhl_research.roster_source_coverage --schedule data/processed/monitor_schedule.csv --history data/processed/roster_spot_history.csv --output data/processed/roster_source_coverage.csv --report data/processed/roster_source_coverage_report.json --stale-after-minutes 60 --monitor-window-hours 12
 
       - name: Audit reviewed player-source evidence
         env:
