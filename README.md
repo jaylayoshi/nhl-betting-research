@@ -1193,3 +1193,24 @@ date-directory mismatch, empty archives, and malformed JSON. This verifies
 internal file integrity against the recorded payload hash; it does not prove
 the source response was authentic or provide an independent off-repository
 backup. No model or betting decision is authorized; NO_BET remains active.
+
+
+## Phase 3.8Z — isolated raw-archive recovery and replay test
+
+After the independent raw-archive integrity audit, the daily workflow now replays
+every archived JSON snapshot into a disposable SQLite database created inside a
+temporary directory. Each archived payload is decoded and hash-checked, restored
+through the same validated snapshot-storage interface used by collection, and
+compared field-for-field with the resulting SQLite record (source, URL, retrieval
+timestamp, event ID, payload hash, canonical payload JSON, and validation status).
+
+The recovery database is temporary and is deleted when the test finishes. The
+workflow never points replay at the production capture database, and the test
+does not modify archive files or the permanent player evidence ledger. The
+raw_archive_replay_report.json diagnostic records files found, snapshots
+restored and verified, errors, and explicit no-mutation flags. Any replay or
+comparison failure blocks the permanent archive commit. Automated tests cover
+successful recovery, payload tampering, timezone-naive timestamps, empty
+archives, and malformed JSON. This verifies recoverability of the archived
+records, not NHL source authenticity, off-repository backup availability, model
+quality, or betting value. NO_BET remains active.
