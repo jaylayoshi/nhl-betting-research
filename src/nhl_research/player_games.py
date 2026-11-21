@@ -141,6 +141,7 @@ def export_player_games(archive_dir: str | Path, output_path: str | Path) -> dic
     rows, games = [], {}
     non_boxscore_skipped = 0
     boxscore_files = 0
+    boxscores_without_player_stats_skipped = 0
     for path in files:
         try:
             document = json.loads(path.read_text(encoding="utf-8"))
@@ -155,6 +156,12 @@ def export_player_games(archive_dir: str | Path, output_path: str | Path) -> dic
             non_boxscore_skipped += 1
             continue
         boxscore_files += 1
+        payload = document.get("payload")
+        if isinstance(payload, dict) and "playerByGameStats" not in payload:
+            # Pregame/in-progress gamecenter observations are valid raw evidence,
+            # but they are not historical player-game stat records.
+            boxscores_without_player_stats_skipped += 1
+            continue
         extracted = _rows_from_document(document, path)
         ids = {row["game_id"] for row in extracted}
         if len(ids) != 1:
@@ -177,6 +184,7 @@ def export_player_games(archive_dir: str | Path, output_path: str | Path) -> dic
     return {
         "archive_files_scanned": len(files),
         "boxscore_snapshots_processed": boxscore_files,
+        "boxscore_snapshots_without_player_stats_skipped": boxscores_without_player_stats_skipped,
         "non_boxscore_snapshots_skipped": non_boxscore_skipped,
         "unique_games_exported": len(games),
         "player_game_rows_exported": len(rows),
@@ -192,7 +200,8 @@ def main() -> int:
     print("Player-game export complete.")
     for key, value in result.items():
         print(f"{key}: {value}")
-    print("Source observations are post-game boxscores, not historical pregame snapshots.")
+    print("Snapshots without playerByGameStats are retained in the raw archive but excluded from historical player-game rows.")
+    print("Historical player-game rows are post-game observations, not historical pregame snapshots.")
     print(f"Output: {args.output}")
     return 0
 

@@ -14,7 +14,7 @@ def test_export_creates_player_game_csv_and_maps_core_stats(tmp_path):
     (archive/"game.json").write_text(json.dumps(_document()),encoding="utf-8")
     output=tmp_path/"processed"/"players.csv"
     result=export_player_games(archive,output)
-    assert result=={"archive_files_scanned":1,"boxscore_snapshots_processed":1,"non_boxscore_snapshots_skipped":0,"unique_games_exported":1,"player_game_rows_exported":1}
+    assert result=={"archive_files_scanned":1,"boxscore_snapshots_processed":1,"boxscore_snapshots_without_player_stats_skipped":0,"non_boxscore_snapshots_skipped":0,"unique_games_exported":1,"player_game_rows_exported":1}
     with output.open(encoding="utf-8",newline="") as handle: rows=list(csv.DictReader(handle))
     assert rows[0]["player_id"]=="8470001"
     assert rows[0]["player_name"]=="Example Player"
@@ -103,3 +103,42 @@ def test_export_leaves_saves_blank_for_goalie_who_did_not_play(tmp_path):
     assert goalie_row["played"] == "False"
     assert goalie_row["saves"] == ""
     assert goalie_row["saves_method"] == "not_applicable"
+
+ 
+def test_export_skips_pregame_boxscore_without_player_stats_but_keeps_raw_file(tmp_path):
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    pregame = {
+        "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020360/boxscore",
+        "payload": {
+            "id": 2026020360,
+            "gameDate": "2026-11-21",
+            "season": 20262027,
+            "gameType": 2,
+            "homeTeam": {"abbrev": "EDM"},
+            "awayTeam": {"abbrev": "CAR"},
+            "gameState": "FUT",
+        },
+    }
+    (archive / "pregame.json").write_text(json.dumps(pregame), encoding="utf-8")
+    output = tmp_path / "players.csv"
+    result = export_player_games(archive, output)
+    assert result["archive_files_scanned"] == 1
+    assert result["boxscore_snapshots_processed"] == 1
+    assert result["boxscore_snapshots_without_player_stats_skipped"] == 1
+    assert result["non_boxscore_snapshots_skipped"] == 0
+    assert result["unique_games_exported"] == 0
+    assert result["player_game_rows_exported"] == 0
+    assert (archive / "pregame.json").exists()
+    with output.open(encoding="utf-8", newline="") as handle:
+        assert list(csv.DictReader(handle)) == []
+
+
+def test_export_still_rejects_malformed_present_player_stats(tmp_path):
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    document = _document()
+    document["payload"]["playerByGameStats"] = {"homeTeam": {"forwards": "bad"}}
+    (archive / "malformed.json").write_text(json.dumps(document), encoding="utf-8")
+    with pytest.raises(ValueError, match="homeTeam.forward"):
+        export_player_games(archive, tmp_path / "players.csv")
