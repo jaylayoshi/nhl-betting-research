@@ -1,0 +1,118 @@
+name: NHL game-day lineup monitor
+
+on:
+  schedule:
+    # Recheck upcoming gamecenter responses every 30 minutes.
+    - cron: "0,30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Share the archive lock with the daily pipeline so timestamped raw files
+# are never pushed concurrently by two workflows.
+concurrency:
+  group: nhl-raw-snapshot-archive
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Initialize monitoring database
+        env:
+          PYTHONPATH: src
+        run: |
+          python -c "from nhl_research.storage import connect; c=connect('data/database/nhl_monitor.sqlite3'); c.close()"
+
+      - name: Capture current NHL schedule
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.cli schedule-ledger --date now --database data/database/nhl_monitor.sqlite3 --schedule-output data/processed/monitor_schedule.csv --schedule-report data/processed/monitor_schedule_report.json
+
+      - name: Capture upcoming gamecenter observations
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.lineup_source_capture --schedule data/processed/monitor_schedule.csv --database data/database/nhl_monitor.sqlite3 --output data/processed/monitor_capture.csv --report data/processed/monitor_capture_report.json --window-hours 12 --max-games 20
+
+      - name: Audit monitoring snapshots
+        run: |
+          python - <<'PY'
+          import sqlite3
+          db = "data/database/nhl_monitor.sqlite3"
+          connection = sqlite3.connect(db)
+          rows = connection.execute("""
+              SELECT source, source_url, payload_sha256, validation_status
+              FROM raw_snapshots
+          """).fetchall()
+          connection.close()
+          schedule_url = "https://api-web.nhle.com/v1/schedule/now"
+          urls = [row[1] for row in rows]
+          if urls.count(schedule_url) != 1:
+              raise SystemExit(f"Expected one schedule snapshot, found {urls.count(schedule_url)}")
+          if not rows:
+              raise SystemExit("No snapshots were captured.")
+          for source, url, digest, status in rows:
+              if source != "nhl_api" or not url.startswith("https://api-web.nhle.com/v1/"):
+                  raise SystemExit(f"Unexpected snapshot source or URL: {source} {url}")
+              if len(digest) != 64 or status != "VALID":
+                  raise SystemExit(f"Invalid snapshot metadata: {url}")
+          print(f"Monitoring snapshot audit PASSED; snapshots={len(rows)}")
+          PY
+
+      - name: Export immutable raw snapshots
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.archive --database data/database/nhl_monitor.sqlite3 --output archive/raw
+
+      - name: Audit repeated lineup history
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.lineup_monitoring --archive-dir archive/raw --schedule data/processed/monitor_schedule.csv --history-output data/processed/lineup_monitoring_history.csv --summary-output data/processed/lineup_monitoring_summary.csv --report data/processed/lineup_monitoring_report.json
+
+      - name: Commit permanent raw snapshot archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/raw
+          if git diff --cached --quiet; then
+            echo "No new archive files to commit."
+          else
+            git commit -m "Archive repeated NHL gamecenter observations [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Upload lineup monitoring artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-lineup-monitoring-${{ github.run_id }}
+          path: |
+            data/processed/monitor_schedule.csv
+            data/processed/monitor_schedule_report.json
+            data/processed/monitor_capture.csv
+            data/processed/monitor_capture_report.json
+            data/processed/lineup_monitoring_history.csv
+            data/processed/lineup_monitoring_summary.csv
+            data/processed/lineup_monitoring_report.json
+          if-no-files-found: warn
+          retention-days: 90
