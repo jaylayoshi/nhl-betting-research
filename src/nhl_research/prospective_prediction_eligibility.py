@@ -69,6 +69,11 @@ def audit_prospective_prediction_eligibility(
         if not row["game_id"].isdigit() or not row["player_id"].isdigit():
             raise ValueError(f"Eligibility row {n}: game_id/player_id must be numeric.")
         _utc(row["event_start_utc"], "eligibility event_start_utc", n)
+        if row["sog_eligibility"] == "ELIGIBLE":
+            if row["eligibility_reason"] != "ELIGIBLE_CONFIRMED_SKATER" or row["position_group"].lower() != "skaters" or row["participation_status"].upper() != "CONFIRMED":
+                raise ValueError(f"Eligibility row {n}: inconsistent eligible-skater gate fields.")
+        elif row["eligibility_reason"] == "ELIGIBLE_CONFIRMED_SKATER":
+            raise ValueError(f"Eligibility row {n}: excluded row carries an eligible reason.")
         gate[key] = row
 
     features: dict[tuple[str, str], dict[str, str]] = {}
@@ -92,12 +97,26 @@ def audit_prospective_prediction_eligibility(
         for field in ("game_date", "event_start_utc", "player_name", "team_abbrev", "opponent_abbrev", "position_group", "participation_status"):
             if row[field].casefold() != approved[field].casefold():
                 errors.append(f"FEATURE_ROW_{n}_{field.upper()}_MISMATCH")
+        try:
+            datetime.strptime(row["game_date"], "%Y-%m-%d")
+        except ValueError:
+            errors.append(f"FEATURE_ROW_{n}_INVALID_GAME_DATE")
         if row["position_group"].lower() != "skaters" or row["participation_status"].upper() != "CONFIRMED":
             errors.append(f"FEATURE_ROW_{n}_NOT_CONFIRMED_SKATER")
         event = _utc(row["event_start_utc"], "feature event_start_utc", n)
-        for field in ("feature_generated_at_utc", "player_observed_at_utc", "schedule_observed_at_utc"):
-            if _utc(row[field], field, n) >= event:
-                errors.append(f"FEATURE_ROW_{n}_{field.upper()}_NOT_PRE_EVENT")
+        generated = _utc(row["feature_generated_at_utc"], "feature_generated_at_utc", n)
+        player_observed = _utc(row["player_observed_at_utc"], "player_observed_at_utc", n)
+        schedule_observed = _utc(row["schedule_observed_at_utc"], "schedule_observed_at_utc", n)
+        if generated >= event:
+            errors.append(f"FEATURE_ROW_{n}_FEATURE_GENERATED_AT_UTC_NOT_PRE_EVENT")
+        if player_observed >= event:
+            errors.append(f"FEATURE_ROW_{n}_PLAYER_OBSERVED_AT_UTC_NOT_PRE_EVENT")
+        if schedule_observed >= event:
+            errors.append(f"FEATURE_ROW_{n}_SCHEDULE_OBSERVED_AT_UTC_NOT_PRE_EVENT")
+        if player_observed > generated:
+            errors.append(f"FEATURE_ROW_{n}_PLAYER_SOURCE_AFTER_FEATURE_GENERATION")
+        if schedule_observed > generated:
+            errors.append(f"FEATURE_ROW_{n}_SCHEDULE_SOURCE_AFTER_FEATURE_GENERATION")
 
     seen_predictions: set[tuple[str, str, str]] = set()
     for n, row in enumerate(prediction_rows, 2):
@@ -127,6 +146,12 @@ def audit_prospective_prediction_eligibility(
         if available >= event:
             errors.append(f"PREDICTION_ROW_{n}_PREDICTION_NOT_PRE_EVENT")
         try:
+            feature_generated = _utc(feature["feature_generated_at_utc"], "feature_generated_at_utc", n)
+            if available < feature_generated:
+                errors.append(f"PREDICTION_ROW_{n}_PREDICTION_PRECEDES_FEATURE_GENERATION")
+        except ValueError:
+            errors.append(f"PREDICTION_ROW_{n}_INVALID_MATCHED_FEATURE_TIMESTAMP")
+        try:
             probability = float(row["model_probability"])
         except ValueError:
             probability = float("nan")
@@ -147,7 +172,9 @@ def audit_prospective_prediction_eligibility(
             "Every prospective feature must match an ELIGIBLE row by exact game_id/player_id.",
             "Feature identity, event, confirmed-skater status, and source timestamps are checked against eligibility.",
             "Every prediction must match a prospective feature and eligible evidence row.",
-            "Predictions must be timestamped before event start and use a supported SOG target with a probability in [0,1].",
+            "Feature source observations must not postdate feature generation; all feature and prediction timestamps must precede event start.",
+            "Predictions must not predate their matched feature generation and must use a supported SOG target with a probability in [0,1].",
+            "Eligibility gate fields must be internally consistent; duplicate keys and identity mismatches fail closed.",
             "This audit does not create, promote, or authorize bets; NO_BET remains in force.",
         ],
     }
