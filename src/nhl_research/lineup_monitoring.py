@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -92,15 +92,28 @@ def audit_lineup_history(
     report_json: str | Path,
     *,
     now_utc: datetime | None = None,
+    lookback_days: int = 3,
 ) -> dict[str, Any]:
     now = now_utc or datetime.now(timezone.utc)
     if now.tzinfo is None or now.utcoffset() is None or now.utcoffset().total_seconds() != 0:
         raise ValueError("now_utc must be timezone-aware UTC.")
     now = now.astimezone(timezone.utc)
+    if isinstance(lookback_days, bool) or not isinstance(lookback_days, int) or lookback_days <= 0:
+        raise ValueError("lookback_days must be a positive integer.")
+    cutoff_date = now.date() - timedelta(days=lookback_days)
     games = _schedule(schedule_csv, now)
     snapshots: dict[str, list[dict[str, Any]]] = {game_id: [] for game_id in games}
 
-    for path in sorted(Path(archive_dir).rglob("*.json")):
+    archive_root = Path(archive_dir)
+    for path in sorted(archive_root.rglob("*.json")):
+        try:
+            relative = path.relative_to(archive_root)
+            if len(relative.parts) >= 4:
+                archive_date = datetime.strptime("/".join(relative.parts[:3]), "%Y/%m/%d").date()
+                if archive_date < cutoff_date:
+                    continue
+        except ValueError as exc:
+            raise ValueError(f"Unexpected raw archive date folder: {path}") from exc
         try:
             document = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
@@ -245,6 +258,8 @@ def audit_lineup_history(
             writer.writerows(rows)
 
     report = {
+        "archive_lookback_days": lookback_days,
+        "archive_scan_cutoff_date": cutoff_date.isoformat(),
         "upcoming_games_in_schedule": len(games),
         "games_with_gamecenter_history": sum(bool(snapshots[g]) for g in games),
         "games_with_player_stats_available": games_with_stats,
@@ -275,9 +290,10 @@ def main() -> int:
     parser.add_argument("--history-output", default="data/processed/lineup_monitoring_history.csv")
     parser.add_argument("--summary-output", default="data/processed/lineup_monitoring_summary.csv")
     parser.add_argument("--report", default="data/processed/lineup_monitoring_report.json")
+    parser.add_argument("--lookback-days", type=int, default=3)
     args = parser.parse_args()
     report = audit_lineup_history(args.archive_dir, args.schedule, args.history_output,
-                                  args.summary_output, args.report)
+                                  args.summary_output, args.report, lookback_days=args.lookback_days)
     print("NHL repeated lineup monitoring audit complete.")
     for key in ("upcoming_games_in_schedule", "games_with_gamecenter_history",
                 "games_with_player_stats_available", "games_with_captures_but_no_player_stats",
