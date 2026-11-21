@@ -74,7 +74,9 @@ def test_archive_integrity_detects_date_directory_mismatch(tmp_path):
 
 
 def test_archive_integrity_fails_when_archive_is_empty(tmp_path):
-    report = audit_archive(tmp_path / "empty")
+    archive = tmp_path / "empty"
+    archive.mkdir()
+    report = audit_archive(archive)
 
     assert report["status"] == "FAILED"
     assert "NO_ARCHIVE_FILES_FOUND" in report["errors"]
