@@ -140,7 +140,7 @@ def audit_source_evidence(
             raise ValueError("Player source evidence CSV is missing columns: " + ", ".join(missing))
         for row_number, source_row in enumerate(reader, start=2):
             row = {field: (source_row.get(field) or "").strip() for field in SOURCE_FIELDS}
-            required = set(SOURCE_FIELDS) - {"source_published_at_utc", "reviewed_at_utc"}
+            required = set(SOURCE_FIELDS) - {"source_published_at_utc", "reviewed_at_utc", "source_evidence_excerpt", "source_evidence_locator"}
             if any(not row[field] for field in required):
                 raise ValueError(f"Row {row_number}: required source evidence fields must be populated.")
 
