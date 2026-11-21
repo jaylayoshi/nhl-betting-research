@@ -140,5 +140,5 @@ def test_rejects_missing_source_record_id(tmp_path):
     row = _row("OVER", -110, "")
     _write_rows(source, [row])
 
-    with pytest.raises(ValueError, match="source_record_id must be populated"):
+    with pytest.raises(ValueError, match="all required market fields must be populated"):
         audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
