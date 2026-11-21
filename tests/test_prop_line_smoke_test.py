@@ -26,12 +26,21 @@ def test_inspects_nhl_props_and_stable_player_ids():
 
     assert report["events_returned"] == 1
     assert report["events_with_complete_identity"] == 1
+    assert report["event_identity_records"] == [{
+        "provider_event_id": "provider-event-1",
+        "home_team": "Boston Bruins",
+        "away_team": "Toronto Maple Leafs",
+        "commence_time": "2026-11-22T00:00:00Z",
+        "home_team_id_present": False,
+        "away_team_id_present": False,
+    }]
     assert report["bookmaker_keys"] == ["draftkings"]
     assert report["market_rows_by_key"] == {"goalie_saves": 1, "player_shots_on_goal": 1}
     assert report["outcomes_seen"] == 3
     assert report["unique_nonempty_player_ids"] == 1
     assert report["missing_player_id_outcomes"] == 1
     assert report["player_id_prefix_counts"] == {"nhl": 2}
+    assert report["player_id_suffix_formats"] == {"numeric": 2}
     assert report["quota"]["daily_limit"] == "1000"
     assert report["betting_status"] == "NO_BET"
 
