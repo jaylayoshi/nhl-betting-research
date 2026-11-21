@@ -687,8 +687,9 @@ scheduled to start within the next 12 hours (maximum 20 games), captures a
 fresh timestamped response, and appends the raw payload to the immutable
 `archive/raw` history.
 
-The monitor analyzes all archived gamecenter snapshots for games still marked
-future on the latest schedule and produces:
+The monitor analyzes gamecenter snapshots from the latest three days for games
+still marked future on the latest schedule. The bounded scan avoids repeatedly
+parsing the entire multi-season raw archive. It produces:
 
 - `lineup_monitoring_history.csv`: one row per game/team/snapshot, with capture
   time, source-listed forward/defense/goalie IDs and counts, and added/removed
