@@ -3,8 +3,11 @@ import subprocess
 from nhl_research.raw_archive_commit_verification import verify_archive_commit
 
 
-def _git(path, *args):
-    subprocess.run(["git", *args], cwd=path, check=True, capture_output=True)
+def _git(path, *args, input_text=None):
+    return subprocess.run(
+        ["git", *args], cwd=path, check=True, capture_output=True,
+        input=input_text, text=True,
+    ).stdout.strip()
 
 
 def _repository(tmp_path):
@@ -66,15 +69,23 @@ def test_committed_file_missing_from_worktree_is_detected(tmp_path):
     assert report["committed_archive_files_missing_from_worktree"] == ["archive/raw/2026/11/21/one.json"]
 
 
-def test_remote_ref_must_contain_verified_commit(tmp_path):
+def test_remote_ref_containing_commit_passes(tmp_path):
     repo = _repository(tmp_path)
-    _git(repo, "checkout", "--orphan", "unrelated")
-    _git(repo, "rm", "-rf", ".")
-    (repo / "unrelated.txt").write_text("separate history\n", encoding="utf-8")
-    _git(repo, "add", "unrelated.txt")
-    _git(repo, "commit", "-m", "unrelated branch")
 
-    report = verify_archive_commit(repository=repo, remote_ref="HEAD")
+    report = verify_archive_commit(repository=repo, remote_ref="main")
 
     assert report["status"] == "PASSED"
     assert report["remote_contains_commit"] is True
+
+
+def test_remote_ref_without_commit_fails(tmp_path):
+    repo = _repository(tmp_path)
+    empty_tree = _git(repo, "mktree", input_text="")
+    unrelated_commit = _git(repo, "commit-tree", empty_tree, "-m", "unrelated history")
+    _git(repo, "update-ref", "refs/remotes/origin/main", unrelated_commit)
+
+    report = verify_archive_commit(repository=repo, remote_ref="refs/remotes/origin/main")
+
+    assert report["status"] == "FAILED"
+    assert report["remote_contains_commit"] is False
+    assert any("COMMIT_NOT_REACHABLE_FROM_REMOTE_REF" in error for error in report["errors"])
