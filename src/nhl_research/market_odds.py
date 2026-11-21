@@ -13,6 +13,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 REQUIRED_FIELDS = (
     "observed_at_utc", "event_start_utc", "sportsbook", "game_id", "game_date",
@@ -66,6 +67,7 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
         raise FileNotFoundError(f"Market odds CSV not found: {source}")
     observations: list[dict[str, Any]] = []
     seen: set[tuple[str, ...]] = set()
+    seen_record_ids: set[str] = set()
     with source.open("r", newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         headers = set(reader.fieldnames or [])
@@ -76,6 +78,18 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
             row = {field: (source_row.get(field) or "").strip() for field in REQUIRED_FIELDS}
             if not all(row[field] for field in REQUIRED_FIELDS):
                 raise ValueError(f"Row {row_number}: all required market fields must be populated.")
+            if not row["sportsbook"].strip():
+                raise ValueError(f"Row {row_number}: sportsbook must be populated.")
+            if not row["game_id"].strip() or not row["player_id"].strip():
+                raise ValueError(f"Row {row_number}: game_id and player_id must be populated.")
+            if not row["source_record_id"].strip():
+                raise ValueError(f"Row {row_number}: source_record_id must be populated.")
+            if row["source_record_id"] in seen_record_ids:
+                raise ValueError(f"Row {row_number}: duplicate source_record_id.")
+            seen_record_ids.add(row["source_record_id"])
+            parsed_url = urlsplit(row["source_url"])
+            if parsed_url.scheme != "https" or not parsed_url.netloc:
+                raise ValueError(f"Row {row_number}: source_url must be a valid HTTPS URL.")
             observed_at = _parse_utc(row["observed_at_utc"], "observed_at_utc", row_number)
             event_start = _parse_utc(row["event_start_utc"], "event_start_utc", row_number)
             if observed_at >= event_start:
@@ -104,7 +118,11 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
             row["american_odds"] = odds
             row["decimal_odds"] = american_to_decimal(odds)
             row["implied_probability"] = implied_probability(odds)
-            row["_group_key"] = key[:-1]
+            row["_group_key"] = (
+                row["observed_at_utc"], row["event_start_utc"],
+                row["sportsbook"].casefold(), row["game_id"], row["player_id"],
+                row["market_type"], str(line),
+            )
             observations.append(row)
 
     paired: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
@@ -145,6 +163,7 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
     report = {
         "input_rows": len(observations),
         "unique_market_side_snapshots": len(seen),
+        "unique_source_record_ids": len(seen_record_ids),
         "complete_two_way_market_pairs": complete_pairs,
         "incomplete_two_way_market_groups": incomplete_groups,
         "sportsbooks": sorted({row["sportsbook"] for row in observations}),
@@ -154,7 +173,9 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
         "status": "MARKET_DATA_AUDITED" if observations else "NO_MARKET_DATA",
         "betting_status": "NO_BET",
         "limitations": [
-            "This tool validates supplied odds observations; it does not collect odds or establish permission to use a provider.",
+            "This tool validates manually supplied odds observations; it does not collect odds or establish permission to use a provider.",
+            "Capture only sportsbook information visible through an account and method you are authorized to use; do not automate authenticated pages, bypass access controls, or evade rate limits.",
+            "Record the actual observation time in UTC when the price was seen; never substitute workflow execution time or reconstruct historical prices.",
             "No-vig probabilities are normalized two-way prices and assume both sides refer to the same player, line, sportsbook, and observation timestamp.",
             "Incomplete one-sided markets retain raw implied probability but have no no-vig probability.",
             "No model-versus-market comparison or expected-value calculation is performed until timestamp-aligned, eligible model predictions are available.",
