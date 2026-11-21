@@ -112,6 +112,12 @@ jobs:
         run: |
           python -m nhl_research.roster_player_observations_quality --history data/processed/roster_spot_history.csv --observations data/processed/roster_player_observations.csv --report data/processed/roster_player_observations_quality_report.json
 
+      - name: Audit roster source coverage and freshness
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.roster_source_coverage --schedule data/processed/monitor_schedule.csv --history data/processed/roster_spot_history.csv --output data/processed/roster_source_coverage.csv --report data/processed/roster_source_coverage_report.json --stale-after-minutes 60
+
       - name: Audit reviewed player-source evidence
         env:
           PYTHONPATH: src
@@ -168,6 +174,8 @@ jobs:
             data/processed/roster_player_observations.csv
             data/processed/roster_player_observations_report.json
             data/processed/roster_player_observations_quality_report.json
+            data/processed/roster_source_coverage.csv
+            data/processed/roster_source_coverage_report.json
             data/processed/pregame_player_slate_source_approved.csv
             data/processed/player_source_evidence_report.json
             data/processed/roster_evidence_reconciliation.csv
