@@ -16,6 +16,14 @@ from .roster_player_observations import OUTPUT_FIELDS
 AUDIT_FIELDS = set(OUTPUT_FIELDS)
 
 
+def _headers(path: str | Path) -> list[str]:
+    with Path(path).open("r", newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames is None:
+            raise ValueError(f"{path}: missing CSV header")
+        return list(reader.fieldnames)
+
+
 def _read(path: str | Path) -> list[dict[str, str]]:
     with Path(path).open("r", newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
@@ -42,6 +50,8 @@ def audit_roster_player_observations(
     history = _read(history_csv)
     observations = _read(observations_csv)
     errors: list[str] = []
+    if set(_headers(observations_csv)) != AUDIT_FIELDS:
+        errors.append("normalized output schema does not exactly match the required fields")
     expected: list[dict[str, str]] = []
     seen_team_observations: set[tuple[str, str, str, str]] = set()
     seen_player_observations: set[tuple[str, str, str, str, str]] = set()
@@ -124,8 +134,6 @@ def audit_roster_player_observations(
         except (KeyError, ValueError, TypeError, json.JSONDecodeError) as exc:
             errors.append(f"history row {n}: {exc}")
 
-    if observations and set(observations[0]) != AUDIT_FIELDS:
-        errors.append("normalized output schema does not exactly match the required fields")
     actual_keys: set[tuple[str, str, str, str, str]] = set()
     for n, row in enumerate(observations, start=2):
         try:
