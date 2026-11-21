@@ -73,11 +73,11 @@ def test_distinguishes_missing_field_empty_array_and_nonempty_roster(tmp_path):
 def test_tracks_team_specific_additions_and_removals(tmp_path):
     archive = tmp_path / "archive"
     _snapshot(archive, 1, "2026-11-21T12:00:00Z", "present", [
-        {"playerId": 101, "teamId": 23, "positionCode": "C"},
+        {"playerId": 101, "teamId": 23, "positionCode": "C", "firstName": {"default": "Alpha"}, "lastName": {"default": "Skater"}, "sweaterNumber": 12},
         {"playerId": 201, "teamId": 22, "positionCode": "G"},
     ])
     _snapshot(archive, 2, "2026-11-21T13:00:00Z", "present", [
-        {"playerId": 102, "teamId": 23, "positionCode": "C"},
+        {"playerId": 102, "teamId": 23, "positionCode": "C", "firstName": {"default": "Beta"}, "lastName": {"default": "Skater"}, "sweaterNumber": 13},
         {"playerId": 201, "teamId": 22, "positionCode": "G"},
     ])
     report = _run(tmp_path)
@@ -87,6 +87,11 @@ def test_tracks_team_specific_additions_and_removals(tmp_path):
     assert van[1]["added_player_ids_json"] == "[102]"
     assert van[1]["removed_player_ids_json"] == "[101]"
     assert van[1]["source_list_change_detected"] == "True"
+    details = json.loads(van[1]["listed_player_details_json"])
+    assert details[0]["player_id"] == 102
+    assert details[0]["player_name"] == "Beta Skater"
+    assert details[0]["position_code"] == "C"
+    assert details[0]["sweater_number"] == 13
     assert report["team_source_list_change_count"] == 1
 
 

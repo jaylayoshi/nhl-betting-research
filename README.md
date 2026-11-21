@@ -801,3 +801,17 @@ A matching ID/game/team is identity consistency only. The roster history does
 not establish player position or prove that a player dressed; goalie IDs do not
 establish starting-goalie status. No automated status upgrade occurs, and the
 workflow remains `NO_BET`.
+
+
+## Phase 3.8I: richer roster identity auditing
+
+Repeated roster history now preserves per-player NHL source details alongside each
+team observation: player ID, displayed name, team ID, position code, and sweater
+number when available. The cross-source reconciliation compares reviewed evidence
+with those fields and reports player-name and position-family consistency flags.
+
+These are diagnostics, not participation evidence. Name formatting differences can
+produce a mismatch flag and require human review. A position-family match does not
+prove that a player dressed, and a goalie position code does not identify the starter.
+No roster-only player is promoted into the reviewed evidence ledger. The pipeline
+continues to preserve the supplied participation status and remains `NO_BET`.
