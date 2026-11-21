@@ -528,3 +528,25 @@ must never be promoted to confirmed status.
 This phase strengthens provenance and prevents unverified claims from
 triggering prospective inference. It does not generate probabilities or
 betting recommendations. Status remains `NO_BET`.
+
+## Phase 3.7B: official publisher domain and team-page validation
+
+Official-source evidence now receives an additional automated URL/publisher
+consistency check before it can pass the source evidence gate:
+
+- `OFFICIAL_NHL` must use HTTPS on the NHL.com domain (including its subdomains)
+  and the canonical publisher label `NHL.com`.
+- `OFFICIAL_TEAM` must use the corresponding official NHL.com club page, and
+  both the publisher name and first team-page path segment must match the
+  row's team abbreviation.
+- Lookalike domains, unrelated NHL.com team pages, and publisher/team mismatches
+  are rejected. Non-official source classes remain available for projected,
+  questionable, or out observations, but cannot authorize a confirmed claim.
+- The team-page mapping is based on the NHL's official member-club directory:
+  https://www.nhl.com/info/nhl-affiliates-member-clubs
+
+This validates the source URL's official NHL.com host and team-page identity;
+it does not automatically fetch the page, verify its contents, or authenticate
+the human reviewer. `VERIFIED` remains a human attestation that the cited page
+explicitly supports the claim. Projected lineup material remains `EXPECTED`,
+never `CONFIRMED`. The system remains `NO_BET`.

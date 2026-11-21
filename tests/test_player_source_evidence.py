@@ -28,10 +28,10 @@ def _row(**overrides):
         "source_published_at_utc": "2026-11-20T14:45:00Z",
         "source_type": "OFFICIAL_TEAM",
         "source_claim": "CONFIRMED_DRESSED",
-        "source_publisher": "Official Team",
+        "source_publisher": "Vancouver Canucks",
         "source_review_status": "VERIFIED",
         "reviewed_at_utc": "2026-11-20T15:05:00Z",
-        "source_url": "https://example.com/lineup",
+        "source_url": "https://www.nhl.com/canucks/news/lineup",
         "source_record_id": "lineup-1",
     }
     row.update(overrides)
@@ -121,3 +121,31 @@ def test_unverified_projected_report_can_be_retained_as_expected(tmp_path):
     )])
     assert result["source_approved_slate_rows"] == 1
     assert rows[0]["participation_status"] == "EXPECTED"
+
+def test_verified_official_nhl_domain_is_accepted(tmp_path):
+    _, rows, _ = _run(tmp_path, [_row(
+        source_type="OFFICIAL_NHL",
+        source_publisher="NHL.com",
+        source_url="https://www.nhl.com/news/official-lineup",
+    )])
+    assert len(rows) == 1
+    assert rows[0]["participation_status"] == "CONFIRMED"
+
+
+@pytest.mark.parametrize("changes, message", [
+    ({"source_url": "https://nhl.com.evil.example/canucks/news"}, "must use an HTTPS NHL.com domain"),
+    ({"source_url": "https://www.nhl.com/oilers/news/lineup"}, "matching NHL.com team page"),
+    ({"source_publisher": "Official Team"}, "does not match team_abbrev"),
+])
+def test_official_team_source_domain_path_and_publisher_must_match(tmp_path, changes, message):
+    with pytest.raises(ValueError, match=message):
+        _run(tmp_path, [_row(**changes)])
+
+
+def test_official_nhl_publisher_must_be_canonical(tmp_path):
+    with pytest.raises(ValueError, match="source_publisher must be NHL.com"):
+        _run(tmp_path, [_row(
+            source_type="OFFICIAL_NHL",
+            source_publisher="NHL News",
+            source_url="https://www.nhl.com/news/lineup",
+        )])

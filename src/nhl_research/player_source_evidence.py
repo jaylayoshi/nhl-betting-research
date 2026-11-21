@@ -10,6 +10,7 @@ import csv
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any
 
 SOURCE_FIELDS = (
@@ -35,7 +36,80 @@ CLAIM_STATUS = {
     "GOALIE_EXPECTED_START": "EXPECTED",
 }
 OFFICIAL_TYPES = {"OFFICIAL_NHL", "OFFICIAL_TEAM"}
+OFFICIAL_NHL_HOST = "nhl.com"
+OFFICIAL_TEAM_PAGES = {
+    "ANA": ("Anaheim Ducks", "ducks"),
+    "BOS": ("Boston Bruins", "bruins"),
+    "BUF": ("Buffalo Sabres", "sabres"),
+    "CGY": ("Calgary Flames", "flames"),
+    "CAR": ("Carolina Hurricanes", "hurricanes"),
+    "CHI": ("Chicago Blackhawks", "blackhawks"),
+    "COL": ("Colorado Avalanche", "avalanche"),
+    "CBJ": ("Columbus Blue Jackets", "bluejackets"),
+    "DAL": ("Dallas Stars", "stars"),
+    "DET": ("Detroit Red Wings", "redwings"),
+    "EDM": ("Edmonton Oilers", "oilers"),
+    "FLA": ("Florida Panthers", "panthers"),
+    "LAK": ("Los Angeles Kings", "kings"),
+    "MIN": ("Minnesota Wild", "wild"),
+    "MTL": ("Montréal Canadiens", "canadiens"),
+    "NSH": ("Nashville Predators", "predators"),
+    "NJD": ("New Jersey Devils", "devils"),
+    "NYI": ("New York Islanders", "islanders"),
+    "NYR": ("New York Rangers", "rangers"),
+    "OTT": ("Ottawa Senators", "senators"),
+    "PHI": ("Philadelphia Flyers", "flyers"),
+    "PIT": ("Pittsburgh Penguins", "penguins"),
+    "SJS": ("San Jose Sharks", "sharks"),
+    "SEA": ("Seattle Kraken", "kraken"),
+    "STL": ("St. Louis Blues", "blues"),
+    "TBL": ("Tampa Bay Lightning", "lightning"),
+    "TOR": ("Toronto Maple Leafs", "mapleleafs"),
+    "UTA": ("Utah Mammoth", "utah"),
+    "VAN": ("Vancouver Canucks", "canucks"),
+    "VGK": ("Vegas Golden Knights", "goldenknights"),
+    "WSH": ("Washington Capitals", "capitals"),
+    "WPG": ("Winnipeg Jets", "jets"),
+}
 CONFIRMED_CLAIMS = {"CONFIRMED_DRESSED", "GOALIE_CONFIRMED_START"}
+
+
+def _validate_official_source(row: dict[str, Any], row_number: int) -> None:
+    """Require official claims to use the NHL's official NHL.com team pages."""
+    try:
+        parsed = urlsplit(row["source_url"])
+    except ValueError as exc:
+        raise ValueError(f"Row {row_number}: invalid official source URL.") from exc
+    host = (parsed.hostname or "").lower()
+    is_nhl_host = host == OFFICIAL_NHL_HOST or host.endswith("." + OFFICIAL_NHL_HOST)
+    if parsed.scheme.lower() != "https" or not is_nhl_host:
+        raise ValueError(
+            f"Row {row_number}: official source types must use an HTTPS NHL.com domain."
+        )
+
+    publisher = row["source_publisher"].strip().casefold()
+    path_parts = [part for part in parsed.path.split("/") if part]
+    if row["source_type"] == "OFFICIAL_NHL":
+        if publisher != "nhl.com":
+            raise ValueError(
+                f"Row {row_number}: OFFICIAL_NHL source_publisher must be NHL.com."
+            )
+        return
+
+    team = OFFICIAL_TEAM_PAGES.get(row["team_abbrev"])
+    if team is None:
+        raise ValueError(
+            f"Row {row_number}: no official NHL.com team-page mapping for team_abbrev."
+        )
+    team_name, team_slug = team
+    if publisher != team_name.casefold():
+        raise ValueError(
+            f"Row {row_number}: OFFICIAL_TEAM source_publisher does not match team_abbrev."
+        )
+    if not path_parts or path_parts[0].lower() != team_slug:
+        raise ValueError(
+            f"Row {row_number}: OFFICIAL_TEAM source_url must use the matching NHL.com team page."
+        )
 
 
 def _utc(value: str, field: str, row_number: int) -> datetime:
@@ -105,6 +179,8 @@ def audit_source_evidence(
                 raise ValueError(f"Row {row_number}: source_review_status must be VERIFIED or UNVERIFIED.")
             if not row["source_url"].startswith("https://"):
                 raise ValueError(f"Row {row_number}: source_url must use HTTPS.")
+            if row["source_type"] in OFFICIAL_TYPES:
+                _validate_official_source(row, row_number)
             if row["source_claim"] in {"CONFIRMED_DRESSED", "PROJECTED_TO_PLAY"} and row["position_group"] != "skaters":
                 raise ValueError(f"Row {row_number}: skater claim conflicts with position_group.")
             if row["source_claim"] in {"GOALIE_CONFIRMED_START", "GOALIE_EXPECTED_START"} and row["position_group"] != "goalies":
