@@ -595,3 +595,30 @@ the player ID against a live roster, or establish actual participation. The
 official-source, timestamp, excerpt, locator, and confirmed-claim controls
 continue to apply. Projected observations remain non-confirmed, and the system
 remains `NO_BET`.
+
+
+## Phase 3.8A: game-day lineup and starting-goalie evidence types
+
+The source evidence ledger now records a controlled `source_evidence_type`
+alongside each claim. Supported types distinguish official game rosters,
+official lineup announcements, official starting-goalie announcements,
+official game previews, projected lineups, injury reports, and other sources.
+
+Confirmation is claim-specific:
+
+- `CONFIRMED_DRESSED` is accepted only with
+  `OFFICIAL_GAME_ROSTER` or `OFFICIAL_LINEUP_ANNOUNCEMENT`.
+- `GOALIE_CONFIRMED_START` is accepted only with
+  `OFFICIAL_STARTING_GOALIE_ANNOUNCEMENT`.
+- A goalie expected to start remains `EXPECTED`; a projected lineup or game
+  preview cannot satisfy either confirmed claim's evidence-type requirement.
+- Confirmed goalies remain in the goalie position group and are counted
+  separately. They are not SOG candidates.
+
+The audit reports approved confirmed skaters and confirmed starting goalies
+separately, plus counts by evidence type. The source evidence type is a
+human-entered classification: the program still does not fetch or interpret
+the cited page, authenticate the reviewer, or establish actual participation.
+Official-domain, timestamp, excerpt, locator, and reviewer-checklist gates
+continue to apply. Historical model inputs and model-fitting rules are
+unchanged. The system remains `NO_BET`.

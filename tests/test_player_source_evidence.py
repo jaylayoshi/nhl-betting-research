@@ -28,6 +28,7 @@ def _row(**overrides):
         "source_published_at_utc": "2026-11-20T14:45:00Z",
         "source_type": "OFFICIAL_TEAM",
         "source_claim": "CONFIRMED_DRESSED",
+        "source_evidence_type": "OFFICIAL_LINEUP_ANNOUNCEMENT",
         "source_publisher": "Vancouver Canucks",
         "source_review_status": "VERIFIED",
         "reviewed_at_utc": "2026-11-20T15:05:00Z",
@@ -78,7 +79,9 @@ def test_unverified_or_nonofficial_confirmation_is_held(tmp_path, changes):
 
 
 def test_projected_official_lineup_is_expected_not_confirmed(tmp_path):
-    result, rows, _ = _run(tmp_path, [_row(source_claim="PROJECTED_TO_PLAY")])
+    result, rows, _ = _run(tmp_path, [
+        _row(source_claim="PROJECTED_TO_PLAY", source_evidence_type="OFFICIAL_GAME_PREVIEW")
+    ])
     assert result["source_approved_slate_rows"] == 1
     assert rows[0]["participation_status"] == "EXPECTED"
 
@@ -147,6 +150,7 @@ def test_confirmed_excerpt_must_include_exact_player_name(tmp_path):
 
 def test_verified_excerpt_and_locator_are_preserved_in_approved_slate(tmp_path):
     _, rows, _ = _run(tmp_path, [_row()])
+    assert rows[0]["source_evidence_type"] == "OFFICIAL_LINEUP_ANNOUNCEMENT"
     assert rows[0]["source_evidence_excerpt"] == "Example Player is confirmed dressed for tonight's game."
     assert rows[0]["source_evidence_locator"] == "Game-day lineup announcement, forward lines"
 
@@ -213,3 +217,63 @@ def test_reviewer_checklist_is_preserved_in_approved_output(tmp_path):
     assert rows[0]["review_player_identity"] == "YES"
     assert rows[0]["review_team_identity"] == "YES"
     assert rows[0]["review_claim_support"] == "YES"
+
+
+@pytest.mark.parametrize("evidence_type", [
+    "OFFICIAL_GAME_PREVIEW", "OFFICIAL_PROJECTED_LINEUP",
+    "OFFICIAL_STARTING_GOALIE_ANNOUNCEMENT", "OFFICIAL_INJURY_REPORT", "OTHER",
+])
+def test_confirmed_dressed_requires_actual_roster_or_lineup_evidence_type(tmp_path, evidence_type):
+    with pytest.raises(ValueError, match="CONFIRMED_DRESSED requires"):
+        _run(tmp_path, [_row(source_evidence_type=evidence_type)])
+
+
+def test_unknown_evidence_type_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="unsupported source_evidence_type"):
+        _run(tmp_path, [_row(source_evidence_type="RANDOM_BLOG")])
+
+
+def test_confirmed_starting_goalie_requires_specific_start_announcement(tmp_path):
+    goalie = _row(
+        position_group="goalies",
+        source_claim="GOALIE_CONFIRMED_START",
+        source_evidence_type="OFFICIAL_STARTING_GOALIE_ANNOUNCEMENT",
+        source_evidence_excerpt="Example Player is confirmed as tonight's starting goalie.",
+        source_evidence_locator="Official starting goalie announcement",
+    )
+    result, rows, report = _run(tmp_path, [goalie])
+    assert result["source_approved_slate_rows"] == 1
+    assert rows[0]["position_group"] == "goalies"
+    assert rows[0]["participation_status"] == "CONFIRMED"
+    assert report["confirmed_starting_goalie_rows_approved"] == 1
+    assert report["confirmed_skater_rows_approved"] == 0
+
+
+@pytest.mark.parametrize("evidence_type", [
+    "OFFICIAL_GAME_ROSTER", "OFFICIAL_LINEUP_ANNOUNCEMENT",
+    "OFFICIAL_GAME_PREVIEW", "OFFICIAL_PROJECTED_LINEUP", "OTHER",
+])
+def test_confirmed_starting_goalie_rejects_non_starter_evidence_type(tmp_path, evidence_type):
+    goalie = _row(
+        position_group="goalies",
+        source_claim="GOALIE_CONFIRMED_START",
+        source_evidence_type=evidence_type,
+        source_evidence_excerpt="Example Player is confirmed as tonight's starting goalie.",
+        source_evidence_locator="Official starting goalie announcement",
+    )
+    with pytest.raises(ValueError, match="GOALIE_CONFIRMED_START requires"):
+        _run(tmp_path, [goalie])
+
+
+def test_expected_starting_goalie_stays_expected(tmp_path):
+    goalie = _row(
+        position_group="goalies",
+        source_claim="GOALIE_EXPECTED_START",
+        source_evidence_type="OFFICIAL_PROJECTED_LINEUP",
+        source_evidence_excerpt="Example Player is expected to start tonight.",
+        source_evidence_locator="Projected goalie section",
+    )
+    _, rows, report = _run(tmp_path, [goalie])
+    assert rows[0]["position_group"] == "goalies"
+    assert rows[0]["participation_status"] == "EXPECTED"
+    assert report["confirmed_starting_goalie_rows_approved"] == 0
