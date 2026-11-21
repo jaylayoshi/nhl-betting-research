@@ -342,6 +342,19 @@ prior raw snapshots are never overwritten. This phase does not build player
 features, generate probabilities, calculate expected value, or qualify bets.
 Status remains `NO_BET`.
 
+## Schedule reconciliation timing note
+
+The daily workflow captures a fresh schedule before it processes the player-source
+ledger. A human-entered player observation will therefore commonly predate that
+workflow's schedule retrieval. Reconciliation treats the later schedule as a
+current identity check (game ID, date, event start, and team pairing), not as
+evidence that the schedule was available at the earlier player-source timestamp.
+Such rows are marked as identity-matched with
+`SCHEDULE_IDENTITY_MATCH_SCHEDULE_CAPTURED_AFTER_PLAYER_SOURCE` and counted in
+`schedule_captured_after_player_source_rows`. This timing limitation is explicit;
+it does not upgrade projected/unverified players to confirmed, and all other
+eligibility gates remain in force. Status remains `NO_BET`.
+
 ## Phase 3.5C: prospective player-slate/schedule reconciliation
 
 The daily NHL data archive workflow now audits the supplied player-slate ledger
