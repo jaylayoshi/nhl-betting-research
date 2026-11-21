@@ -1178,7 +1178,7 @@ The daily archive workflow now runs a separate read-only audit immediately
 after exporting SQLite snapshots and before the permanent archive commit.
 The audit recursively checks every JSON snapshot for required metadata,
 valid VALID status, HTTPS source provenance, timezone-aware retrieval time,
-matching year/month/day directory, unique snapshot IDs, and a SHA-256 digest
+matching year/month/day directory, duplicate capture identities (source, database-local snapshot ID, and retrieval timestamp), and a SHA-256 digest
 that matches a deterministic serialization of the stored payload.
 
 The audit writes raw_archive_integrity_report.json, which is included in
