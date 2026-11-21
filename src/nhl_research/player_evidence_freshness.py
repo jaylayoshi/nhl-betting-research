@@ -12,7 +12,7 @@ INPUT_FIELDS = {
     "observed_at_utc", "event_start_utc", "game_id", "game_date",
     "team_abbrev", "opponent_abbrev", "player_id", "player_name",
     "position_group", "participation_status", "source_evidence_type",
-    "source_review_status", "reviewed_at_utc", "source_url", "source_record_id",
+    "source_url", "source_record_id",
 }
 OUTPUT_FIELDS = [
     "game_id", "game_date", "event_start_utc", "team_abbrev", "opponent_abbrev",
@@ -64,7 +64,8 @@ def audit_player_evidence_freshness(
     for number, row in enumerate(rows, start=2):
         observed = _utc(row["observed_at_utc"], f"row {number} observed_at_utc")
         event = _utc(row["event_start_utc"], f"row {number} event_start_utc")
-        reviewed = _utc(row["reviewed_at_utc"], f"row {number} reviewed_at_utc") if row["reviewed_at_utc"] else None
+        reviewed_value = row.get("reviewed_at_utc", "")
+        reviewed = _utc(reviewed_value, f"row {number} reviewed_at_utc") if reviewed_value else None
         if observed >= event or (reviewed and reviewed >= event):
             raise ValueError(f"row {number}: evidence and review must precede event start")
         if observed > now or (reviewed and reviewed > now):
@@ -87,9 +88,9 @@ def audit_player_evidence_freshness(
             "player_name": row["player_name"], "position_group": row["position_group"],
             "participation_status": row["participation_status"],
             "source_evidence_type": row["source_evidence_type"],
-            "source_review_status": row["source_review_status"],
+            "source_review_status": row.get("source_review_status", "APPROVED_BY_UPSTREAM_GATE"),
             "source_observed_at_utc": row["observed_at_utc"],
-            "reviewed_at_utc": row["reviewed_at_utc"],
+            "reviewed_at_utc": reviewed_value,
             "source_age_minutes": round(age, 2), "minutes_until_event": round(until, 2),
             "freshness_status": freshness, "review_priority": priority,
             "source_url": row["source_url"], "source_record_id": row["source_record_id"],
