@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020369",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "VGK",
+      "commonName": {
+        "default": "Golden Knights"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+      "id": 54,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+      "placeName": {
+        "default": "Vegas"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vegas",
+        "fr": "de Vegas"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-21",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "WPG",
+      "commonName": {
+        "default": "Jets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+      "id": 52,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+      "placeName": {
+        "default": "Winnipeg"
+      },
+      "placeNameWithPreposition": {
+        "default": "Winnipeg",
+        "fr": "de Winnipeg"
+      },
+      "score": 0
+    },
+    "id": 2026020369,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-22T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 289,
+        "market": "N",
+        "network": "SNW",
+        "sequenceNumber": 34
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "A",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Canada Life Centre"
+    },
+    "venueLocation": {
+      "default": "Winnipeg"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "f6e39d8b1c8d185022b5aa91afa56c68540d96603a1b2e3e08cb498fa13a00c8",
+  "retrieved_at": "2026-11-21T21:36:48.757381+00:00",
+  "snapshot_id": 22,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+  "validation_status": "VALID"
+}
