@@ -204,6 +204,7 @@ jobs:
           python -m nhl_research.prospective_prediction_eligibility --eligibility data/processed/player_slate_eligibility.csv --features data/processed/prospective_player_features.csv --predictions data/processed/prospective_model_predictions.csv --report data/processed/prospective_prediction_eligibility_report.json
 
       - name: Commit permanent raw snapshot archive
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
