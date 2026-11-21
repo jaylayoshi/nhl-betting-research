@@ -714,3 +714,25 @@ workflows retain timestamped raw snapshots; monitoring artifacts are retained
 for 90 days. This phase creates a repeat-observation history only: no player
 probabilities or betting recommendations are generated, and status remains
 `NO_BET`.
+
+
+## Phase 3.8E: gamecenter play-by-play roster-spot reconnaissance
+
+The recurring lineup monitor now captures the NHL gamecenter play-by-play
+endpoint for the same upcoming-game window as the boxscore collector. The
+collector preserves each raw response with its retrieval timestamp and hash,
+and separately reports whether the optional `rosterSpots` field is present.
+
+Outputs include `roster_spot_capture.csv` and
+`roster_spot_capture_report.json`. When the field is present, player IDs are
+validated and retained as a game-level list. The collector does not infer team
+assignment from the list, and does not classify any player as dressed, confirmed,
+scratched, or a starting goalie. An absent field is reported as
+`NOT_YET_AVAILABLE`; an empty array, if explicitly returned, is recorded as
+available with zero entries. Capture failures remain distinct from missing data.
+
+These observations are exploratory source evidence only. The first observed
+availability timestamp is not necessarily the NHL publication timestamp, and
+a player ID in `rosterSpots` is not proof of participation. Any confirmed
+claim must still pass the existing official-source and human-review evidence
+gate. The system remains `NO_BET`.

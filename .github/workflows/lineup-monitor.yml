@@ -51,6 +51,12 @@ jobs:
         run: |
           python -m nhl_research.lineup_source_capture --schedule data/processed/monitor_schedule.csv --database data/database/nhl_monitor.sqlite3 --output data/processed/monitor_capture.csv --report data/processed/monitor_capture_report.json --window-hours 12 --max-games 20
 
+      - name: Capture upcoming gamecenter roster spots
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.roster_spot_capture --schedule data/processed/monitor_schedule.csv --database data/database/nhl_monitor.sqlite3 --output data/processed/roster_spot_capture.csv --report data/processed/roster_spot_capture_report.json --window-hours 12 --max-games 20
+
       - name: Audit monitoring snapshots
         run: |
           python - <<'PY'
@@ -123,6 +129,8 @@ jobs:
             data/processed/monitor_schedule_report.json
             data/processed/monitor_capture.csv
             data/processed/monitor_capture_report.json
+            data/processed/roster_spot_capture.csv
+            data/processed/roster_spot_capture_report.json
             data/processed/lineup_monitoring_history.csv
             data/processed/lineup_monitoring_summary.csv
             data/processed/lineup_monitoring_report.json

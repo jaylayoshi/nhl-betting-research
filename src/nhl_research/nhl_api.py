@@ -145,6 +145,35 @@ def fetch_play_by_play(game_id: int) -> tuple[dict[str, Any], str, str]:
     return payload, retrieved_at, url
 
 
+def fetch_play_by_play_observation(game_id: int) -> tuple[dict[str, Any], str, str]:
+    """Fetch a gamecenter play-by-play observation with optional roster spots.
+
+    Roster spots are retained as source-listed IDs only; this function does not
+    infer team assignment, dressed status, or starting-goalie status.
+    """
+    if isinstance(game_id, bool) or not isinstance(game_id, int) or game_id <= 0:
+        raise ValueError("game_id must be a positive integer.")
+    url = f"{BASE_URL}/gamecenter/{game_id}/play-by-play"
+    payload, retrieved_at = fetch_json(url)
+    if not isinstance(payload, dict) or payload.get("id") != game_id:
+        raise NHLResponseError("Play-by-play observation is not an object for the requested game ID.")
+    if "plays" in payload and not isinstance(payload["plays"], list):
+        raise NHLResponseError("Play-by-play observation plays must be an array when present.")
+    if "rosterSpots" in payload:
+        spots = payload["rosterSpots"]
+        if not isinstance(spots, list):
+            raise NHLResponseError("Play-by-play rosterSpots must be an array when present.")
+        seen: set[int] = set()
+        for index, spot in enumerate(spots):
+            player_id = spot.get("playerId") if isinstance(spot, dict) else None
+            if isinstance(player_id, bool) or not isinstance(player_id, int) or player_id <= 0:
+                raise NHLResponseError(f"Play-by-play roster spot {index} has no valid playerId.")
+            if player_id in seen:
+                raise NHLResponseError(f"Play-by-play rosterSpots contains duplicate playerId {player_id}.")
+            seen.add(player_id)
+    return payload, retrieved_at, url
+
+
 def fetch_boxscore_observation(game_id: int) -> tuple[dict[str, Any], str, str]:
     """Fetch gamecenter identity and optional pregame player statistics."""
     if isinstance(game_id, bool) or not isinstance(game_id, int) or game_id <= 0:
