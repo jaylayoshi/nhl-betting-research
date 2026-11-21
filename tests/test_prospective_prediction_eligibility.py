@@ -80,3 +80,71 @@ def test_empty_pipeline_is_safe_and_no_bet(tmp_path: Path):
     result = audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
     assert result["status"] == "PASSED"
     assert result["prediction_rows_checked"] == 0
+
+
+def test_rejects_feature_team_or_opponent_mismatch(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with features.open(newline="", encoding="utf-8") as h:
+        row = next(csv.DictReader(h))
+    row["team_abbrev"] = "CGY"
+    write(features, FEATURES, [row])
+    with pytest.raises(ValueError, match="TEAM_ABBREV_MISMATCH"):
+        audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
+
+
+def test_rejects_duplicate_feature_key(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with features.open(newline="", encoding="utf-8") as h:
+        row = next(csv.DictReader(h))
+    write(features, FEATURES, [row, row])
+    with pytest.raises(ValueError, match="DUPLICATE_GAME_PLAYER_KEY"):
+        audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
+
+
+def test_rejects_duplicate_prediction_target(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with predictions.open(newline="", encoding="utf-8") as h:
+        row = next(csv.DictReader(h))
+    write(predictions, PREDICTIONS, [row, row])
+    with pytest.raises(ValueError, match="DUPLICATE_PLAYER_GAME_TARGET"):
+        audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
+
+
+def test_rejects_player_source_observed_after_feature_generation(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with features.open(newline="", encoding="utf-8") as h:
+        row = next(csv.DictReader(h))
+    row["player_observed_at_utc"] = "2098-12-31T12:30:00Z"
+    write(features, FEATURES, [row])
+    with pytest.raises(ValueError, match="PLAYER_SOURCE_AFTER_FEATURE_GENERATION"):
+        audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
+
+
+def test_rejects_prediction_timestamp_before_feature_generation(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with predictions.open(newline="", encoding="utf-8") as h:
+        row = next(csv.DictReader(h))
+    row["prediction_available_at_utc"] = "2098-12-31T11:30:00Z"
+    write(predictions, PREDICTIONS, [row])
+    with pytest.raises(ValueError, match="PREDICTION_PRECEDES_FEATURE_GENERATION"):
+        audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
+
+
+def test_rejects_inconsistent_eligibility_gate_fields(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with eligibility.open(newline="", encoding="utf-8") as h:
+        row = next(csv.DictReader(h))
+    row["participation_status"] = "EXPECTED"
+    write(eligibility, ELIGIBILITY, [row])
+    with pytest.raises(ValueError, match="inconsistent eligible-skater gate fields"):
+        audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
+
+
+def test_rejects_non_utc_timestamps(tmp_path: Path):
+    eligibility, features, predictions = inputs(tmp_path)
+    with features.open(newline="", encoding="utf-8") as h:
+        row = next(csv.DictReader(h))
+    row["schedule_observed_at_utc"] = "2098-12-31T10:00:00-05:00"
+    write(features, FEATURES, [row])
+    with pytest.raises(ValueError, match="must explicitly use UTC"):
+        audit_prospective_prediction_eligibility(eligibility, features, predictions, tmp_path / "report.json")
