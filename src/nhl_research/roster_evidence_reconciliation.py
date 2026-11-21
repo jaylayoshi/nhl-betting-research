@@ -170,7 +170,7 @@ def reconcile_roster_evidence(
             "roster_spots_status": roster.get("roster_spots_status", "NO_OBSERVATION") if roster else "NO_OBSERVATION",
             "roster_identity_status": status, "roster_team_abbrev": roster_team,
             "roster_listed_player_count": roster.get("listed_player_count", "") if roster else "",
-            "source_list_position_known": "NO",
+            "source_list_position_known": "YES" if roster and str(row.get("player_id", "")).isdigit() and int(row["player_id"]) in roster.get("_details", {}) else "NO",
             "identity_consistency_only": "YES" if status.startswith("MATCHED") else "NO",
             "participation_confirmation": "NOT_ESTABLISHED",
             "roster_player_name": roster.get("_details", {}).get(int(row["player_id"]), {}).get("player_name", "") if roster and str(row.get("player_id", "")).isdigit() else "",
@@ -228,7 +228,7 @@ def reconcile_roster_evidence(
                 "event_start_utc": roster["event_start_utc"], "player_id": pid,
                 "team_abbrev": team, "opponent_abbrev": opponent,
             }
-                detail = roster.get("_details", {}).get(pid, {})
+            detail = roster.get("_details", {}).get(pid, {})
             row["player_name"] = detail.get("player_name", "")
             row["position_group"] = "goalies" if detail.get("position_code") == "G" else "skaters"
             emit(row, "ROSTER_ID_WITHOUT_EVIDENCE", roster, team)
