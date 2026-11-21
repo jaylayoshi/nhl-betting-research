@@ -103,10 +103,27 @@ jobs:
               print(f"  sha256_length={len(digest)}")
               print(f"  validation_status={status}")
 
-          if len(rows) != 2:
-              raise SystemExit(f"Expected 2 snapshots, found {len(rows)}")
-          if any(row[0] != "nhl_api" or len(row[3]) != 64 or row[4] != "VALID" for row in rows):
-              raise SystemExit("Snapshot audit failed: invalid source, hash, or status.")
+          required_urls = {
+              "https://api-web.nhle.com/v1/schedule/now",
+              "https://api-web.nhle.com/v1/score/now",
+          }
+          urls = [row[1] for row in rows]
+          print(f"Required endpoint count: {sum(url in required_urls for url in urls)}")
+          for required_url in sorted(required_urls):
+              count = urls.count(required_url)
+              print(f"required_endpoint={required_url} count={count}")
+              if count != 1:
+                  raise SystemExit(f"Expected exactly one snapshot for {required_url}, found {count}")
+          if len(rows) < 2:
+              raise SystemExit(f"Expected at least 2 snapshots, found {len(rows)}")
+          if any(
+              row[0] != "nhl_api"
+              or len(row[3]) != 64
+              or row[4] != "VALID"
+              or not row[1].startswith("https://api-web.nhle.com/v1/")
+              for row in rows
+          ):
+              raise SystemExit("Snapshot audit failed: invalid source, URL, hash, or status.")
           PY
 
       - name: Export immutable raw snapshots
