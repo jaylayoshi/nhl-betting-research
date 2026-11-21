@@ -863,12 +863,15 @@ each scheduled game/team and distinguishes:
   team were explicitly empty.
 - `FIELD_NOT_AVAILABLE`: captures exist, but the rosterSpots field was never
   present.
-- `NO_CAPTURE`: no matching play-by-play capture exists for that team/game.
+- `NO_CAPTURE`: no matching play-by-play capture exists for a game within the monitor's 12-hour selection window.
+- `OUTSIDE_MONITOR_WINDOW`: the game is beyond the 12-hour selection window and has not yet been selected for capture.
 
 The report also records first observed availability and first populated-list
 times, latest source status, capture age, minutes until scheduled start, and
 source-list changes. Freshness is `FRESH` at or below the configured 60-minute
-threshold, `STALE` above it, or `NO_CAPTURE` when no observation exists.
+threshold, `STALE` above it, `NO_CAPTURE` when a game in-window has no
+observation, or `NOT_IN_WINDOW` when the game has not entered the 12-hour
+capture window.
 The threshold is a monitoring convention, not an NHL service-level guarantee.
 
 Coverage counts describe only the observations captured by this monitor.
