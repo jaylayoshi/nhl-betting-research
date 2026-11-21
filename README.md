@@ -1259,3 +1259,26 @@ a reachable remote ref, and an unrelated remote history. This verifies
 repository commit/remote preservation and file-byte consistency; it does not
 prove off-site backup independence, NHL source authenticity, or betting value.
 The verifier is read-only and `NO_BET` remains active.
+
+
+## Phase 3.8AC — recovery directly from the committed remote archive
+
+After the archive commit has been pushed and independently verified on remote
+`main`, the daily workflow now extracts `archive/raw` directly from the
+fetched `origin/main` Git commit into a disposable temporary directory. It
+then replays every extracted JSON snapshot into a second temporary SQLite
+database and verifies each restored record through the existing validated
+snapshot-storage interface.
+
+This recovery test deliberately reads the committed Git tree, not the runner's
+working-tree archive files. It therefore tests the actual remote committed copy
+as the recovery source. The report records the remote ref and commit SHA, number
+of committed files extracted, snapshots restored and verified, errors, and
+explicit no-mutation flags. A missing remote ref, empty committed archive,
+malformed snapshot, extraction issue, or replay mismatch fails the workflow.
+
+The temporary extraction and recovery database are removed automatically.
+The test does not modify the repository, production database, permanent archive,
+or player evidence ledger. It verifies recoverability from the Git-hosted
+committed archive, not an independent off-provider backup, NHL source
+authenticity, model quality, or betting value. `NO_BET` remains active.
