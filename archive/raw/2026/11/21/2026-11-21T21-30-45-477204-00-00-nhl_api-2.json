@@ -1,0 +1,77 @@
+{
+  "event_id": "2026020361",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "BUF",
+      "commonName": {
+        "default": "Sabres"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+      "id": 7,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+      "placeName": {
+        "default": "Buffalo"
+      },
+      "placeNameWithPreposition": {
+        "default": "Buffalo",
+        "fr": "de Buffalo"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-21",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "FLA",
+      "commonName": {
+        "default": "Panthers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+      "id": 13,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "placeName": {
+        "default": "Florida",
+        "fr": "Floride"
+      },
+      "placeNameWithPreposition": {
+        "default": "Florida",
+        "fr": "de la Floride"
+      }
+    },
+    "id": 2026020361,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-21T23:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 28,
+        "market": "A",
+        "network": "MSG-B",
+        "sequenceNumber": 405
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "H",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Amerant Bank Arena"
+    },
+    "venueLocation": {
+      "default": "Sunrise"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "2b1c1dc0d21c6bffc689c88fe6f4400b57c6571a41b38bd98d17426c620feeaf",
+  "retrieved_at": "2026-11-21T21:30:45.477204+00:00",
+  "snapshot_id": 2,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020361/boxscore",
+  "validation_status": "VALID"
+}
