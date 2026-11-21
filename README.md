@@ -1053,3 +1053,20 @@ automatically promoted, merged, or appended to the permanent ledger.
 The normal append-only ledger audit and source-evidence audit remain separate
 required gates. A successful validation is not proof of participation or
 source authenticity, and `NO_BET` remains active.
+
+
+## Phase 3.8S — human-review-only evidence promotion shortlist
+
+The lineup monitor validates proposed evidence submissions in staging, applies
+the production source-evidence gate to those staged rows, and builds a separate
+promotion-review shortlist. Only rows that are VERIFIED, use an official NHL/team
+source, and appear in the source-gate-approved latest-observation output are
+included in `player_evidence_promotion_review.csv`. Held rows are counted by
+reason in `player_evidence_promotion_review_report.json`.
+
+The shortlist uses the exact permanent-ledger schema for easier human inspection,
+but it is not an automatic promotion. The workflow never appends, edits, or
+replaces `pregame_player_slate.csv`. The append-only audit and production
+source-evidence audit remain mandatory after any deliberate human-approved
+ledger update. A VERIFIED projected/expected claim is not proof of participation
+or a confirmed starting goalie. Status remains `NO_BET`.
