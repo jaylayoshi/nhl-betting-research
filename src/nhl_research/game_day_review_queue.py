@@ -93,16 +93,16 @@ def build_game_day_review_queue(
     coverage_rows = _read(roster_coverage_csv, COVERAGE_FIELDS, "Roster source coverage")
 
     games: dict[str, dict[str, str]] = {}
+    all_schedule_games: dict[str, dict[str, str]] = {}
     for number, row in enumerate(schedule_rows, start=2):
         game_id = row["game_id"]
-        if not game_id or game_id in games:
+        if not game_id or game_id in all_schedule_games:
             raise ValueError(f"Schedule row {number}: missing or duplicate game_id")
         event = _utc(row["event_start_utc"], f"schedule row {number} event_start_utc")
-        if row["game_state"].upper() == "FUT" and row["schedule_state"].upper() == "OK":
-            if not row["home_team_abbrev"] or not row["away_team_abbrev"] or row["home_team_abbrev"] == row["away_team_abbrev"]:
-                raise ValueError(f"Schedule row {number}: invalid home/away team identity")
-            if event <= now:
-                continue
+        if not row["home_team_abbrev"] or not row["away_team_abbrev"] or row["home_team_abbrev"] == row["away_team_abbrev"]:
+            raise ValueError(f"Schedule row {number}: invalid home/away team identity")
+        all_schedule_games[game_id] = row
+        if row["game_state"].upper() == "FUT" and row["schedule_state"].upper() == "OK" and event > now:
             games[game_id] = row
 
     coverage_by_team: dict[tuple[str, str], dict[str, str]] = {}
@@ -128,8 +128,12 @@ def build_game_day_review_queue(
     seen_players: set[tuple[str, str]] = set()
     for number, row in enumerate(evidence_rows, start=2):
         game_id, team, opponent = row["game_id"], row["team_abbrev"], row["opponent_abbrev"]
+        if game_id not in all_schedule_games:
+            raise ValueError(f"Evidence row {number}: game is absent from captured schedule")
         if game_id not in games:
-            raise ValueError(f"Evidence row {number}: game is not in the future schedule")
+            # Historical or already-started evidence remains in its own freshness
+            # audit; it is not part of the current pregame review queue.
+            continue
         game = games[game_id]
         pair = {game["home_team_abbrev"], game["away_team_abbrev"]}
         if team not in pair or opponent not in pair or team == opponent:
