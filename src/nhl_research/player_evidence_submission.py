@@ -51,8 +51,9 @@ def validate_player_evidence_submission(
         populated = [row.get(k, "") for k in SOURCE_FIELDS]
         if not any(populated):
             continue
-        if any(not row.get(k, "") for k in SOURCE_FIELDS):
-            raise ValueError(f"Submission row {n}: partially completed rows are not allowed.")
+        # Optional publication/review/excerpt fields may legitimately remain
+        # blank for UNVERIFIED observations; the production source gate enforces
+        # which fields become mandatory for VERIFIED rows.
         complete.append(row)
 
     schedule_fields, schedule_rows = _rows(schedule_csv)
