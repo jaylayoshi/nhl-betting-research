@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-nhl-data-archive
+  group: nhl-raw-snapshot-archive
   cancel-in-progress: false
 
 jobs:
