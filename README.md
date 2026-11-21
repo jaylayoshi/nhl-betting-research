@@ -1100,3 +1100,26 @@ The daily archive workflow now rebuilds reviewed-evidence freshness from the sam
 The audit writes prospective_prediction_eligibility_report.json and fails the workflow on an ineligible or unmatched downstream row, duplicate key, identity/timing mismatch, unsupported target, or invalid probability. Empty eligibility/features/prediction inputs are valid and remain NO_BET. Eligibility and audit outputs are included in the daily artifact for inspection.
 
 This is an independent integrity check of the current workflow run; it does not authenticate source truth, promote evidence, modify the append-only ledger, prove profitability, or authorize a wager. The system remains NO_BET.
+
+## Phase 3.8V — adversarial downstream eligibility-lineage checks
+
+The independent prospective feature/prediction eligibility audit now verifies
+that eligibility rows have internally consistent confirmed-skater gate fields.
+For each feature row, it checks exact player/game identity and team/opponent
+identity, validates the game date and UTC timestamps, requires player and
+schedule observations to precede feature generation, and requires all of those
+timestamps to precede event start.
+
+For each prediction, the audit requires a matching feature and eligible
+evidence row, exact event and player identity, a supported SOG target, a valid
+probability, and a prediction timestamp that is both before event start and
+not earlier than the matched feature generation. Duplicate feature and
+prediction keys fail closed. Non-UTC timestamps, inconsistent eligibility
+fields, and identity/timing mismatches are rejected.
+
+Adversarial tests cover team mismatch, duplicate features, duplicate
+predictions, source observations after feature generation, predictions before
+feature generation, inconsistent eligibility fields, and non-UTC timestamps.
+These checks improve internal pipeline integrity only; they do not authenticate
+source truth, establish betting value, or authorize a wager. `NO_BET` remains
+active.
