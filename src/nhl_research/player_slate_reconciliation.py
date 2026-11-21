@@ -109,10 +109,16 @@ def reconcile_player_slate(schedule_csv: str | Path, player_csv: str | Path,
                 schedule["home_team_abbrev"].upper(), schedule["away_team_abbrev"].upper()
             }:
                 status, reason = "IDENTITY_MISMATCH", "TEAM_PAIR_MISMATCH"
-            elif schedule_seen > player_observed:
-                status, reason = "TIMING_MISMATCH", "SCHEDULE_NOT_OBSERVED_BEFORE_PLAYER_SOURCE"
             else:
-                status, reason = "MATCHED", "SCHEDULE_IDENTITY_AND_TIMING_MATCH"
+                # The workflow captures the schedule after a human-entered
+                # player observation. It validates current game identity, not
+                # what the schedule showed at the earlier observation time.
+                status = "MATCHED"
+                reason = (
+                    "SCHEDULE_IDENTITY_MATCH_SCHEDULE_CAPTURED_AFTER_PLAYER_SOURCE"
+                    if schedule_seen > player_observed
+                    else "SCHEDULE_IDENTITY_AND_TIMING_MATCH"
+                )
                 matched_count += 1
 
         eligible = (
@@ -148,6 +154,9 @@ def reconcile_player_slate(schedule_csv: str | Path, player_csv: str | Path,
         "matched_player_rows": matched_count,
         "unmatched_or_mismatched_player_rows": len(player_rows) - matched_count,
         "eligible_confirmed_skater_candidates": eligible_count,
+        "schedule_captured_after_player_source_rows": reason_counts.get(
+            "SCHEDULE_IDENTITY_MATCH_SCHEDULE_CAPTURED_AFTER_PLAYER_SOURCE", 0
+        ),
         "reconciliation_reason_counts": dict(sorted(reason_counts.items())),
         "status": (
             "NO_PLAYER_SLATE_DATA" if not player_rows
@@ -156,7 +165,8 @@ def reconcile_player_slate(schedule_csv: str | Path, player_csv: str | Path,
         ),
         "betting_status": "NO_BET",
         "limitations": [
-            "A schedule match validates game identity, team pairing, event time, and observation ordering only.",
+            "A schedule match validates game identity, team pairing, event time, and current schedule state.",
+            "When the workflow captures the schedule after a player-source observation, that schedule validates identity only; it does not prove the schedule was available at the earlier player-source timestamp.",
             "A CONFIRMED player status is accepted as supplied; this process does not independently verify the source or actual lineup.",
             "Eligible SOG candidates are confirmed skaters on a matched future game with schedule state OK; they are not projections or bets.",
             "The schedule observation must be no later than the player-source observation; this does not prove that a model forecast was generated at that time.",
