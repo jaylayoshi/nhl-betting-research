@@ -73,8 +73,9 @@ def build_prospective_features(
         _parse_utc(row["observed_at_utc"], "schedule observed_at_utc", i)
         start = _parse_utc(row["event_start_utc"], "schedule event_start_utc", i)
         observed = _parse_utc(row["observed_at_utc"], "schedule observed_at_utc", i)
-        if observed >= start:
-            raise ValueError(f"Schedule row {i}: schedule observation must precede event start.")
+        # A daily schedule snapshot can legitimately include games that have
+        # already started. Keep those rows for identity reconciliation only;
+        # they cannot qualify as prospective candidates below.
         try:
             int(row["season"])
             int(row["game_type"])
@@ -92,6 +93,11 @@ def build_prospective_features(
     output: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
     eligible_input_count = 0
+    schedule_observations_at_or_after_event = sum(
+        _parse_utc(row["observed_at_utc"], "schedule observed_at_utc", i) >=
+        _parse_utc(row["event_start_utc"], "schedule event_start_utc", i)
+        for i, row in enumerate(schedule_rows, start=2)
+    )
     skipped_reason_counts: dict[str, int] = defaultdict(int)
 
     for i, player in enumerate(slate_rows, start=2):
@@ -118,8 +124,8 @@ def build_prospective_features(
         schedule_observed = _parse_utc(schedule["observed_at_utc"], "schedule observed_at_utc", i)
         event_start = _parse_utc(player["event_start_utc"], "player event_start_utc", i)
         schedule_start = _parse_utc(schedule["event_start_utc"], "schedule event_start_utc", i)
-        if schedule_observed > player_observed or player_observed >= event_start or event_start != schedule_start:
-            raise ValueError(f"Reconciled slate row {i}: invalid observation/event timestamp ordering.")
+        if player_observed >= event_start or schedule_observed >= event_start or event_start != schedule_start:
+            raise ValueError(f"Reconciled slate row {i}: observations must both precede event start and match schedule.")
         if player["game_date"] != schedule["game_date"]:
             raise ValueError(f"Reconciled slate row {i}: game date does not match schedule.")
         if {player["team_abbrev"].upper(), player["opponent_abbrev"].upper()} != {
@@ -215,6 +221,7 @@ def build_prospective_features(
     report = {
         "historical_player_game_rows": len(history),
         "schedule_rows": len(schedule_rows),
+        "schedule_observations_at_or_after_event_start_rows": schedule_observations_at_or_after_event,
         "reconciled_player_rows": len(slate_rows),
         "eligible_sog_candidate_input_rows": eligible_input_count,
         "prospective_feature_rows": len(output),
@@ -228,7 +235,8 @@ def build_prospective_features(
             "All same-date historical games are excluded.",
             "Current/upcoming game outcomes and target labels are never included.",
             "Missing statistics remain missing and are excluded from denominators.",
-            "Only schedule-reconciled CONFIRMED skater candidates are processed.",
+            "Past schedule observations are retained for identity reconciliation only and never qualify for prospective features.",
+            "For a candidate, both player-source and schedule observations must precede event start; their relative capture order may differ.",
         ],
         "limitations": [
             "CONFIRMED participation status is accepted from the supplied source and is not independently verified.",
