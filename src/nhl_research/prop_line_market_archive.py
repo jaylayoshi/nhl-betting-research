@@ -75,7 +75,7 @@ def archive_snapshot(
     day_dir = Path(archive_dir) / captured.strftime("%Y") / captured.strftime("%m") / captured.strftime("%d")
     day_dir.mkdir(parents=True, exist_ok=True)
     stamp = re.sub(r"[^0-9A-Za-zT_-]", "-", captured_text)
-    stem = f"{stamp}-{digest[:16]}"
+    stem = stamp
     csv_target = day_dir / f"{stem}.csv"
     manifest_target = day_dir / f"{stem}.json"
     manifest = {
