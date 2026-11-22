@@ -11,12 +11,12 @@ FIELDS = [
 ]
 
 
-def _row(game_id, day, *, team, side, player, group="forwards", shots=2, goals=0):
+def _row(game_id, day, *, team, side, player, group="forwards", shots=2, goals=0, toi="18:00"):
     return {
         "game_id": str(game_id), "game_date": day, "season": "20242025", "game_type": "2",
         "team_side": side, "team_abbrev": team, "player_id": str(player),
         "player_name": f"Player {player}", "position_group": group, "played": "true",
-        "toi": "18:00", "goals": str(goals), "assists": "0", "points": str(goals),
+        "toi": toi, "goals": str(goals), "assists": "0", "points": str(goals),
         "shots_on_goal": str(shots), "hits": "1", "blocked_shots": "0", "plus_minus": "0",
         "saves": "25" if group == "goalies" else "",
         "shots_against": "28" if group == "goalies" else "",
@@ -122,3 +122,30 @@ def test_rejects_empty_played_dataset(tmp_path):
         assert "No played player-game rows" in str(exc)
     else:
         raise AssertionError("Expected empty played dataset to be rejected.")
+
+def test_sog_per_60_and_toi_features_use_only_prior_valid_minutes(tmp_path):
+    source = tmp_path / "players.csv"
+    rows = [
+        _row(1, "2024-10-01", team="BOS", side="home", player=8470200, shots=2, toi="10:00"),
+        _row(1, "2024-10-01", team="NYR", side="away", player=8470201),
+        _row(2, "2024-10-02", team="BOS", side="home", player=8470200, shots=2, toi="20:00"),
+        _row(2, "2024-10-02", team="TOR", side="away", player=8470202),
+        _row(3, "2024-10-03", team="BOS", side="home", player=8470200, shots=4, toi="30:00"),
+        _row(3, "2024-10-03", team="MTL", side="away", player=8470203),
+    ]
+    _write(source, rows)
+    output = tmp_path / "features.csv"
+    build_pregame_features(source, output)
+    target = next(
+        row for row in _read(output)
+        if row["player_id"] == "8470200" and row["game_id"] == "3"
+    )
+    assert target["overall_toi_seconds_last5_games"] == "2"
+    assert float(target["overall_toi_seconds_last5_avg"]) == 900.0
+    assert target["overall_shots_per_60_last5_games"] == "2"
+    # Prior game rates: 12 and 6 SOG/60; equal-game mean=9, TOI-weighted=8.
+    assert float(target["overall_shots_per_60_last5_avg"]) == 9.0
+    assert float(target["overall_shots_per_60_last5_weighted_avg"]) == 8.0
+    # The target game's 4 shots and 30 minutes must not enter its own features.
+    assert float(target["overall_shots_on_goal_last5_avg"]) == 2.0
+\n
