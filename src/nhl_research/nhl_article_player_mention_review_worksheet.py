@@ -15,14 +15,14 @@ from typing import Any
 REQUIRED_FIELDS = {
     "captured_at_utc", "article_url", "article_title", "section_heading",
     "source_block_index", "source_record_id", "candidate_category",
-    "trigger_phrase", "source_text", "matched_player_name", "matched_player_id",
+    "trigger_phrase", "source_text", "matched_context", "matched_player_name", "matched_player_id",
     "matched_team_abbrev", "matched_position_code", "identity_match_status",
     "review_status", "game_identity_status", "participation_status",
 }
 REVIEW_FIELDS = (
     "review_priority", "article_url", "article_title", "captured_at_utc",
     "section_heading", "source_block_index", "source_record_id",
-    "candidate_category", "trigger_phrase", "source_text",
+    "candidate_category", "trigger_phrase", "source_text", "matched_context",
     "matched_player_name", "matched_player_id", "matched_team_abbrev",
     "matched_position_code", "identity_match_status",
     "review_status", "reviewer_identity_status", "reviewer_game_status",
@@ -88,7 +88,7 @@ def build_article_player_mention_review_worksheet(
             **{field: row[field] for field in (
                 "article_url", "article_title", "captured_at_utc",
                 "section_heading", "source_block_index", "source_record_id",
-                "candidate_category", "trigger_phrase", "source_text",
+                "candidate_category", "trigger_phrase", "source_text", "matched_context",
                 "matched_player_name", "matched_player_id", "matched_team_abbrev",
                 "matched_position_code", "identity_match_status",
             )},
@@ -128,6 +128,7 @@ def build_article_player_mention_review_worksheet(
         "status": "ARTICLE_PLAYER_MENTION_REVIEW_WORKSHEET_BUILT" if output else "NO_PLAYER_MENTION_ROWS",
         "betting_status": "NO_BET",
         "limitations": [
+            "Name matching is restricted to the sentence containing the trigger phrase; the full source block is retained for provenance.",
             "Exact roster-name matches are identity candidates, not proof the passage concerns a particular scheduled game.",
             "Ambiguous roster identities remain ambiguous and require human review.",
             "The worksheet does not infer injuries, scratches, availability, dressing, participation, or goalie starts.",
