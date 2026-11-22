@@ -1,10 +1,13 @@
 name: PropLine NHL market snapshot
 
 on:
+  schedule:
+    # Run after the daily NHL feature/model pipeline has had time to finish.
+    - cron: "17 13 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: prop-line-nhl-market-snapshot
@@ -13,7 +16,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -51,6 +54,50 @@ jobs:
         run: |
           python -m nhl_research.market_odds --input data/processed/prop_line_market_observations.csv --output data/processed/prop_line_market_odds_audited.csv --report data/processed/prop_line_market_odds_audit_report.json
 
+      - name: Append immutable PropLine market snapshot
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prop_line_market_archive archive --input data/processed/prop_line_market_observations.csv --collector-report data/processed/prop_line_collector_report.json --archive-dir archive/market/prop_line
+
+      - name: Independently audit cumulative PropLine market archive
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prop_line_market_archive audit --archive-dir archive/market/prop_line --report data/processed/prop_line_market_archive_integrity_report.json
+
+      - name: Commit permanent PropLine market archive
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/market/prop_line
+          if git diff --cached --quiet; then
+            echo "No new PropLine market snapshot files to commit."
+          else
+            git commit -m "Archive PropLine market snapshots [skip ci]"
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                pushed=1
+                break
+              fi
+              echo "Market archive push attempt $attempt failed; retrying after rebase."
+              sleep 2
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "Unable to push PropLine market archive after 5 attempts."
+              exit 1
+            fi
+          fi
+
+      - name: Independently verify PropLine archive files on remote main
+        if: success()
+        run: |
+          git fetch origin main
+          PYTHONPATH=src python -m nhl_research.raw_archive_commit_verification --archive-dir archive/market/prop_line --git-ref HEAD --remote-ref origin/main --report data/processed/prop_line_market_archive_commit_verification_report.json
+
       - name: Upload isolated market snapshot and audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -63,5 +110,7 @@ jobs:
             data/processed/prop_line_collector_report.json
             data/processed/prop_line_market_odds_audited.csv
             data/processed/prop_line_market_odds_audit_report.json
+            data/processed/prop_line_market_archive_integrity_report.json
+            data/processed/prop_line_market_archive_commit_verification_report.json
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 90
