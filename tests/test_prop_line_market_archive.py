@@ -128,3 +128,20 @@ def test_archive_snapshot_rejects_naive_capture_timestamp(tmp_path):
     csv_path, report_path = _inputs(tmp_path, captured="2026-11-22T00:06:21")
     with pytest.raises(ValueError, match="UTC"):
         archive_snapshot(csv_path, report_path, tmp_path / "archive")
+
+def test_archive_snapshot_preserves_empty_capture_as_valid_evidence(tmp_path):
+    csv_path, report_path = _inputs(tmp_path)
+    with csv_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+    report = json.loads(report_path.read_text())
+    report["status"] = "NO_ELIGIBLE_QUOTES"
+    report["eligible_book_quote_rows"] = 0
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    result = archive_snapshot(csv_path, report_path, tmp_path / "archive")
+
+    assert result["status"] == "ARCHIVED"
+    assert result["observation_rows"] == 0
+    assert result["collector_status"] == "NO_ELIGIBLE_QUOTES"
+    assert audit_archive(tmp_path / "archive")["status"] == "PASSED"
