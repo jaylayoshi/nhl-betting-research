@@ -54,6 +54,7 @@ def compare_market_to_predictions(
         "observed_at_utc", "event_start_utc", "sportsbook", "game_id", "game_date",
         "player_id", "player_name", "market_type", "line", "side", "american_odds",
         "decimal_odds", "implied_probability", "no_vig_probability",
+        "captured_at_utc", "quote_age_seconds", "freshness_tier",
     }
     missing_odds = sorted(odds_required - set(odds_headers))
     if missing_odds:
@@ -97,6 +98,20 @@ def compare_market_to_predictions(
         "positive_expected_value_rows": 0, "rows_with_no_vig_comparison": 0,
     }
     for row_number, odds in enumerate(odds_rows, start=2):
+        freshness = (odds.get("freshness_tier") or "").strip().upper()
+        if freshness == "AGED":
+            counts["aged_quote_rows_excluded"] += 1
+            continue
+        if freshness == "STALE":
+            counts["stale_quote_rows_excluded"] += 1
+            continue
+        if freshness != "FRESH":
+            counts["not_assessed_quote_rows_excluded"] += 1
+            continue
+        counts["fresh_quote_rows_considered"] += 1
+        if not (odds.get("no_vig_probability") or "").strip():
+            counts["missing_no_vig_market_rows_excluded"] += 1
+            continue
         if odds["market_type"] != "player_sog":
             counts["unsupported_market_or_line_rows"] += 1
             continue
@@ -133,6 +148,9 @@ def compare_market_to_predictions(
         expected_value = model_probability * decimal_odds - 1.0
         output_rows.append({
             "observed_at_utc": odds["observed_at_utc"],
+            "captured_at_utc": odds["captured_at_utc"],
+            "quote_age_seconds": odds["quote_age_seconds"],
+            "freshness_tier": freshness,
             "prediction_available_at_utc": prediction["prediction_available_at_utc"],
             "event_start_utc": odds["event_start_utc"],
             "sportsbook": odds["sportsbook"],
@@ -160,7 +178,8 @@ def compare_market_to_predictions(
         counts["rows_with_no_vig_comparison"] += int(no_vig_probability is not None)
 
     output_fields = [
-        "observed_at_utc", "prediction_available_at_utc", "event_start_utc",
+        "observed_at_utc", "captured_at_utc", "quote_age_seconds", "freshness_tier",
+        "prediction_available_at_utc", "event_start_utc",
         "sportsbook", "game_id", "game_date", "player_id", "player_name",
         "market_type", "line", "side", "target_label", "model_version",
         "model_probability", "raw_market_implied_probability",
@@ -183,6 +202,7 @@ def compare_market_to_predictions(
         "target_line_mapping": {"OVER 1.5": "sog_2plus", "OVER 2.5": "sog_3plus", "OVER 3.5": "sog_4plus"},
         "limitations": [
             "Only exact player_id, game_id, SOG market, and supported half-point line mappings are evaluated.",
+            "Only FRESH quotes (at most 1 hour old at capture) with a complete two-way no-vig market are eligible for model comparison; AGED, STALE, and NOT_ASSESSED quotes are excluded.",
             "A prediction must have an explicit UTC availability timestamp no later than the odds observation and must match the exact event start.",
             "Historical walk-forward predictions are retrospective validation records and are not eligible prospective predictions.",
             "Under probability is the complement of the matching over probability; supported half-point lines have no push outcome.",
