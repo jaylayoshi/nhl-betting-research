@@ -9,7 +9,7 @@ from nhl_research.market_odds import audit_market_odds, american_to_decimal, imp
 FIELDS = [
     "observed_at_utc", "event_start_utc", "sportsbook", "game_id", "game_date",
     "player_id", "player_name", "market_type", "line", "side", "american_odds",
-    "source_url", "source_record_id",
+    "source_url", "source_record_id", "captured_at_utc",
 ]
 
 
