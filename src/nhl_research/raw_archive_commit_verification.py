@@ -1,4 +1,4 @@
-"""Verify the cumulative raw archive is present byte-for-byte in a pushed Git commit."""
+"""Verify every file in an immutable archive is present byte-for-byte in a pushed Git commit."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def verify_archive_commit(
     repository: str | Path = ".",
     report_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Check archive file coverage/content in a commit and optional remote ancestry.
+    """Check all archive file coverage/content in a commit and optional remote ancestry.
 
     This is a read-only check. It does not stage, commit, push, or modify archive
     files. The remote ref must be fetched by the caller before verification.
@@ -46,11 +46,11 @@ def verify_archive_commit(
         tracked_output = _git(repo, "ls-tree", "-r", "--name-only", git_ref, "--", archive.as_posix())
         committed_paths = {
             line.decode("utf-8") for line in tracked_output.splitlines()
-            if line.decode("utf-8").endswith(".json")
+            if line.decode("utf-8")
         }
         worktree_paths = {
             path.relative_to(repo).as_posix()
-            for path in archive_path.rglob("*.json")
+            for path in archive_path.rglob("*") if path.is_file()
         } if archive_path.is_dir() else set()
 
         missing_from_commit = sorted(worktree_paths - committed_paths)
