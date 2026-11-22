@@ -108,6 +108,21 @@ def test_rejects_unsafe_or_incomplete_input(tmp_path, updates, message):
         _run(tmp_path, [_row(**updates)])
 
 
-def test_duplicate_source_player_mentions_rejected(tmp_path):
-    with pytest.raises(ValueError, match="duplicate source/player"):
+def test_distinct_mentions_of_same_player_are_preserved(tmp_path):
+    second = _row(
+        candidate_category="SCRATCH_LIST_TEXT",
+        trigger_phrase="not expected to play",
+        source_text="Example Player is not expected to play tonight.",
+    )
+    report, rows, _ = _run(tmp_path, [_row(), second])
+    assert report["worksheet_rows"] == 2
+    assert {row["candidate_category"] for row in rows} == {
+        "INJURY_OR_UNAVAILABLE_TEXT", "SCRATCH_LIST_TEXT"
+    }
+    assert all(row["matched_player_id"] == "8480001" for row in rows)
+    assert all(row["review_status"] == "UNREVIEWED" for row in rows)
+
+
+def test_exact_duplicate_candidate_record_rejected(tmp_path):
+    with pytest.raises(ValueError, match="duplicate candidate record"):
         _run(tmp_path, [_row(), _row()])
