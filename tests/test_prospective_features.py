@@ -91,6 +91,9 @@ def test_builds_only_strictly_prior_target_free_features(tmp_path: Path):
     row = rows[0]
     assert row["overall_shots_on_goal_last5_games"] == "2"
     assert float(row["overall_shots_on_goal_last5_avg"]) == pytest.approx(2.5)
+    assert row["overall_toi_seconds_last5_games"] == "2"
+    assert float(row["overall_shots_per_60_last5_avg"]) == pytest.approx((10.0 + 6.6666666667) / 2)
+    assert float(row["overall_shots_per_60_last5_weighted_avg"]) == pytest.approx(8.3333333333)
     assert row["history_last_game_date"] == "2026-11-19"
     assert row["feature_cutoff_date_exclusive"] == "2026-11-20"
     assert not any(field.startswith("target_") for field in row)
