@@ -30,23 +30,40 @@ def _official_url(url: str) -> bool:
 
 
 class _ArticleBlocks(HTMLParser):
-    """Extract visible headings and paragraph/list blocks without interpreting them."""
+    """Extract article text while excluding obvious site chrome and non-content."""
+
     BLOCK_TAGS = {"h1", "h2", "h3", "p", "li"}
+    EXCLUDED_TAGS = {"nav", "footer", "aside", "script", "style", "noscript", "svg"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.blocks: list[tuple[str, str]] = []
         self.active: dict | None = None
+        self.suppressed_depth = 0
 
     def handle_starttag(self, tag, attrs):
+        if self.suppressed_depth:
+            self.suppressed_depth += 1
+            return
+        if tag in self.EXCLUDED_TAGS:
+            self.suppressed_depth = 1
+            self.active = None
+            return
         if tag in self.BLOCK_TAGS and self.active is None:
             self.active = {"tag": tag, "parts": []}
 
+    def handle_startendtag(self, tag, attrs):
+        # Self-closing elements cannot contribute article text.
+        return
+
     def handle_data(self, data):
-        if self.active is not None:
+        if self.suppressed_depth == 0 and self.active is not None:
             self.active["parts"].append(data)
 
     def handle_endtag(self, tag):
+        if self.suppressed_depth:
+            self.suppressed_depth -= 1
+            return
         if self.active is not None and tag == self.active["tag"]:
             value = " ".join(" ".join(self.active["parts"]).split())
             if value:
@@ -135,7 +152,8 @@ def capture_articles(news_csv: str | Path, output_csv: str | Path, report_json: 
         "betting_status": "NO_BET",
         "status": "ARTICLE_BLOCKS_CAPTURED" if rows else "NO_ARTICLE_BLOCKS_CAPTURED",
         "limitations": [
-            "Only visible NHL.com headings, paragraphs, and list items are captured; no semantic claim extraction occurs.",
+            "Visible headings, paragraphs, and list items are captured outside obvious navigation, footer, sidebar, script, style, and SVG regions.",
+            "HTML structure can change; this filter is a noise reduction step, not proof every retained block is article body text.",
             "Captured article text is unreviewed source material, not a verified player, team, game, injury, scratch, participation, or goalie-start claim.",
             "No player identity resolution, schedule matching, evidence promotion, or betting eligibility changes occur.",
             "A failed article fetch is retained in the report and does not invalidate other captured articles.",
@@ -143,7 +161,7 @@ def capture_articles(news_csv: str | Path, output_csv: str | Path, report_json: 
     }
     report_path = Path(report_json)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
     return report
 
 
