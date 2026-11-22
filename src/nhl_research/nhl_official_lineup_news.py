@@ -19,11 +19,11 @@ import requests
 
 INDEX_URL = "https://www.nhl.com/news/"
 KEYWORDS = re.compile(
-    r"projected lineups?|starting goalies?|nhl status report|status report:|"
+    r"lineup|starting goalie|projected|nhl status report|status report:|"
     r"injury status|\\bout\\b|\\bto miss\\b|\\bwill miss\\b|return to lineup",
     re.IGNORECASE,
 )
-EXCLUDED_TITLE_TERMS = re.compile(r"fantasy|podcast|rankings|\\bstats\\b|rory mcilroy", re.IGNORECASE)
+EXCLUDED_TITLE_TERMS = re.compile(r"fantasy|podcast|rankings|\\bstats\\b|celebrity|guest feature", re.IGNORECASE)
 
 FIELDS = (
     "captured_at_utc", "published_date_text", "article_title", "article_url",
