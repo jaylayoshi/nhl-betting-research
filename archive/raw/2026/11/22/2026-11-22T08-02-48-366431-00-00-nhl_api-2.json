@@ -1,0 +1,105 @@
+{
+  "event_id": "2026020373",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CAR",
+      "commonName": {
+        "default": "Hurricanes"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+      "id": 12,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+      "placeName": {
+        "default": "Carolina",
+        "fr": "Caroline"
+      },
+      "placeNameWithPreposition": {
+        "default": "Carolina",
+        "fr": "de la Caroline"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-22",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NYR",
+      "commonName": {
+        "default": "Rangers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+      "id": 3,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+      "placeName": {
+        "default": "New York"
+      },
+      "placeNameWithPreposition": {
+        "default": "New York",
+        "fr": "de New York"
+      }
+    },
+    "id": 2026020373,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-22T17:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 324,
+        "market": "N",
+        "network": "NHLN",
+        "sequenceNumber": 35
+      },
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 754,
+        "market": "A",
+        "network": "HHN",
+        "sequenceNumber": 207
+      },
+      {
+        "countryCode": "US",
+        "id": 27,
+        "market": "H",
+        "network": "MSG",
+        "sequenceNumber": 430
+      },
+      {
+        "countryCode": "US",
+        "id": 646,
+        "market": "A",
+        "network": "CARNHL",
+        "sequenceNumber": 434
+      }
+    ],
+    "venue": {
+      "default": "Madison Square Garden"
+    },
+    "venueLocation": {
+      "default": "New York"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "0e6386e8f338cac396e3ac1c48689ed24a24b41d6c8c1a7e787bcf63f8a08679",
+  "retrieved_at": "2026-11-22T08:02:48.366431+00:00",
+  "snapshot_id": 2,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020373/boxscore",
+  "validation_status": "VALID"
+}
