@@ -53,3 +53,30 @@ NHL.com page structure and article wording can change. Both collectors fail
 closed on non-HTML responses and redirects outside NHL.com. Zero discoveries
 or failed article fetches are reported rather than interpreted as zero lineup
 news or as evidence that a player is unavailable.
+
+## Current NHL club roster identity source
+
+The lineup monitor also captures each participating club's current roster from
+`https://api-web.nhle.com/v1/roster/{TEAM}/current`. This is a public NHL web
+API endpoint; its response structure is validated fail-closed because the NHL
+does not publish a formal API contract. The capture is limited to teams in
+future, schedule-valid games and records capture time, exact game/team scope,
+numeric player ID, full name, position code, source URL, and a source-record hash.
+
+This roster source is used only as a secondary identity and position lookup for
+the projected-lineup candidates. It is not a game-day active roster, a final
+dressed lineup, an injury report, or proof of participation. Roster membership
+does not promote any player from `EXPECTED`, does not confirm a goalie start,
+and does not modify the permanent player-evidence ledger. Exact full-name,
+team, and game matching remains required; ambiguous and missing matches remain
+unresolved. If a team request fails or the response shape changes, that team's
+identity records are absent and candidates remain unresolved.
+
+Outputs:
+- `data/processed/official_team_roster_players.csv`
+- `data/processed/official_team_roster_report.json`
+
+The gamecenter rosterSpots capture remains a separate source and continues to
+be monitored for actual game-specific roster observations. Both sources are
+kept semantically distinct: club-roster identity is not game participation.
+
