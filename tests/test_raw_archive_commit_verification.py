@@ -89,3 +89,21 @@ def test_remote_ref_without_commit_fails(tmp_path):
     assert report["status"] == "FAILED"
     assert report["remote_contains_commit"] is False
     assert any("COMMIT_NOT_REACHABLE_FROM_REMOTE_REF" in error for error in report["errors"])
+
+def test_all_archive_file_types_are_verified_against_commit(tmp_path):
+    repo = _repository(tmp_path)
+    csv_path = repo / "archive/raw/2026/11/21/quotes.csv"
+    csv_path.write_text("side,price\\nOVER,-120\\n", encoding="utf-8")
+    _git(repo, "add", "archive/raw")
+    _git(repo, "commit", "-m", "add quote archive file")
+
+    report = verify_archive_commit(repository=repo, remote_ref=None)
+
+    assert report["status"] == "PASSED"
+    assert report["archive_files_compared_byte_for_byte"] == 3
+
+    csv_path.write_text("side,price\\nOVER,+100\\n", encoding="utf-8")
+    report = verify_archive_commit(repository=repo, remote_ref=None)
+
+    assert report["status"] == "FAILED"
+    assert any("quotes.csv" in error for error in report["errors"])
