@@ -165,7 +165,7 @@ def test_past_schedule_rows_are_retained_for_identity_but_not_candidates(tmp_pat
     history, schedule, slate = make_inputs(tmp_path, eligible=False)
     with schedule.open(newline="", encoding="utf-8") as handle:
         row = next(csv.DictReader(handle))
-    row["observed_at_utc"] = "2026-11-22T04:00:00Z"
+    row["observed_at_utc"] = "2026-11-24T04:00:00Z"
     write_csv(schedule, SCHEDULE_FIELDS, [row])
     output, report = tmp_path / "features.csv", tmp_path / "report.json"
     result = build_prospective_features(history, schedule, slate, output, report)
@@ -178,7 +178,7 @@ def test_candidate_rejects_schedule_observation_at_or_after_event_start(tmp_path
     history, schedule, slate = make_inputs(tmp_path)
     with schedule.open(newline="", encoding="utf-8") as handle:
         row = next(csv.DictReader(handle))
-    row["observed_at_utc"] = "2026-11-22T04:00:00Z"
+    row["observed_at_utc"] = "2026-11-24T04:00:00Z"
     write_csv(schedule, SCHEDULE_FIELDS, [row])
     with pytest.raises(ValueError, match="observations must both precede event start"):
         build_prospective_features(history, schedule, slate, tmp_path / "out.csv", tmp_path / "report.json")
