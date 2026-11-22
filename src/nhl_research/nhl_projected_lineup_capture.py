@@ -56,7 +56,7 @@ class _VisibleText(HTMLParser):
         if tag in self.SKIP:
             self.skip_stack.append(tag)
         elif tag in self.BLOCKS:
-            self.parts.append("\\n")
+            self.parts.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
         if self.skip_stack:
@@ -64,7 +64,7 @@ class _VisibleText(HTMLParser):
                 self.skip_stack.pop()
             return
         if tag in self.BLOCKS:
-            self.parts.append("\\n")
+            self.parts.append("\n")
 
     def handle_data(self, data: str) -> None:
         if not self.skip_stack:
@@ -72,8 +72,8 @@ class _VisibleText(HTMLParser):
 
     def lines(self) -> list[str]:
         raw = "".join(self.parts)
-        return [re.sub(r"\\s+", " ", part).strip() for part in raw.splitlines()
-                if re.sub(r"\\s+", " ", part).strip()]
+        return [re.sub(r"\s+", " ", part).strip() for part in raw.splitlines()
+                if re.sub(r"\s+", " ", part).strip()]
 
 
 def _team(value: str) -> str | None:
@@ -135,7 +135,7 @@ def capture_projected_lineups(
     lines = parser.lines()
     published_date = ""
     for line in lines:
-        match = re.search(r"\\b(January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, \\d{4}\\b", line)
+        match = re.search(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\b", line)
         if match:
             published_date = match.group(0)
             break
@@ -147,8 +147,8 @@ def capture_projected_lineups(
         if _utc(row["event_start_utc"]) > captured_dt.astimezone(timezone.utc):
             future_games.append(row)
 
-    matchup_re = re.compile(r"^(.+?)\\s+\\([^)]+\\)\\s+at\\s+(.+?)\\s+\\([^)]+\\)$", re.I)
-    lineup_re = re.compile(r"^(.+?)\\s+projected lineup$", re.I)
+    matchup_re = re.compile(r"^(.+?)\s+\([^)]+\)\s+at\s+(.+?)\s+\([^)]+\)$", re.I)
+    lineup_re = re.compile(r"^(.+?)\s+projected lineup$", re.I)
     current_pair: tuple[str, str] | None = None
     current_team: str | None = None
     team_lines: list[tuple[tuple[str, str], str, str]] = []
@@ -189,7 +189,7 @@ def capture_projected_lineups(
         if not game:
             continue
         opponent = game["away_team_abbrev"] if team == game["home_team_abbrev"] else game["home_team_abbrev"]
-        names = [part.strip(" .") for part in re.split(r"\\s+(?:--|–|—)\\s+", source_line) if part.strip(" .")]
+        names = [part.strip(" .") for part in re.split(r"\s+(?:--|–|—)\s+", source_line) if part.strip(" .")]
         for name in names:
             if len(name) < 3 or ":" in name or name.casefold() in {"none"}:
                 continue
@@ -243,7 +243,7 @@ def capture_projected_lineups(
         ],
     }
     Path(report_json).parent.mkdir(parents=True, exist_ok=True)
-    Path(report_json).write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    Path(report_json).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return report
 
 
