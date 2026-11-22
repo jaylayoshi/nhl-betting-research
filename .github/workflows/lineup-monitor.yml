@@ -59,6 +59,12 @@ jobs:
         run: |
           python -m nhl_research.nhl_official_lineup_news --output data/processed/nhl_official_lineup_news.csv --report data/processed/nhl_official_lineup_news_report.json
 
+      - name: Capture official NHL.com article body blocks (unreviewed staging only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.nhl_official_lineup_article_capture --input data/processed/nhl_official_lineup_news.csv --output data/processed/nhl_official_lineup_article_blocks.csv --report data/processed/nhl_official_lineup_article_blocks_report.json
+
       - name: Capture upcoming gamecenter observations
         env:
           PYTHONPATH: src
@@ -242,6 +248,8 @@ jobs:
             data/processed/nhl_projected_lineup_identity_report.json
             data/processed/nhl_official_lineup_news.csv
             data/processed/nhl_official_lineup_news_report.json
+            data/processed/nhl_official_lineup_article_blocks.csv
+            data/processed/nhl_official_lineup_article_blocks_report.json
             data/processed/monitor_capture.csv
             data/processed/monitor_capture_report.json
             data/processed/roster_spot_capture.csv
