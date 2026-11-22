@@ -185,3 +185,18 @@ def test_non_utc_clock_is_rejected(tmp_path):
             tmp_path / "queue.csv", tmp_path / "report.json",
             now_utc=datetime(2026, 11, 21, 18),
         )
+
+
+def test_historical_evidence_absent_from_current_schedule_is_excluded_not_fatal(tmp_path):
+    historical = _evidence()
+    historical["game_id"] = "2026020359"
+    historical["game_date"] = "2026-11-21"
+    historical["event_start_utc"] = "2026-11-21T18:00:00Z"
+    report, rows = _run(
+        tmp_path, [historical],
+        [_coverage("VAN", "EDM"), _coverage("EDM", "VAN")],
+    )
+    assert report["evidence_rows_outside_captured_schedule"] == 1
+    assert report["player_review_rows"] == 0
+    assert len([row for row in rows if row["row_type"] == "TEAM"]) == 2
+    assert not [row for row in rows if row["row_type"] == "PLAYER"]
