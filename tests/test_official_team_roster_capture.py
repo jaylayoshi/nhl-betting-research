@@ -2,6 +2,8 @@ import csv
 import json
 import tempfile
 import unittest
+
+import requests
 from pathlib import Path
 
 from nhl_research.official_team_roster_capture import (
@@ -106,13 +108,14 @@ class OfficialTeamRosterCaptureTests(unittest.TestCase):
             self._schedule(schedule)
             class FailingSession:
                 def get(self, url, **kwargs):
-                    raise RuntimeError("network down")
-            # Non-request exceptions are intentionally not swallowed by the collector.
-            with self.assertRaises(RuntimeError):
-                capture_official_team_rosters(
-                    schedule, root / "rosters.csv", root / "report.json",
-                    captured_at_utc="2026-11-22T19:00:00Z", session=FailingSession(),
-                )
+                    raise requests.ConnectionError("network down")
+            report = capture_official_team_rosters(
+                schedule, root / "rosters.csv", root / "report.json",
+                captured_at_utc="2026-11-22T19:00:00Z", session=FailingSession(),
+            )
+            self.assertEqual(report["teams_with_failures"], 2)
+            self.assertEqual(report["roster_player_rows"], 0)
+            self.assertEqual(report["status"], "NO_TEAM_ROSTERS_CAPTURED")
 
 
 if __name__ == "__main__":
