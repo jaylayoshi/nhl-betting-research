@@ -83,7 +83,7 @@ def build_article_player_mentions(candidates_csv: str | Path, roster_csv: str | 
             if name_key in seen_names:
                 continue
             # Match full names only; punctuation/diacritics remain significant.
-            pattern = r"(?<!\w)" + re.escape(name_key) + r"(?!\w)
+            pattern = r"(?<!\w)" + re.escape(name_key) + r"(?!\w)"
             if not re.search(pattern, context_key, flags=re.UNICODE):
                 continue
             seen_names.add(name_key)
