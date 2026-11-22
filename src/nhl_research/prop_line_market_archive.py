@@ -56,6 +56,13 @@ def archive_snapshot(
     captured_text = captured.isoformat().replace("+00:00", "Z")
     csv_bytes = csv_path.read_bytes()
     digest = _sha256(csv_bytes)
+    day_dir = Path(archive_dir) / captured.strftime("%Y") / captured.strftime("%m") / captured.strftime("%d")
+    stamp = re.sub(r"[^0-9A-Za-zT_-]", "-", captured_text)
+    stem = stamp
+    csv_target = day_dir / f"{stem}.csv"
+    manifest_target = day_dir / f"{stem}.json"
+    if csv_target.exists() and csv_target.read_bytes() != csv_bytes:
+        raise FileExistsError("Conflicting existing PropLine archive snapshot; refusing overwrite.")
     with csv_path.open("r", newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         fields = set(reader.fieldnames or [])
@@ -72,12 +79,7 @@ def archive_snapshot(
     if any(not row.get("source_record_id") for row in rows):
         raise ValueError("CSV contains a missing source_record_id.")
 
-    day_dir = Path(archive_dir) / captured.strftime("%Y") / captured.strftime("%m") / captured.strftime("%d")
     day_dir.mkdir(parents=True, exist_ok=True)
-    stamp = re.sub(r"[^0-9A-Za-zT_-]", "-", captured_text)
-    stem = stamp
-    csv_target = day_dir / f"{stem}.csv"
-    manifest_target = day_dir / f"{stem}.json"
     manifest = {
         "schema_version": 1,
         "provider": "prop_line",
