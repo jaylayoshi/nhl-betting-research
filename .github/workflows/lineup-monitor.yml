@@ -77,6 +77,12 @@ jobs:
         run: |
           python -m nhl_research.nhl_official_lineup_review_candidates --input data/processed/nhl_official_lineup_article_blocks.csv --output data/processed/nhl_official_lineup_review_candidates.csv --report data/processed/nhl_official_lineup_review_candidates_report.json
 
+      - name: Match official article review passages to exact roster player names (review only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.nhl_article_player_mentions --candidates data/processed/nhl_official_lineup_review_candidates.csv --roster data/processed/official_team_roster_players.csv --output data/processed/nhl_article_player_mention_candidates.csv --report data/processed/nhl_article_player_mention_report.json
+
       - name: Capture upcoming gamecenter observations
         env:
           PYTHONPATH: src
