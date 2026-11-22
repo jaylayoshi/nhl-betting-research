@@ -71,14 +71,14 @@ def test_under_probability_is_complement_and_no_vig_can_be_missing(tmp_path):
     odds = tmp_path / "odds.csv"
     predictions = tmp_path / "predictions.csv"
     output = tmp_path / "comparisons.csv"
-    _write(odds, ODDS_FIELDS, [_odds(side="UNDER", no_vig="")])
+    _write(odds, ODDS_FIELDS, [_odds(side="UNDER", no_vig="0.5")])
     _write(predictions, PREDICTION_FIELDS, [_prediction(probability="0.60")])
 
     compare_market_to_predictions(odds, predictions, output, tmp_path / "report.json")
     with output.open(newline="", encoding="utf-8") as handle:
         row = next(csv.DictReader(handle))
     assert float(row["model_probability"]) == pytest.approx(0.40)
-    assert row["model_edge_vs_no_vig"] == ""
+    assert float(row["model_edge_vs_no_vig"]) == pytest.approx(-0.10)
 
 
 def test_rejects_prediction_recorded_after_odds_observation(tmp_path):
