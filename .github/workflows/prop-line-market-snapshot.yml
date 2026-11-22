@@ -67,6 +67,12 @@ jobs:
         run: |
           python -m nhl_research.prop_line_market_archive audit --archive-dir archive/market/prop_line --report data/processed/prop_line_market_archive_integrity_report.json
 
+      - name: Analyze exact-identity market movement
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.prop_line_market_movement --archive-dir archive/market/prop_line --output data/processed/prop_line_market_movement.csv --report data/processed/prop_line_market_movement_report.json
+
       - name: Commit permanent PropLine market archive
         if: success()
         run: |
@@ -112,6 +118,8 @@ jobs:
             data/processed/prop_line_market_odds_audited.csv
             data/processed/prop_line_market_odds_audit_report.json
             data/processed/prop_line_market_archive_integrity_report.json
+            data/processed/prop_line_market_movement.csv
+            data/processed/prop_line_market_movement_report.json
             data/processed/prop_line_market_archive_commit_verification_report.json
           if-no-files-found: warn
           retention-days: 90
