@@ -47,6 +47,12 @@ jobs:
         run: |
           python -m nhl_research.cli schedule-ledger --date now --database data/database/nhl_monitor.sqlite3 --schedule-output data/processed/monitor_schedule.csv --schedule-report data/processed/monitor_schedule_report.json
 
+      - name: Capture official NHL current team rosters (identity only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.official_team_roster_capture --schedule data/processed/monitor_schedule.csv --output data/processed/official_team_roster_players.csv --report data/processed/official_team_roster_report.json
+
       - name: Capture official NHL.com projected lineups (EXPECTED only)
         env:
           PYTHONPATH: src
@@ -87,7 +93,7 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python -m nhl_research.projected_lineup_identity --candidates data/processed/nhl_projected_lineup_candidates.csv --roster-players data/processed/roster_spot_players.csv --output data/processed/nhl_projected_lineup_resolved.csv --report data/processed/nhl_projected_lineup_identity_report.json
+          python -m nhl_research.projected_lineup_identity --candidates data/processed/nhl_projected_lineup_candidates.csv --roster-players data/processed/official_team_roster_players.csv --output data/processed/nhl_projected_lineup_resolved.csv --report data/processed/nhl_projected_lineup_identity_report.json
 
       - name: Audit monitoring snapshots
         run: |
@@ -248,6 +254,8 @@ jobs:
           path: |
             data/processed/monitor_schedule.csv
             data/processed/monitor_schedule_report.json
+            data/processed/official_team_roster_players.csv
+            data/processed/official_team_roster_report.json
             data/processed/nhl_projected_lineup_candidates.csv
             data/processed/nhl_projected_lineup_report.json
             data/processed/nhl_projected_lineup_resolved.csv
