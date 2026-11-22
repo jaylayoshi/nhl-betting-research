@@ -22,6 +22,8 @@ REQUIRED_FIELDS = (
 )
 VALID_MARKETS = {"player_sog", "player_saves"}
 VALID_SIDES = {"OVER", "UNDER"}
+FRESH_QUOTE_MAX_AGE_SECONDS = 60 * 60
+STALE_QUOTE_AGE_SECONDS = 6 * 60 * 60
 
 
 def _parse_utc(value: str, field: str, row_number: int) -> datetime:
@@ -92,6 +94,24 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
                 raise ValueError(f"Row {row_number}: source_url must be a valid HTTPS URL.")
             observed_at = _parse_utc(row["observed_at_utc"], "observed_at_utc", row_number)
             event_start = _parse_utc(row["event_start_utc"], "event_start_utc", row_number)
+            captured_raw = (source_row.get("captured_at_utc") or "").strip()
+            if captured_raw:
+                captured_at = _parse_utc(captured_raw, "captured_at_utc", row_number)
+                if captured_at < observed_at:
+                    raise ValueError(f"Row {row_number}: captured_at_utc cannot precede observed_at_utc.")
+                age_seconds = (captured_at - observed_at).total_seconds()
+                freshness_tier = (
+                    "FRESH" if age_seconds <= FRESH_QUOTE_MAX_AGE_SECONDS
+                    else "AGED" if age_seconds <= STALE_QUOTE_AGE_SECONDS
+                    else "STALE"
+                )
+                row["captured_at_utc"] = captured_raw
+                row["quote_age_seconds"] = age_seconds
+                row["freshness_tier"] = freshness_tier
+            else:
+                row["captured_at_utc"] = ""
+                row["quote_age_seconds"] = ""
+                row["freshness_tier"] = "NOT_ASSESSED"
             if observed_at >= event_start:
                 raise ValueError(f"Row {row_number}: odds observation must precede event start.")
             if row["market_type"] not in VALID_MARKETS:
@@ -131,6 +151,7 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
 
     complete_pairs = 0
     incomplete_groups = 0
+    stale_complete_pairs = 0
     for sides in paired.values():
         if "OVER" in sides and "UNDER" in sides:
             over_p = sides["OVER"]["implied_probability"]
@@ -143,6 +164,8 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
             sides["OVER"]["market_overround"] = total - 1.0
             sides["UNDER"]["market_overround"] = total - 1.0
             complete_pairs += 1
+            if any(row["freshness_tier"] == "STALE" for row in sides.values()):
+                stale_complete_pairs += 1
         else:
             incomplete_groups += 1
             for row in sides.values():
@@ -152,6 +175,7 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
     output = Path(output_csv)
     output.parent.mkdir(parents=True, exist_ok=True)
     output_fields = list(REQUIRED_FIELDS) + [
+        "captured_at_utc", "quote_age_seconds", "freshness_tier",
         "decimal_odds", "implied_probability", "no_vig_probability", "market_overround",
     ]
     with output.open("w", newline="", encoding="utf-8") as handle:
@@ -170,6 +194,20 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
         "market_types": sorted({row["market_type"] for row in observations}),
         "first_observation_utc": min((row["observed_at_utc"] for row in observations), default=None),
         "last_observation_utc": max((row["observed_at_utc"] for row in observations), default=None),
+        "freshness_assessed_rows": sum(row["freshness_tier"] != "NOT_ASSESSED" for row in observations),
+        "fresh_quote_rows": sum(row["freshness_tier"] == "FRESH" for row in observations),
+        "aged_quote_rows": sum(row["freshness_tier"] == "AGED" for row in observations),
+        "stale_quote_rows": sum(row["freshness_tier"] == "STALE" for row in observations),
+        "complete_pairs_with_any_stale_side": stale_complete_pairs,
+        "freshness_thresholds_seconds": {
+            "fresh_max_age": FRESH_QUOTE_MAX_AGE_SECONDS,
+            "stale_min_age": STALE_QUOTE_AGE_SECONDS,
+        },
+        "freshness_status": (
+            "ASSESSED" if observations and all(row["freshness_tier"] != "NOT_ASSESSED" for row in observations)
+            else "PARTIAL" if any(row["freshness_tier"] != "NOT_ASSESSED" for row in observations)
+            else "NOT_AVAILABLE"
+        ),
         "status": "MARKET_DATA_AUDITED" if observations else "NO_MARKET_DATA",
         "betting_status": "NO_BET",
         "limitations": [
@@ -177,6 +215,8 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
             "Capture only sportsbook information visible through an account and method you are authorized to use; do not automate authenticated pages, bypass access controls, or evade rate limits.",
             "Record the actual observation time in UTC when the price was seen; never substitute workflow execution time or reconstruct historical prices.",
             "No-vig probabilities are normalized two-way prices and assume both sides refer to the same player, line, sportsbook, and observation timestamp.",
+            "When captured_at_utc is supplied, quote age is measured from provider observation time to capture time: FRESH is at most 1 hour, AGED is over 1 hour through 6 hours, and STALE is over 6 hours. Missing capture timestamps are NOT_ASSESSED.",
+            "A complete pair is flagged stale when either side is stale; stale observations are retained for research and are not silently deleted.",
             "Incomplete one-sided markets retain raw implied probability but have no no-vig probability.",
             "No model-versus-market comparison or expected-value calculation is performed until timestamp-aligned, eligible model predictions are available.",
             "Closing-line value requires a separately identified closing observation; it is not inferred from the latest available row.",
