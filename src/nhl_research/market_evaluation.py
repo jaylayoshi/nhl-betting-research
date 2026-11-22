@@ -96,6 +96,9 @@ def compare_market_to_predictions(
         "missing_prediction_rows": 0, "prediction_after_odds_rows": 0,
         "event_time_mismatch_rows": 0, "unsupported_market_or_line_rows": 0,
         "positive_expected_value_rows": 0, "rows_with_no_vig_comparison": 0,
+        "fresh_quote_rows_considered": 0, "aged_quote_rows_excluded": 0,
+        "stale_quote_rows_excluded": 0, "not_assessed_quote_rows_excluded": 0,
+        "missing_no_vig_market_rows_excluded": 0,
     }
     for row_number, odds in enumerate(odds_rows, start=2):
         freshness = (odds.get("freshness_tier") or "").strip().upper()
