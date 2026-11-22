@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 from nhl_research.walk_forward import build_walk_forward_validation
 from nhl_research.feature_ablation import build_feature_ablation
+from nhl_research.feature_group_ablation import build_feature_group_ablation
 
 
 def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp_path):
@@ -121,4 +122,19 @@ def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp
     assert ablation["same_actuals_and_cutoffs"] is True
     assert ablation["with_usage_feature_count"] > ablation["without_usage_feature_count"]
     assert all(item["status"] == "COMPARED" for item in ablation["targets"].values())
+
+    group_result = build_feature_group_ablation(
+        features_path, targets_path, tmp_path / "group_ablation",
+        tmp_path / "group_ablation_report.json", initial_train_fraction=0.50, folds=4,
+    )
+    group_report = json.loads((tmp_path / "group_ablation_report.json").read_text(encoding="utf-8"))
+    assert group_result["variants"] == 4
+    assert group_result["targets_compared"] == 6
+    assert group_report["same_fold_dates"] is True
+    assert group_report["same_out_of_fold_prediction_keys"] is True
+    assert group_report["same_actuals_and_cutoffs"] is True
+    assert group_report["feature_counts"]["none"] < group_report["feature_counts"]["toi_only"]
+    assert group_report["feature_counts"]["none"] < group_report["feature_counts"]["shots_per_60_only"]
+    assert group_report["feature_counts"]["all"] > group_report["feature_counts"]["toi_only"]
+    assert group_report["betting_status"] == "NO_BET"
     assert ablation["betting_status"] == "NO_BET"
