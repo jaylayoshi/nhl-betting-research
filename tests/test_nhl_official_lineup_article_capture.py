@@ -9,16 +9,18 @@ from nhl_research.nhl_official_lineup_article_capture import (
 
 
 class ArticleBlockCaptureTests(unittest.TestCase):
-    def test_extracts_visible_headings_paragraphs_and_list_items(self):
+    def test_extracts_article_blocks_and_excludes_site_chrome(self):
         html = """
         <nav><p>Navigation noise</p></nav>
         <h1>Status Report</h1>
         <h2>Carolina Hurricanes</h2>
         <p><a href="/player/123">Nikolaj Ehlers</a> will not play.</p>
         <ul><li>Another source sentence.</li></ul>
+        <aside><p>Sidebar promotion</p></aside>
+        <footer><p>Footer promotion</p></footer>
+        <script><p>Script noise</p></script>
         """
         self.assertEqual(extract_article_blocks(html), [
-            ("p", "Navigation noise"),
             ("h1", "Status Report"),
             ("h2", "Carolina Hurricanes"),
             ("p", "Nikolaj Ehlers will not play."),
@@ -29,7 +31,7 @@ class ArticleBlockCaptureTests(unittest.TestCase):
         class Response:
             url = "https://www.nhl.com/news/example"
             headers = {"Content-Type": "text/html"}
-            text = "<h1>Report</h1><h2>Team</h2><p>Player will not play.</p>"
+            text = "<nav><p>Navigation</p></nav><h1>Report</h1><h2>Team</h2><p>Player will not play.</p>"
             def raise_for_status(self): pass
 
         class Session:
