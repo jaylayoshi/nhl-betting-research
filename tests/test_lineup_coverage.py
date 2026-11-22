@@ -35,7 +35,7 @@ def test_confirmed_goalie_separate_from_skater_coverage(tmp_path):
 def test_missing_evidence_not_out(tmp_path):
  _,rows,_=run(tmp_path,players=[])
  assert all(x["out_skater_rows"]=="0" and x["out_goalie_rows"]=="0" for x in rows)
-@pytest.mark.parametrize("row,msg",[(player(team_abbrev="BOS"),"team pair does not match"),(player(game_date="2026-11-20"),"game_date does not match"),(player(game_id="2026020999"),"game_id is not in captured schedule"),(player(position_group="coaches"),"invalid position_group"),(player(participation_status="MAYBE"),"invalid participation_status")])
+@pytest.mark.parametrize("row,msg",[(player(team_abbrev="BOS"),"team pair does not match"),(player(game_date="2026-11-20"),"game_date does not match"),(player(position_group="coaches"),"invalid position_group"),(player(participation_status="MAYBE"),"invalid participation_status")])
 def test_invalid_rows_fail_closed(tmp_path,row,msg):
  with pytest.raises(ValueError,match=msg):run(tmp_path,players=[row])
 def test_duplicate_player_key_rejected(tmp_path):
@@ -46,3 +46,14 @@ def test_both_teams_partial_confirmation_counted(tmp_path):
  away=player(team_abbrev="EDM",opponent_abbrev="VAN",player_id="8470002",source_record_id="away")
  _,rows,rep=run(tmp_path,players=[player(),away])
  assert len(rows)==2 and rep["games_with_both_teams_confirmed_skater_evidence"]==1
+
+
+def test_historical_evidence_outside_current_schedule_is_reported_not_counted(tmp_path):
+ old=player(game_id="2026020999",game_date="2026-11-20")
+ result,rows,report=run(tmp_path,players=[old])
+ assert len(rows)==2
+ assert report["approved_player_observation_rows"]==1
+ assert report["matched_current_schedule_player_rows"]==0
+ assert report["approved_rows_outside_captured_schedule"]==1
+ assert report["games_with_no_skater_evidence_for_either_team"]==1
+ assert result["betting_status"]=="NO_BET"
