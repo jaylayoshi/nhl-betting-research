@@ -39,6 +39,7 @@ def build_walk_forward_validation(
     report_json: str | Path,
     initial_train_fraction: float = 0.50,
     folds: int = 5,
+    include_usage_features: bool = True,
 ) -> dict[str, Any]:
     """Run expanding-window validation over consecutive future date blocks."""
     if not 0.30 <= initial_train_fraction < 0.80:
@@ -84,6 +85,13 @@ def build_walk_forward_validation(
         raise ValueError("At least one walk-forward test fold would be empty.")
 
     feature_columns = _feature_columns(feature_headers)
+    if not include_usage_features:
+        feature_columns = [
+            name for name in feature_columns
+            if "_toi_seconds_" not in name and "_shots_per_60_" not in name
+        ]
+        if not feature_columns:
+            raise ValueError("No eligible features remain after excluding TOI and shots-per-60 features.")
     if any(name.startswith(("target_", "label_")) for name in feature_columns):
         raise ValueError("A target/outcome column was incorrectly selected as a model feature.")
 
@@ -238,6 +246,8 @@ def build_walk_forward_validation(
         ],
         "same_date_games_stay_in_same_partition": True,
         "feature_columns": feature_columns,
+        "usage_features_included": include_usage_features,
+        "excluded_usage_feature_patterns": [] if include_usage_features else ["_toi_seconds_", "_shots_per_60_"],
         "model": "median imputation + standardization + L2-regularized logistic regression, refit each fold",
         "benchmark": "fold-specific constant prevalence from that fold's training data",
         "minimums": {
@@ -280,10 +290,11 @@ def main() -> int:
     parser.add_argument("--report", default="data/processed/walk_forward_report.json")
     parser.add_argument("--initial-train-fraction", type=float, default=0.50)
     parser.add_argument("--folds", type=int, default=5)
+    parser.add_argument("--exclude-usage-features", action="store_true", help="Exclude lagged TOI and shots-per-60 features for controlled ablation.")
     args = parser.parse_args()
     result = build_walk_forward_validation(
         args.features, args.targets, args.predictions, args.report,
-        args.initial_train_fraction, args.folds,
+        args.initial_train_fraction, args.folds, not args.exclude_usage_features,
     )
     print("Walk-forward validation complete.")
     for key, value in result.items():
