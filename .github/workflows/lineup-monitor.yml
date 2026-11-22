@@ -63,7 +63,7 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python -m nhl_research.roster_spot_capture --schedule data/processed/monitor_schedule.csv --database data/database/nhl_monitor.sqlite3 --output data/processed/roster_spot_capture.csv --players-output data/processed/roster_spot_players.csv --report data/processed/roster_spot_capture_report.json --window-hours 12 --max-games 20
+          python -m nhl_research.roster_spot_capture --schedule data/processed/monitor_schedule.csv --database data/database/nhl_monitor.sqlite3 --output data/processed/roster_spot_capture.csv --players-output data/processed/roster_spot_players.csv --report data/processed/roster_spot_capture_report.json --window-hours 48 --max-games 40
 
       - name: Resolve projected lineup player identities (exact NHL roster match only)
         env:
