@@ -3,6 +3,7 @@ import json
 from datetime import date, timedelta
 
 from nhl_research.walk_forward import build_walk_forward_validation
+from nhl_research.feature_ablation import build_feature_ablation
 
 
 def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp_path):
@@ -16,6 +17,7 @@ def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp
         "position_group", "team_abbrev", "opponent_abbrev", "venue",
         "prior_games_available", "opponent_prior_games_available", "venue_prior_games_available",
         "overall_shots_on_goal_last5_avg", "overall_saves_last5_avg",
+        "overall_toi_seconds_last5_avg", "overall_shots_per_60_last5_avg",
         "target_shots_on_goal", "target_saves",
     ]
     target_fields = [
@@ -38,7 +40,9 @@ def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp
                 "venue": "home", "prior_games_available": str(day),
                 "opponent_prior_games_available": str(day // 2), "venue_prior_games_available": str(day // 2),
                 "overall_shots_on_goal_last5_avg": str((index + day % 3) / 2),
-                "overall_saves_last5_avg": "", "target_shots_on_goal": str(shots), "target_saves": "",
+                "overall_saves_last5_avg": "", "overall_toi_seconds_last5_avg": str(900 + index * 30),
+                "overall_shots_per_60_last5_avg": str(1.5 + index / 10),
+                "target_shots_on_goal": str(shots), "target_saves": "",
             })
             targets.append({
                 "game_id": key, "game_date": game_date, "season": "20242025",
@@ -59,6 +63,7 @@ def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp
                 "venue": "away", "prior_games_available": str(day),
                 "opponent_prior_games_available": str(day // 2), "venue_prior_games_available": str(day // 2),
                 "overall_shots_on_goal_last5_avg": "", "overall_saves_last5_avg": str(20 + ((index + day) % 8)),
+                "overall_toi_seconds_last5_avg": "", "overall_shots_per_60_last5_avg": "",
                 "target_shots_on_goal": "", "target_saves": str(saves),
             })
             targets.append({
@@ -104,3 +109,16 @@ def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp
     assert all(0 <= float(row["model_probability"]) <= 1 for row in predictions)
     assert all(row["game_date"] >= row["training_cutoff_exclusive"] for row in predictions)
     assert len({(row["target_label"], row["game_id"], row["player_id"]) for row in predictions}) == len(predictions)
+
+    ablation_result = build_feature_ablation(
+        features_path, targets_path, tmp_path / "ablation",
+        tmp_path / "ablation_report.json", initial_train_fraction=0.50, folds=4,
+    )
+    ablation = json.loads((tmp_path / "ablation_report.json").read_text(encoding="utf-8"))
+    assert ablation_result["targets_compared"] == 6
+    assert ablation["same_fold_dates"] is True
+    assert ablation["same_out_of_fold_prediction_keys"] is True
+    assert ablation["same_actuals_and_cutoffs"] is True
+    assert ablation["with_usage_feature_count"] > ablation["without_usage_feature_count"]
+    assert all(item["status"] == "COMPARED" for item in ablation["targets"].values())
+    assert ablation["betting_status"] == "NO_BET"
