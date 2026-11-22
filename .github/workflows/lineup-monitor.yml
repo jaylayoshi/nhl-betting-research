@@ -53,6 +53,12 @@ jobs:
         run: |
           python -m nhl_research.nhl_projected_lineup_capture --schedule data/processed/monitor_schedule.csv --output data/processed/nhl_projected_lineup_candidates.csv --report data/processed/nhl_projected_lineup_report.json
 
+      - name: Discover official NHL.com lineup and availability news (staging only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.nhl_official_lineup_news --output data/processed/nhl_official_lineup_news.csv --report data/processed/nhl_official_lineup_news_report.json
+
       - name: Capture upcoming gamecenter observations
         env:
           PYTHONPATH: src
@@ -234,6 +240,8 @@ jobs:
             data/processed/nhl_projected_lineup_report.json
             data/processed/nhl_projected_lineup_resolved.csv
             data/processed/nhl_projected_lineup_identity_report.json
+            data/processed/nhl_official_lineup_news.csv
+            data/processed/nhl_official_lineup_news_report.json
             data/processed/monitor_capture.csv
             data/processed/monitor_capture_report.json
             data/processed/roster_spot_capture.csv
