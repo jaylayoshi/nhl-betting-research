@@ -48,8 +48,8 @@ def archive_snapshot(
     if not csv_path.is_file() or not report_path.is_file():
         raise FileNotFoundError("Both observations CSV and collector report are required.")
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    if not isinstance(report, dict) or report.get("status") != "QUOTES_COLLECTED":
-        raise ValueError("Collector report must have status QUOTES_COLLECTED.")
+    if not isinstance(report, dict) or report.get("status") not in {"QUOTES_COLLECTED", "NO_ELIGIBLE_QUOTES"}:
+        raise ValueError("Collector report must represent a completed quote capture.")
     if report.get("betting_status") != "NO_BET":
         raise ValueError("Collector report must preserve betting_status=NO_BET.")
     captured = _utc(report.get("captured_at_utc"), "captured_at_utc")
@@ -91,6 +91,7 @@ def archive_snapshot(
         "events_received": report.get("events_received"),
         "events_reconciled": report.get("events_reconciled"),
         "conventional_books_seen": report.get("conventional_books_seen", []),
+        "collector_status": report.get("status"),
         "status": "ARCHIVED",
         "betting_status": "NO_BET",
     }
