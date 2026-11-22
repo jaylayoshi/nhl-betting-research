@@ -26,11 +26,15 @@ def audit_lineup_coverage(schedule_csv, approved_players_csv, output_csv, report
         if r["game_id"] in games: raise ValueError(f"Schedule row {n}: duplicate game_id.")
         if r["home_team_abbrev"].upper()==r["away_team_abbrev"].upper(): raise ValueError(f"Schedule row {n}: home and away teams must differ.")
         games[r["game_id"]]=r
-    seen=set(); agg={}
+    seen=set(); agg={}; unmatched_schedule_rows=0
     for n,r in enumerate(players,2):
         if not all(r.values()): raise ValueError(f"Approved player row {n}: required fields must be populated.")
         g=games.get(r["game_id"])
-        if g is None: raise ValueError(f"Approved player row {n}: game_id is not in captured schedule.")
+        if g is None:
+            # Historical approved evidence is retained in the source ledger. It is
+            # outside this capture's schedule window, not a current lineup row.
+            unmatched_schedule_rows+=1
+            continue
         if r["game_date"]!=g["game_date"]: raise ValueError(f"Approved player row {n}: game_date does not match schedule.")
         home,away=g["home_team_abbrev"].upper(),g["away_team_abbrev"].upper()
         team,opp=r["team_abbrev"].upper(),r["opponent_abbrev"].upper()
@@ -67,6 +71,8 @@ def audit_lineup_coverage(schedule_csv, approved_players_csv, output_csv, report
     bygame={}
     for r in output: bygame.setdefault(r["game_id"],[]).append(r)
     report={"scheduled_games":len(games),"team_game_rows":len(output),"approved_player_observation_rows":len(players),
+      "matched_current_schedule_player_rows":len(players)-unmatched_schedule_rows,
+      "approved_rows_outside_captured_schedule":unmatched_schedule_rows,
       "games_with_any_confirmed_skater_evidence":sum(any(x["skater_lineup_coverage_status"]=="CONFIRMED_PARTIAL" for x in rs) for rs in bygame.values()),
       "games_with_both_teams_confirmed_skater_evidence":sum(len(rs)==2 and all(x["skater_lineup_coverage_status"]=="CONFIRMED_PARTIAL" for x in rs) for rs in bygame.values()),
       "games_with_no_skater_evidence_for_either_team":sum(all(x["skater_lineup_coverage_status"]=="NO_PLAYER_EVIDENCE" for x in rs) for rs in bygame.values()),
