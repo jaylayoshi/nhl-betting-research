@@ -72,9 +72,16 @@ def build_article_player_mention_review_worksheet(
         if row["identity_match_status"] == "AMBIGUOUS_CURRENT_ROSTER_MATCH" and not row["matched_player_id"]:
             raise ValueError(f"Player mention row {number}: ambiguous identity must retain its candidate ID")
 
-        key = (row["source_record_id"], row["matched_player_id"], row["matched_player_name"])
+        # One article block can contain multiple distinct candidate passages or
+        # trigger categories mentioning the same player. Preserve those rows.
+        # Reject only byte-for-byte equivalent source/player candidate records.
+        key = (
+            row["source_record_id"], row["matched_player_id"],
+            row["matched_player_name"], row["candidate_category"],
+            row["trigger_phrase"], row["source_text"],
+        )
         if key in seen:
-            raise ValueError(f"Player mention row {number}: duplicate source/player mention")
+            raise ValueError(f"Player mention row {number}: duplicate candidate record")
         seen.add(key)
         output.append({
             "review_priority": str(PRIORITY.get(row["candidate_category"], 99)),
