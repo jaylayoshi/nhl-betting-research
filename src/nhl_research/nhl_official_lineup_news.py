@@ -19,10 +19,12 @@ import requests
 
 INDEX_URL = "https://www.nhl.com/news/"
 KEYWORDS = re.compile(
-    r"lineup|starting goalie|goalie|projected|status report|scratched|scratch|"
-    r"injur|will miss|out for|available|return to lineup|game.?time decision",
+    r"projected lineups?|starting goalies?|nhl status report|status report:|"
+    r"injury status|\\bout\\b|\\bto miss\\b|\\bwill miss\\b|return to lineup",
     re.IGNORECASE,
 )
+EXCLUDED_TITLE_TERMS = re.compile(r"fantasy|podcast|rankings|\\bstats\\b|rory mcilroy", re.IGNORECASE)
+
 FIELDS = (
     "captured_at_utc", "published_date_text", "article_title", "article_url",
     "source_publisher", "source_type", "discovery_reason", "source_record_id",
@@ -66,7 +68,7 @@ def discover_articles(html_text: str, captured_at_utc: str, *, index_url: str = 
     output = []
     seen = set()
     for href, title in parser.links:
-        if not title or not KEYWORDS.search(title):
+        if not title or not KEYWORDS.search(title) or EXCLUDED_TITLE_TERMS.search(title):
             continue
         url = urljoin(index_url, href)
         if not _official_nhl_url(url):
