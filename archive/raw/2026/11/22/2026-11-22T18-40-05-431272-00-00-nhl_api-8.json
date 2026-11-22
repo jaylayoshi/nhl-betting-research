@@ -1,0 +1,70 @@
+{
+  "event_id": "2026020380",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CGY",
+      "commonName": {
+        "default": "Flames"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+      "id": 20,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "placeName": {
+        "default": "Calgary"
+      },
+      "placeNameWithPreposition": {
+        "default": "Calgary",
+        "fr": "de Calgary"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-23",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "OTT",
+      "commonName": {
+        "default": "Senators",
+        "fr": "Sénateurs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+      "id": 9,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+      "placeName": {
+        "default": "Ottawa"
+      },
+      "placeNameWithPreposition": {
+        "default": "Ottawa",
+        "fr": "d'Ottawa"
+      }
+    },
+    "id": 2026020380,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-24T00:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 549,
+        "market": "N",
+        "network": "SN+",
+        "sequenceNumber": 117
+      }
+    ],
+    "venue": {
+      "default": "Canadian Tire Centre"
+    },
+    "venueLocation": {
+      "default": "Ottawa"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "f4e8de6a6970b5ee6271a9c8860073728a78be4ab41209d1d827b1f73d1a1e28",
+  "retrieved_at": "2026-11-22T18:40:05.431272+00:00",
+  "snapshot_id": 8,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020380/boxscore",
+  "validation_status": "VALID"
+}
