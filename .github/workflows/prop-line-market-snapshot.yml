@@ -45,7 +45,13 @@ jobs:
         run: |
           python -m nhl_research.prop_line_collector --schedule data/processed/upcoming_schedule.csv --output data/processed/prop_line_market_observations.csv --report data/processed/prop_line_collector_report.json
 
-      - name: Upload isolated market snapshot for review
+      - name: Audit normalized sportsbook observations
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.market_odds --input data/processed/prop_line_market_observations.csv --output data/processed/prop_line_market_odds_audited.csv --report data/processed/prop_line_market_odds_audit_report.json
+
+      - name: Upload isolated market snapshot and audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -55,5 +61,7 @@ jobs:
             data/processed/upcoming_schedule_report.json
             data/processed/prop_line_market_observations.csv
             data/processed/prop_line_collector_report.json
+            data/processed/prop_line_market_odds_audited.csv
+            data/processed/prop_line_market_odds_audit_report.json
           if-no-files-found: warn
           retention-days: 30
