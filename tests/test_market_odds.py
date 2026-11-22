@@ -142,3 +142,58 @@ def test_rejects_missing_source_record_id(tmp_path):
 
     with pytest.raises(ValueError, match="all required market fields must be populated"):
         audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
+
+
+
+def test_quote_freshness_is_measured_from_source_observation_to_capture(tmp_path):
+    source = tmp_path / "market_odds.csv"
+    output = tmp_path / "audited.csv"
+    report_path = tmp_path / "report.json"
+    fresh = _row("OVER", -110, "fresh")
+    fresh["captured_at_utc"] = "2026-11-20T18:30:00Z"
+    aged = _row("UNDER", -110, "aged")
+    aged["captured_at_utc"] = "2026-11-20T20:00:00Z"
+    stale = _row("OVER", -110, "stale")
+    stale["observed_at_utc"] = "2026-11-20T16:00:00Z"
+    stale["captured_at_utc"] = "2026-11-20T23:00:01Z"
+    _write_rows(source, [fresh, aged, stale])
+
+    result = audit_market_odds(source, output, report_path)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    with output.open("r", newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+
+    assert [row["freshness_tier"] for row in rows] == ["FRESH", "AGED", "STALE"]
+    assert report["freshness_assessed_rows"] == 3
+    assert report["fresh_quote_rows"] == 1
+    assert report["aged_quote_rows"] == 1
+    assert report["stale_quote_rows"] == 1
+    assert report["freshness_status"] == "ASSESSED"
+    assert result["betting_status"] == "NO_BET"
+
+
+def test_complete_pair_is_flagged_when_either_side_is_stale(tmp_path):
+    source = tmp_path / "market_odds.csv"
+    output = tmp_path / "audited.csv"
+    report_path = tmp_path / "report.json"
+    over = _row("OVER", -110, "over")
+    under = _row("UNDER", -110, "under")
+    over["captured_at_utc"] = "2026-11-20T18:30:00Z"
+    under["captured_at_utc"] = "2026-11-20T23:00:01Z"
+    _write_rows(source, [over, under])
+
+    result = audit_market_odds(source, output, report_path)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+
+    assert result["complete_two_way_market_pairs"] == 1
+    assert report["complete_pairs_with_any_stale_side"] == 1
+
+
+def test_rejects_capture_timestamp_before_source_observation(tmp_path):
+    source = tmp_path / "market_odds.csv"
+    row = _row("OVER", -110, "over")
+    row["captured_at_utc"] = "2026-11-20T17:59:59Z"
+    _write_rows(source, [row])
+
+    with pytest.raises(ValueError, match="captured_at_utc cannot precede"):
+        audit_market_odds(source, tmp_path / "out.csv", tmp_path / "report.json")
