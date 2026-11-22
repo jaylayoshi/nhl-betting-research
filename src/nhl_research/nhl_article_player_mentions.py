@@ -16,7 +16,7 @@ from pathlib import Path
 OUTPUT_FIELDS = (
     "captured_at_utc", "article_url", "article_title", "section_heading",
     "source_block_index", "source_record_id", "candidate_category",
-    "trigger_phrase", "source_text", "matched_player_name", "matched_player_id",
+    "trigger_phrase", "source_text", "matched_context", "matched_player_name", "matched_player_id",
     "matched_team_abbrev", "matched_position_code", "identity_match_status",
     "review_status", "game_identity_status", "participation_status",
 )
@@ -33,6 +33,22 @@ def _read(path: str | Path, required: set[str]) -> list[dict[str, str]]:
 
 def _key(value: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+
+
+def _trigger_sentence(body: str, trigger_phrase: str) -> str:
+    """Return only the sentence containing the exact phrase-trigger cue."""
+    if not trigger_phrase:
+        raise ValueError("Candidate has a blank trigger phrase.")
+    match = re.search(re.escape(trigger_phrase), body, flags=re.IGNORECASE)
+    if match is None:
+        raise ValueError("Candidate trigger phrase is absent from source text.")
+    boundaries = [0]
+    boundaries.extend(m.end() for m in re.finditer(r"[.!?]+(?:[\"”’)]*)\s+", body))
+    boundaries.append(len(body))
+    for start, end in zip(boundaries, boundaries[1:]):
+        if start <= match.start() < end:
+            return body[start:end].strip()
+    raise ValueError("Unable to isolate trigger sentence.")
 
 
 def build_article_player_mentions(candidates_csv: str | Path, roster_csv: str | Path,
@@ -60,14 +76,15 @@ def build_article_player_mentions(candidates_csv: str | Path, roster_csv: str | 
     matched_blocks: set[str] = set()
     for candidate in candidates:
         body = candidate["source_text"]
-        body_key = _key(body)
+        context = _trigger_sentence(body, candidate["trigger_phrase"])
+        context_key = _key(context)
         seen_names: set[str] = set()
         for name_key, identities in by_name.items():
             if name_key in seen_names:
                 continue
             # Match full names only; punctuation/diacritics remain significant.
-            pattern = r"(?<![\\w])" + re.escape(name_key) + r"(?![\\w])"
-            if not re.search(pattern, body_key, flags=re.UNICODE):
+            pattern = r"(?<!\w)" + re.escape(name_key) + r"(?!\w)
+            if not re.search(pattern, context_key, flags=re.UNICODE):
                 continue
             seen_names.add(name_key)
             matches = list(identities.values())
@@ -78,6 +95,7 @@ def build_article_player_mentions(candidates_csv: str | Path, roster_csv: str | 
                         "captured_at_utc", "article_url", "article_title", "section_heading",
                         "source_block_index", "source_record_id", "candidate_category",
                         "trigger_phrase", "source_text")},
+                    "matched_context": context,
                     "matched_player_name": match["player_name"],
                     "matched_player_id": match["player_id"],
                     "matched_team_abbrev": match["team_abbrev"],
@@ -105,13 +123,15 @@ def build_article_player_mentions(candidates_csv: str | Path, roster_csv: str | 
         "exact_identity_match_rows": exact,
         "ambiguous_identity_match_rows": ambiguous,
         "all_rows_unreviewed": True,
+        "match_scope": "TRIGGER_SENTENCE_ONLY",
         "game_ids_assigned": 0,
         "participation_claims_created": 0,
         "evidence_ledger_modified": False,
         "betting_status": "NO_BET",
         "status": "PLAYER_MENTION_CANDIDATES_BUILT" if output else "NO_PLAYER_MENTION_CANDIDATES",
         "limitations": [
-            "Exact current-roster name matches identify possible mentions only; they do not establish that the passage refers to that player in the scheduled game.",
+            "Exact current-roster name matching is restricted to the sentence containing the candidate trigger phrase.",
+            "Exact name matches identify possible mentions only; they do not establish that the passage refers to that player in the scheduled game.",
             "Names shared by multiple current-roster identities are emitted as ambiguous matches.",
             "No fuzzy, partial, nickname, game, team-from-article, injury, scratch, availability, participation, or goalie-start inference is performed.",
             "Every row remains UNREVIEWED and NOT_ESTABLISHED; no permanent evidence ledger is changed.",
