@@ -70,7 +70,7 @@ def _validate_roster_payload(payload: Any, team: str) -> list[dict[str, str]]:
             position = str(player.get("positionCode") or fallback_position).strip().upper()
             if not isinstance(player_id, int) or player_id <= 0 or not name:
                 raise ValueError("ROSTER_PLAYER_ID_OR_NAME_INVALID")
-            if position not in {"F", "D", "G"}:
+            if position not in {"C", "L", "R", "F", "D", "G"}:
                 raise ValueError("ROSTER_PLAYER_POSITION_INVALID")
             output.append({
                 "team_abbrev": team,
