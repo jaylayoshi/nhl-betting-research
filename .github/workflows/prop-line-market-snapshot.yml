@@ -2,8 +2,9 @@ name: PropLine NHL market snapshot
 
 on:
   schedule:
-    # Run after the daily NHL feature/model pipeline has had time to finish.
-    - cron: "17 13 * * *"
+    # Capture one bulk NHL odds snapshot each hour for line-movement research.
+    # 24 requests/day is comfortably below the documented 1,000/day free quota.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
