@@ -180,7 +180,7 @@ def capture_projected_lineups(
         if len(matches) == 1:
             matched_games[pair] = matches[0]
         else:
-            unmatched_pairs.append("/".join(pair))
+            unmatched_pairs.append("/".join(sorted(pair)))
 
     output: list[dict[str, Any]] = []
     seen: set[tuple[str, str, str]] = set()
