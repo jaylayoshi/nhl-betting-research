@@ -45,6 +45,8 @@ jobs:
         run: python -m nhl_research.walk_forward --features data/processed/pregame_features.csv --targets data/processed/prediction_targets.csv --predictions data/processed/walk_forward_predictions.csv --report data/processed/walk_forward_report.json --initial-train-fraction 0.50 --folds 5
       - name: Run paired TOI and shots-per-60 feature ablation
         run: python -m nhl_research.feature_ablation --features data/processed/pregame_features.csv --targets data/processed/prediction_targets.csv --output-dir data/processed/feature_ablation --report data/processed/feature_ablation_report.json --initial-train-fraction 0.50 --folds 5
+      - name: Run four-way TOI and shots-per-60 feature-group ablation
+        run: python -m nhl_research.feature_group_ablation --features data/processed/pregame_features.csv --targets data/processed/prediction_targets.csv --output-dir data/processed/feature_group_ablation --report data/processed/feature_group_ablation_report.json --initial-train-fraction 0.50 --folds 5
       - name: Evaluate forward-only probability calibration
         run: python -m nhl_research.probability_calibration --predictions data/processed/walk_forward_predictions.csv --calibrated-predictions data/processed/calibrated_predictions.csv --report data/processed/calibration_report.json
       - name: Audit sportsbook market odds snapshots
@@ -75,6 +77,9 @@ jobs:
             data/processed/feature_ablation/*.csv
             data/processed/feature_ablation/*.json
             data/processed/feature_ablation_report.json
+            data/processed/feature_group_ablation/*.csv
+            data/processed/feature_group_ablation/*.json
+            data/processed/feature_group_ablation_report.json
             data/processed/calibrated_predictions.csv
             data/processed/calibration_report.json
             data/processed/market_odds_audited.csv
