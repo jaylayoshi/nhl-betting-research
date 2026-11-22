@@ -4,7 +4,7 @@ import json
 from nhl_research.nhl_projected_lineup_capture import capture_projected_lineups
 
 
-def _schedule(path, *, start="2026-11-21T20:00:00Z", state="FUT"):
+def _schedule(path, *, start="2026-11-21T20:00:00Z", state="FUT", away="EDM"):
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=[
             "event_start_utc", "game_date", "game_id", "game_state",
@@ -14,7 +14,7 @@ def _schedule(path, *, start="2026-11-21T20:00:00Z", state="FUT"):
         writer.writerow({
             "event_start_utc": start, "game_date": "2026-11-21",
             "game_id": "2026020001", "game_state": state, "schedule_state": "OK",
-            "home_team_abbrev": "CAR", "away_team_abbrev": "EDM",
+            "home_team_abbrev": "CAR", "away_team_abbrev": away,
         })
 
 
@@ -89,8 +89,8 @@ def test_capture_does_not_match_a_started_game(tmp_path):
 def test_unmatched_team_pair_is_reported_without_name_only_game_match(tmp_path):
     schedule = tmp_path / "schedule.csv"
     output = tmp_path / "candidates.csv"
-    _schedule(schedule)
-    html = HTML.replace("HURRICANES (16-3-3)", "PANTHERS (16-3-3)")
+    _schedule(schedule, away="FLA")
+    html = HTML
     report = capture_projected_lineups(
         schedule, output, tmp_path / "report.json", html_text=html,
         captured_at_utc="2026-11-21T19:00:00Z",
