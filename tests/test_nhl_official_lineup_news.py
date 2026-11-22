@@ -11,7 +11,7 @@ class OfficialLineupNewsTests(unittest.TestCase):
         <a href="/news/status-report-player-out">NHL Status Report: Player out</a>
         <a href="/news/fantasy-podcast">NHL Fantasy podcast available now</a>
         <a href="/news/goalie-rankings">Fantasy hockey top 25 goalie rankings</a>
-        <a href="/news/celebrity">Rory McIlroy reads starting lineup in locker room</a>
+        <a href="/news/celebrity">Celebrity guest feature reads starting lineup in locker room</a>
         <a href="/news/edge-stats">NHL EDGE stats: outlook with goalie injured</a>
         """
         rows = discover_articles(html, "2026-11-22T01:00:00Z")
