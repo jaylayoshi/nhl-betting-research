@@ -43,6 +43,49 @@ def _window_features(history: list[dict[str, Any]], stats: tuple[str, ...], pref
                 sum(value >= threshold for value in values) / count
                 if count and threshold is not None else None
             )
+
+        # SOG volume is strongly affected by ice time. Add usage and rate
+        # features using only prior games with valid positive TOI. The weighted
+        # rate is total prior shots divided by total prior minutes, avoiding
+        # equal weighting of short and long appearances.
+        if "shots_on_goal" in stats:
+            toi_rows = [
+                row for row in selected
+                if row["stats"].get("toi_seconds") is not None
+                and row["stats"]["toi_seconds"] > 0
+            ]
+            toi_values = [float(row["stats"]["toi_seconds"]) for row in toi_rows]
+            result[f"{prefix}_toi_seconds_last{window}_games"] = len(toi_values)
+            result[f"{prefix}_toi_seconds_last{window}_avg"] = (
+                sum(toi_values) / len(toi_values) if toi_values else None
+            )
+            result[f"{prefix}_toi_seconds_last{window}_stddev"] = (
+                math.sqrt(sum((value - (sum(toi_values) / len(toi_values))) ** 2
+                              for value in toi_values) / len(toi_values))
+                if toi_values else None
+            )
+            rate_pairs = [
+                (row["stats"].get("shots_on_goal"), row["stats"].get("toi_seconds"))
+                for row in selected
+                if row["stats"].get("shots_on_goal") is not None
+                and row["stats"].get("toi_seconds") is not None
+                and row["stats"]["toi_seconds"] > 0
+            ]
+            rates = [shots * 3600.0 / toi for shots, toi in rate_pairs]
+            result[f"{prefix}_shots_per_60_last{window}_games"] = len(rates)
+            result[f"{prefix}_shots_per_60_last{window}_avg"] = (
+                sum(rates) / len(rates) if rates else None
+            )
+            result[f"{prefix}_shots_per_60_last{window}_stddev"] = (
+                math.sqrt(sum((value - (sum(rates) / len(rates))) ** 2
+                              for value in rates) / len(rates))
+                if rates else None
+            )
+            total_toi = sum(toi for _, toi in rate_pairs)
+            result[f"{prefix}_shots_per_60_last{window}_weighted_avg"] = (
+                sum(shots for shots, _ in rate_pairs) * 3600.0 / total_toi
+                if total_toi else None
+            )
     return result
 
 
