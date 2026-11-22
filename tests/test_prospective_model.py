@@ -115,7 +115,7 @@ def test_fits_date_scoped_models_and_generates_three_timestamped_sog_predictions
     assert date_report["training_last_date"] < "2026-11-20"
     assert all(date_report["targets"][label]["training_rows"] == 120 for label in LABELS)
     assert report["betting_status"] == "NO_BET"
-    assert manifest["feature_count"] == 363
+    assert manifest["feature_count"] == 426
     assert len(manifest["models"]) == 3
     for item in manifest["models"]:
         model = joblib.load(model_dir / item["model_file"])
