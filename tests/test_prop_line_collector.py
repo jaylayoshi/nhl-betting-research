@@ -104,8 +104,8 @@ def test_excludes_threshold_style_outcomes_without_numeric_line():
 
 def test_excludes_quote_without_provider_timestamp_instead_of_using_capture_time():
     payload = _payload()
-    outcome = payload[0]["bookmakers"][0]["markets"][0]["outcomes"][0]
-    outcome.pop("book_updated_at")
+    for outcome in payload[0]["bookmakers"][0]["markets"][0]["outcomes"]:
+        outcome.pop("book_updated_at")
     payload[0]["bookmakers"][0]["markets"][0].pop("last_update")
 
     rows, report = collect_observations(
