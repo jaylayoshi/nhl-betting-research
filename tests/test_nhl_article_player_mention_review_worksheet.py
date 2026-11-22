@@ -11,7 +11,7 @@ from nhl_research.nhl_article_player_mention_review_worksheet import (
 FIELDS = [
     "captured_at_utc", "article_url", "article_title", "section_heading",
     "source_block_index", "source_record_id", "candidate_category",
-    "trigger_phrase", "source_text", "matched_player_name", "matched_player_id",
+    "trigger_phrase", "source_text", "matched_context", "matched_player_name", "matched_player_id",
     "matched_team_abbrev", "matched_position_code", "identity_match_status",
     "review_status", "game_identity_status", "participation_status",
 ]
@@ -28,6 +28,7 @@ def _row(**updates):
         "candidate_category": "INJURY_OR_UNAVAILABLE_TEXT",
         "trigger_phrase": "Injured:",
         "source_text": "Example Player (upper body) is out.",
+        "matched_context": "Example Player (upper body) is out.",
         "matched_player_name": "Example Player",
         "matched_player_id": "8480001",
         "matched_team_abbrev": "BOS",
@@ -59,6 +60,7 @@ def test_builds_review_rows_without_assigning_games_or_participation(tmp_path):
     report, rows, saved_report = _run(tmp_path, [_row()])
     assert report["worksheet_rows"] == 1
     assert rows[0]["matched_player_name"] == "Example Player"
+    assert rows[0]["matched_context"] == "Example Player (upper body) is out."
     assert rows[0]["game_id"] == ""
     assert rows[0]["game_identity_status"] == "NOT_ESTABLISHED"
     assert rows[0]["participation_status"] == "NOT_ESTABLISHED"
