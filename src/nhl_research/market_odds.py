@@ -173,7 +173,7 @@ def audit_market_odds(input_csv: str | Path, output_csv: str | Path, report_json
         "status": "MARKET_DATA_AUDITED" if observations else "NO_MARKET_DATA",
         "betting_status": "NO_BET",
         "limitations": [
-            "This tool validates manually supplied odds observations; it does not collect odds or establish permission to use a provider.",
+            "This tool validates normalized timestamped odds observations; collection and provider authorization are handled separately.",
             "Capture only sportsbook information visible through an account and method you are authorized to use; do not automate authenticated pages, bypass access controls, or evade rate limits.",
             "Record the actual observation time in UTC when the price was seen; never substitute workflow execution time or reconstruct historical prices.",
             "No-vig probabilities are normalized two-way prices and assume both sides refer to the same player, line, sportsbook, and observation timestamp.",
