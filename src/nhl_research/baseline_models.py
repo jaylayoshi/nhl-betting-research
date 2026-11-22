@@ -44,7 +44,7 @@ def _read_csv(path: str | Path) -> tuple[list[str], list[dict[str, str]]]:
 
 
 def _feature_columns(headers: list[str]) -> list[str]:
-    suffixes = ("_games", "_avg", "_stddev", "_hit_rate")
+    suffixes = ("_games", "_avg", "_stddev", "_hit_rate", "_weighted_avg")
     columns = [
         name for name in headers
         if name in {"prior_games_available", "opponent_prior_games_available", "venue_prior_games_available"}
