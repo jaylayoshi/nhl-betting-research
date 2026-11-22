@@ -148,4 +148,4 @@ def test_sog_per_60_and_toi_features_use_only_prior_valid_minutes(tmp_path):
     assert float(target["overall_shots_per_60_last5_weighted_avg"]) == 8.0
     # The target game's 4 shots and 30 minutes must not enter its own features.
     assert float(target["overall_shots_on_goal_last5_avg"]) == 2.0
-\n
+
