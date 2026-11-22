@@ -126,10 +126,15 @@ def build_game_day_review_queue(
 
     evidence_by_team: dict[tuple[str, str], list[dict[str, str]]] = {}
     seen_players: set[tuple[str, str]] = set()
+    evidence_rows_outside_captured_schedule = 0
     for number, row in enumerate(evidence_rows, start=2):
         game_id, team, opponent = row["game_id"], row["team_abbrev"], row["opponent_abbrev"]
         if game_id not in all_schedule_games:
-            raise ValueError(f"Evidence row {number}: game is absent from captured schedule")
+            # The evidence freshness input is cumulative and may retain older games
+            # after the current schedule endpoint rolls forward. Keep those rows in
+            # their source audit, but exclude them from this run's review queue.
+            evidence_rows_outside_captured_schedule += 1
+            continue
         if game_id not in games:
             # Historical or already-started evidence remains in its own freshness
             # audit; it is not part of the current pregame review queue.
@@ -263,6 +268,7 @@ def build_game_day_review_queue(
         "team_review_rows": len(team_rows),
         "player_review_rows": len(player_rows),
         "queue_rows": len(output),
+        "evidence_rows_outside_captured_schedule": evidence_rows_outside_captured_schedule,
         "queue_priority_counts": priority_counts,
         "teams_without_approved_player_evidence": sum(row["approved_player_evidence_count"] == 0 for row in team_rows),
         "teams_with_stale_player_evidence": sum(row["stale_player_evidence_count"] > 0 for row in team_rows),
@@ -299,7 +305,7 @@ def main() -> int:
     )
     print("NHL game-day human review queue complete.")
     for key in ("scheduled_future_games", "team_review_rows", "player_review_rows",
-                "queue_rows", "queue_priority_counts", "teams_without_approved_player_evidence",
+                "queue_rows", "evidence_rows_outside_captured_schedule", "queue_priority_counts", "teams_without_approved_player_evidence",
                 "teams_with_stale_player_evidence", "teams_requiring_immediate_human_review",
                 "status", "betting_status"):
         print(f"{key}: {report[key]}")
