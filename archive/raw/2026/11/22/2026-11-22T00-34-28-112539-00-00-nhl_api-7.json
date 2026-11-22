@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020372",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SEA",
+      "commonName": {
+        "default": "Kraken"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+      "id": 55,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+      "placeName": {
+        "default": "Seattle"
+      },
+      "placeNameWithPreposition": {
+        "default": "Seattle",
+        "fr": "de Seattle"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-21",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "SJS",
+      "commonName": {
+        "default": "Sharks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+      "id": 28,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+      "placeName": {
+        "default": "San Jose"
+      },
+      "placeNameWithPreposition": {
+        "default": "San Jose",
+        "fr": "de San Jose"
+      },
+      "score": 0
+    },
+    "id": 2026020372,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-22T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "A",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 314,
+        "market": "H",
+        "network": "NBCSCA",
+        "sequenceNumber": 406
+      },
+      {
+        "countryCode": "US",
+        "id": 388,
+        "market": "A",
+        "network": "KONG",
+        "sequenceNumber": 654
+      }
+    ],
+    "venue": {
+      "default": "SAP Center at San Jose"
+    },
+    "venueLocation": {
+      "default": "San Jose"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "af80c28bd40de53d43f37f8154c26635ec8730615f7c293938b5d611238116e9",
+  "retrieved_at": "2026-11-22T00:34:28.112539+00:00",
+  "snapshot_id": 7,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020372/play-by-play",
+  "validation_status": "VALID"
+}
