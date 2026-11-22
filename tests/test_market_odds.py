@@ -179,7 +179,7 @@ def test_complete_pair_is_flagged_when_either_side_is_stale(tmp_path):
     over = _row("OVER", -110, "over")
     under = _row("UNDER", -110, "under")
     over["captured_at_utc"] = "2026-11-20T18:30:00Z"
-    under["captured_at_utc"] = "2026-11-20T23:00:01Z"
+    under["captured_at_utc"] = "2026-11-21T00:00:01Z"
     _write_rows(source, [over, under])
 
     result = audit_market_odds(source, output, report_path)
