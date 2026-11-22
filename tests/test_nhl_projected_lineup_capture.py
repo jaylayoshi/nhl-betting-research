@@ -56,7 +56,7 @@ def test_capture_matches_official_projected_players_as_expected_only(tmp_path):
     assert report["status"] == "CAPTURED"
     assert report["article_published_date"] == "November 21, 2026"
     assert report["matched_games"] == 1
-    assert len(rows) == 8
+    assert len(rows) == 10
     assert {r["participation_status"] for r in rows} == {"EXPECTED"}
     assert {r["source_evidence_type"] for r in rows} == {"OFFICIAL_PROJECTED_LINEUP"}
     assert all(r["player_id"] == "" for r in rows)
