@@ -71,6 +71,12 @@ jobs:
         run: |
           python -m nhl_research.nhl_official_lineup_article_capture --input data/processed/nhl_official_lineup_news.csv --output data/processed/nhl_official_lineup_article_blocks.csv --report data/processed/nhl_official_lineup_article_blocks_report.json
 
+      - name: Audit official NHL article publication metadata (review only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.nhl_article_publication_time_audit --input data/processed/nhl_official_lineup_article_blocks.csv --output data/processed/nhl_article_publication_time_audit.csv --report data/processed/nhl_article_publication_time_audit_report.json
+
       - name: Build phrase-triggered official NHL article review candidates (unreviewed staging only)
         env:
           PYTHONPATH: src
