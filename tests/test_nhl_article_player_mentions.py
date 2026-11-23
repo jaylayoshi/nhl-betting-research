@@ -1,4 +1,5 @@
 import csv
+import json
 
 from nhl_research.nhl_article_player_mentions import build_article_player_mentions
 
@@ -32,7 +33,9 @@ def test_exact_full_name_mentions_are_staged_not_promoted(tmp_path):
          "team_abbrev": "CAR", "position_code": "L",
          "source_url": "https://api-web.nhle.com/v1/roster/CAR/current"},
     ])
-    report = build_article_player_mentions(candidates, roster, output, tmp_path / "report.json")
+    report_path = tmp_path / "report.json"
+    report = build_article_player_mentions(candidates, roster, output, report_path)
+    assert json.loads(report_path.read_text(encoding="utf-8"))["match_scope"] == "TRIGGER_SENTENCE_ONLY"
     with output.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert report["exact_identity_match_rows"] == 1
