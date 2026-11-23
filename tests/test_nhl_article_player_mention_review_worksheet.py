@@ -42,7 +42,38 @@ def _row(**updates):
     return row
 
 
-def _run(tmp_path, rows):
+def _context(row, **updates):
+    context = {
+        **{key: row[key] for key in (
+            "captured_at_utc", "article_url", "source_record_id",
+            "candidate_category", "trigger_phrase", "source_text",
+            "matched_player_name", "matched_player_id", "matched_team_abbrev",
+            "identity_match_status", "review_status", "game_identity_status",
+            "participation_status",
+        )},
+        "candidate_team_game_count": "2",
+        "candidate_team_game_ids": "2026020101;2026020102",
+        "nearest_candidate_team_game_start_utc": "2026-11-23T23:00:00Z",
+        "schedule_observed_at_utc": "2026-11-23T18:00:00Z",
+        "schedule_context_review_status": "UNREVIEWED",
+        "schedule_context_status": "TEAM_HAS_UPCOMING_SCHEDULED_GAME",
+    }
+    context.update(updates)
+    return context
+
+
+CONTEXT_FIELDS = [
+    "captured_at_utc", "article_url", "source_record_id", "candidate_category",
+    "trigger_phrase", "source_text", "matched_player_name", "matched_player_id",
+    "matched_team_abbrev", "identity_match_status", "review_status",
+    "game_identity_status", "participation_status", "schedule_context_status",
+    "candidate_team_game_count", "candidate_team_game_ids",
+    "nearest_candidate_team_game_start_utc", "schedule_observed_at_utc",
+    "schedule_context_review_status",
+]
+
+
+def _run(tmp_path, rows, context_rows=None):
     source = tmp_path / "mentions.csv"
     with source.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)
@@ -50,7 +81,16 @@ def _run(tmp_path, rows):
         writer.writerows(rows)
     output = tmp_path / "review.csv"
     report_path = tmp_path / "report.json"
-    report = build_article_player_mention_review_worksheet(source, output, report_path)
+    context_path = None
+    if context_rows is not None:
+        context_path = tmp_path / "schedule_context.csv"
+        with context_path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=CONTEXT_FIELDS)
+            writer.writeheader()
+            writer.writerows(context_rows)
+    report = build_article_player_mention_review_worksheet(
+        source, output, report_path, context_path
+    )
     with output.open(newline="", encoding="utf-8") as handle:
         worksheet = list(csv.DictReader(handle))
     return report, worksheet, json.loads(report_path.read_text(encoding="utf-8"))
@@ -128,3 +168,39 @@ def test_distinct_mentions_of_same_player_are_preserved(tmp_path):
 def test_exact_duplicate_candidate_record_rejected(tmp_path):
     with pytest.raises(ValueError, match="duplicate candidate record"):
         _run(tmp_path, [_row(), _row()])
+
+
+
+def test_schedule_context_is_joined_as_hint_without_assigning_game(tmp_path):
+    mention = _row()
+    report, rows, saved = _run(tmp_path, [mention], [_context(mention)])
+    assert rows[0]["schedule_context_status"] == "TEAM_HAS_UPCOMING_SCHEDULED_GAME"
+    assert rows[0]["candidate_team_game_count"] == "2"
+    assert rows[0]["candidate_team_game_ids"] == "2026020101;2026020102"
+    assert rows[0]["schedule_context_review_status"] == "UNREVIEWED"
+    assert rows[0]["game_id"] == ""
+    assert rows[0]["game_identity_status"] == "NOT_ESTABLISHED"
+    assert rows[0]["participation_status"] == "NOT_ESTABLISHED"
+    assert report["schedule_context_rows_joined"] == 1
+    assert report["game_ids_assigned"] == 0
+    assert report["participation_claims_created"] == 0
+    assert report["evidence_ledger_modified"] is False
+    assert saved["betting_status"] == "NO_BET"
+    assert tuple(rows[0]) == REVIEW_FIELDS
+
+
+def test_schedule_context_must_match_every_mention_exactly(tmp_path):
+    with pytest.raises(ValueError, match="match mention input exactly"):
+        _run(tmp_path, [_row()], [])
+
+
+@pytest.mark.parametrize("updates, message", [
+    ({"schedule_context_review_status": "REVIEWED"}, "UNREVIEWED"),
+    ({"candidate_team_game_count": "1"}, "does not match IDs"),
+    ({"candidate_team_game_ids": "not-a-game"}, "invalid candidate game IDs"),
+    ({"game_identity_status": "ESTABLISHED"}, "NOT_ESTABLISHED"),
+])
+def test_rejects_unsafe_schedule_context(tmp_path, updates, message):
+    mention = _row()
+    with pytest.raises(ValueError, match=message):
+        _run(tmp_path, [mention], [_context(mention, **updates)])
