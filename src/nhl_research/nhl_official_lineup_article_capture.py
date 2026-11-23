@@ -18,6 +18,7 @@ import requests
 
 FIELDS = (
     "captured_at_utc", "article_url", "article_title", "source_publisher",
+    "published_at_utc", "publication_metadata_source", "publication_time_status",
     "block_type", "section_heading", "block_index", "body_text",
     "source_record_id", "review_status",
 )
@@ -141,7 +142,7 @@ def capture_articles(news_csv: str | Path, output_csv: str | Path, report_json: 
     report = {
         "captured_at_utc": captured,
         "input_article_rows": len(articles),
-        "captured_article_blocks": len(rows),
+        "captured_article_blocks": len(rows),\n        "articles_with_verified_publication_time": len({r["article_url"] for r in rows if r["publication_time_status"] == "VERIFIED_OFFICIAL_PAGE_METADATA"}),\n        "articles_with_unknown_or_invalid_publication_time": len({r["article_url"] for r in rows if r["publication_time_status"] != "VERIFIED_OFFICIAL_PAGE_METADATA"}),
         "articles_with_captured_blocks": len({r["article_url"] for r in rows}),
         "article_fetch_failures": len(failures),
         "failures": failures,
@@ -154,7 +155,7 @@ def capture_articles(news_csv: str | Path, output_csv: str | Path, report_json: 
         "limitations": [
             "Visible headings, paragraphs, and list items are captured outside obvious navigation, footer, sidebar, script, style, and SVG regions.",
             "HTML structure can change; this filter is a noise reduction step, not proof every retained block is article body text.",
-            "Captured article text is unreviewed source material, not a verified player, team, game, injury, scratch, participation, or goalie-start claim.",
+            "Captured article text is unreviewed source material, not a verified player, team, game, injury, scratch, participation, or goalie-start claim.",\n            "Publication timestamps are accepted only from explicit official-page metadata; capture time, URL, title, and schedule time are never used as substitutes.",\n            "Missing or invalid publication metadata remains PUBLICATION_TIME_UNKNOWN or PUBLICATION_TIME_INVALID; timestamps do not establish claim validity or player status.",
             "No player identity resolution, schedule matching, evidence promotion, or betting eligibility changes occur.",
             "A failed article fetch is retained in the report and does not invalidate other captured articles.",
         ],
