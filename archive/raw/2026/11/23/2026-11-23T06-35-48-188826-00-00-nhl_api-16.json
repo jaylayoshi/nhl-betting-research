@@ -1,0 +1,111 @@
+{
+  "event_id": "2026020384",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "MIN",
+      "commonName": {
+        "default": "Wild"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+      "id": 30,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "placeName": {
+        "default": "Minnesota"
+      },
+      "placeNameWithPreposition": {
+        "default": "Minnesota",
+        "fr": "du Minnesota"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-23",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "SJS",
+      "commonName": {
+        "default": "Sharks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+      "id": 28,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+      "placeName": {
+        "default": "San Jose"
+      },
+      "placeNameWithPreposition": {
+        "default": "San Jose",
+        "fr": "de San Jose"
+      },
+      "score": 0
+    },
+    "id": 2026020384,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-24T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      },
+      {
+        "countryCode": "CA",
+        "id": 283,
+        "market": "N",
+        "network": "SN360",
+        "sequenceNumber": 114
+      },
+      {
+        "countryCode": "US",
+        "id": 758,
+        "market": "A",
+        "network": "Wild+",
+        "sequenceNumber": 211
+      },
+      {
+        "countryCode": "US",
+        "id": 314,
+        "market": "H",
+        "network": "NBCSCA",
+        "sequenceNumber": 406
+      },
+      {
+        "countryCode": "US",
+        "id": 648,
+        "market": "A",
+        "network": "MINNHL",
+        "sequenceNumber": 436
+      }
+    ],
+    "venue": {
+      "default": "SAP Center at San Jose"
+    },
+    "venueLocation": {
+      "default": "San Jose"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "50811f77b89c8f56d78be2704e9560a6e58476af6ebcc3e64682254ad8f4e70b",
+  "retrieved_at": "2026-11-23T06:35:48.188826+00:00",
+  "snapshot_id": 16,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020384/play-by-play",
+  "validation_status": "VALID"
+}
