@@ -89,6 +89,12 @@ jobs:
         run: |
           python -m nhl_research.nhl_article_player_mention_review_worksheet --input data/processed/nhl_article_player_mention_candidates.csv --output data/processed/nhl_article_player_mention_review_worksheet.csv --report data/processed/nhl_article_player_mention_review_worksheet_report.json
 
+      - name: Add non-binding team schedule context to article player mentions
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.nhl_article_player_schedule_context --mentions data/processed/nhl_article_player_mention_candidates.csv --schedule data/processed/monitor_schedule.csv --output data/processed/nhl_article_player_schedule_context.csv --report data/processed/nhl_article_player_schedule_context_report.json
+
       - name: Capture upcoming gamecenter observations
         env:
           PYTHONPATH: src
@@ -282,6 +288,8 @@ jobs:
             data/processed/nhl_article_player_mention_report.json
             data/processed/nhl_article_player_mention_review_worksheet.csv
             data/processed/nhl_article_player_mention_review_worksheet_report.json
+            data/processed/nhl_article_player_schedule_context.csv
+            data/processed/nhl_article_player_schedule_context_report.json
             data/processed/monitor_capture.csv
             data/processed/monitor_capture_report.json
             data/processed/roster_spot_capture.csv
