@@ -67,7 +67,7 @@ def _inputs(tmp_path: Path):
         })
     # A deliberately future-dated labeled row must never enter training.
     future_identity = {
-        "game_id": "99999", "game_date": "2026-11-21", "season": "20262027",
+        "game_id": "99999", "game_date": "2030-01-02", "season": "20262027",
         "game_type": "2", "player_id": "99999", "player_name": "Future Skater",
         "position_group": "forwards", "team_abbrev": "AAA",
         "opponent_abbrev": "BBB", "venue": "home",
@@ -111,8 +111,8 @@ def test_fits_date_scoped_models_and_generates_three_timestamped_sog_predictions
     assert all(row["prediction_available_at_utc"].endswith("+00:00") for row in rows)
     assert all(row["event_start_utc"] == "2099-01-01T00:00:00Z" for row in rows)
     date_report = report["date_reports"][0]
-    assert date_report["training_cutoff_exclusive"] == "2026-11-20"
-    assert date_report["training_last_date"] < "2026-11-20"
+    assert date_report["training_cutoff_exclusive"] == "2030-01-01"
+    assert date_report["training_last_date"] < "2030-01-01"
     assert all(date_report["targets"][label]["training_rows"] == 120 for label in LABELS)
     assert report["betting_status"] == "NO_BET"
     assert manifest["feature_count"] == 426
