@@ -38,7 +38,7 @@ class OfficialLineupNewsTests(unittest.TestCase):
 
     def test_accepts_only_allowlisted_team_news_paths_and_tags_team(self):
         html = """
-        <a href="/canucks/news/lineup-update">Projected lineup update</a>
+        <a href="/vancouver-canucks/news/lineup-update">Projected lineup update</a>
         <a href="/fake-team/news/lineup-update">Projected lineup update</a>
         <a href="/news/status-report">NHL Status Report</a>
         """
