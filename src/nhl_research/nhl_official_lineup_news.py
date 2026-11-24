@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import re
@@ -31,18 +32,14 @@ FIELDS = (
     "review_status", "player_identity_status", "participation_status",
 )
 TEAM_NEWS_SLUGS = {
-    "anaheim-ducks", "boston-bruins", "buffalo-sabres", "calgary-flames",
-    "carolina-hurricanes", "chicago-blackhawks", "colorado-avalanche",
-    "columbus-blue-jackets", "dallas-stars", "detroit-red-wings",
-    "edmonton-oilers", "florida-panthers", "los-angeles-kings",
-    "minnesota-wild", "montreal-canadiens", "nashville-predators",
-    "new-jersey-devils", "new-york-islanders", "new-york-rangers",
-    "ottawa-senators", "philadelphia-flyers", "pittsburgh-penguins",
-    "san-jose-sharks", "seattle-kraken", "st-louis-blues",
-    "tampa-bay-lightning", "toronto-maple-leafs", "utah-mammoth",
-    "vancouver-canucks", "vegas-golden-knights", "washington-capitals",
-    "winnipeg-jets",
+    "ducks", "bruins", "sabres", "flames", "hurricanes", "blackhawks",
+    "avalanche", "bluejackets", "stars", "redwings", "oilers", "panthers",
+    "kings", "wild", "canadiens", "predators", "devils", "islanders",
+    "rangers", "senators", "flyers", "penguins", "sharks", "kraken",
+    "blues", "lightning", "mapleleafs", "mammoth", "canucks",
+    "goldenknights", "capitals", "jets",
 }
+TEAM_INDEX_URLS = tuple(f"https://www.nhl.com/{slug}/news/" for slug in sorted(TEAM_NEWS_SLUGS))
 
 def _source_team_slug(path: str) -> str:
     parts = [part for part in path.split("/") if part]
@@ -120,9 +117,24 @@ def discover_articles(html_text: str, captured_at_utc: str, *, index_url: str = 
     output.sort(key=lambda row: (row["article_url"], row["article_title"]))
     return output
 
+def _fetch_html(url: str, *, timeout: int = 15) -> str:
+    response = requests.get(url, timeout=timeout,
+        headers={"User-Agent": "nhl-betting-research/0.1 (+research)"})
+    response.raise_for_status()
+    if "text/html" not in response.headers.get("Content-Type", "").casefold():
+        raise ValueError("NHL.com index did not return HTML.")
+    if not _official_nhl_url(response.url):
+        raise ValueError("NHL.com index redirected outside NHL.com.")
+    return response.text
+
+
 def capture_news(output_csv: str | Path, report_json: str | Path, *, html_text: str | None = None,
                  captured_at_utc: str | None = None, session: requests.Session | None = None) -> dict:
     captured = captured_at_utc or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    rows: list[dict[str, str]] = []
+    failed_team_indexes: list[dict[str, str]] = []
+    successful_team_indexes = 0
+
     if html_text is None:
         client = session or requests.Session()
         response = client.get(INDEX_URL, timeout=25,
@@ -132,8 +144,34 @@ def capture_news(output_csv: str | Path, report_json: str | Path, *, html_text: 
             raise ValueError("NHL.com news index did not return HTML.")
         if not _official_nhl_url(response.url):
             raise ValueError("NHL.com news index redirected outside NHL.com.")
-        html_text = response.text
-    rows = discover_articles(html_text, captured)
+        rows.extend(discover_articles(response.text, captured, index_url=INDEX_URL))
+
+        # Visit each official team news index directly. A team-page failure is
+        # reported but does not discard successful captures from other teams.
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futures = {pool.submit(_fetch_html, url): url for url in TEAM_INDEX_URLS}
+            for future in as_completed(futures):
+                url = futures[future]
+                slug = urlsplit(url).path.strip("/").split("/")[0]
+                try:
+                    team_html = future.result()
+                    rows.extend(discover_articles(team_html, captured, index_url=url))
+                    successful_team_indexes += 1
+                except Exception as exc:
+                    failed_team_indexes.append({"team_slug": slug, "url": url,
+                                                "error": f"{type(exc).__name__}: {exc}"})
+    else:
+        rows.extend(discover_articles(html_text, captured))
+
+    # Deduplicate article URLs across the central feed and all team indexes.
+    deduplicated: dict[str, dict[str, str]] = {}
+    for row in rows:
+        url = row["article_url"]
+        prior = deduplicated.get(url)
+        if prior is None or (not prior["source_team_slug"] and row["source_team_slug"]):
+            deduplicated[url] = row
+    rows = sorted(deduplicated.values(), key=lambda row: (row["article_url"], row["article_title"]))
+
     target = Path(output_csv)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", newline="", encoding="utf-8") as handle:
@@ -142,7 +180,13 @@ def capture_news(output_csv: str | Path, report_json: str | Path, *, html_text: 
         writer.writerows(rows)
     report = {
         "source_url": INDEX_URL, "captured_at_utc": captured,
+        "central_index_captured": html_text is not None or True,
+        "team_indexes_attempted": len(TEAM_INDEX_URLS) if html_text is None else 0,
+        "team_indexes_succeeded": successful_team_indexes,
+        "team_indexes_failed": len(failed_team_indexes),
+        "team_index_failures": sorted(failed_team_indexes, key=lambda item: item["team_slug"]),
         "discovered_article_rows": len(rows),
+        "team_attributed_article_rows": sum(bool(row["source_team_slug"]) for row in rows),
         "unique_article_urls": len({r["article_url"] for r in rows}),
         "all_rows_unreviewed": True,
         "confirmed_player_rows": 0,
@@ -150,16 +194,17 @@ def capture_news(output_csv: str | Path, report_json: str | Path, *, html_text: 
         "status": "ARTICLES_DISCOVERED" if rows else "NO_MATCHING_ARTICLES",
         "betting_status": "NO_BET",
         "limitations": [
-            "Discovery uses official NHL.com news-index anchor titles only; article bodies are not interpreted.",
-            "Team attribution is populated only for an exact allowlisted /team-slug/news/ URL path; central NHL news remains unattributed.",
+            "Discovery visits the central NHL.com news index and each allowlisted official team /{team-slug}/news/ index.",
+            "Team attribution is based on the exact allowlisted official team index path; central NHL news remains unattributed unless the same article is also found on a team index.",
             "A keyword match is not proof of a player-level claim, participation, scratch, injury, or goalie start.",
             "All rows remain UNREVIEWED and NOT_ESTABLISHED; no player IDs are assigned.",
+            "Failed team indexes are reported individually; incomplete team coverage must not be interpreted as no team news.",
             "No permanent evidence ledger or betting eligibility state is modified.",
         ],
     }
     report_path = Path(report_json)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
     return report
 
 def main() -> int:
