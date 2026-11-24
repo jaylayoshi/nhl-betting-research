@@ -180,7 +180,7 @@ def capture_news(output_csv: str | Path, report_json: str | Path, *, html_text: 
         writer.writerows(rows)
     report = {
         "source_url": INDEX_URL, "captured_at_utc": captured,
-        "central_index_captured": html_text is not None or True,
+        "central_index_captured": True,
         "team_indexes_attempted": len(TEAM_INDEX_URLS) if html_text is None else 0,
         "team_indexes_succeeded": successful_team_indexes,
         "team_indexes_failed": len(failed_team_indexes),
@@ -204,7 +204,7 @@ def capture_news(output_csv: str | Path, report_json: str | Path, *, html_text: 
     }
     report_path = Path(report_json)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
     return report
 
 def main() -> int:
