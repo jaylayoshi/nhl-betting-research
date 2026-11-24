@@ -45,7 +45,7 @@ class OfficialLineupNewsTests(unittest.TestCase):
         rows = discover_articles(html, "2026-11-22T01:00:00Z")
         team_rows = [row for row in rows if row["source_team_slug"]]
         self.assertEqual(len(team_rows), 1)
-        self.assertEqual(team_rows[0]["source_team_slug"], "canucks")
+        self.assertEqual(team_rows[0]["source_team_slug"], "vancouver-canucks")
         self.assertEqual(team_rows[0]["source_type"], "OFFICIAL_NHL_TEAM_ARTICLE_DISCOVERY")
         central_rows = [row for row in rows if not row["source_team_slug"]]
         self.assertEqual(len(central_rows), 1)
