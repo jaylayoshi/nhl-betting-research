@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020387",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "NYR",
+      "commonName": {
+        "default": "Rangers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+      "id": 3,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+      "placeName": {
+        "default": "New York"
+      },
+      "placeNameWithPreposition": {
+        "default": "New York",
+        "fr": "de New York"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-25",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "BUF",
+      "commonName": {
+        "default": "Sabres"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+      "id": 7,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+      "placeName": {
+        "default": "Buffalo"
+      },
+      "placeNameWithPreposition": {
+        "default": "Buffalo",
+        "fr": "de Buffalo"
+      }
+    },
+    "id": 2026020387,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-26T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 28,
+        "market": "H",
+        "network": "MSG-B",
+        "sequenceNumber": 405
+      },
+      {
+        "countryCode": "US",
+        "id": 55,
+        "market": "A",
+        "network": "MSG 2",
+        "sequenceNumber": 429
+      }
+    ],
+    "venue": {
+      "default": "KeyBank Center"
+    },
+    "venueLocation": {
+      "default": "Buffalo"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "4dd3cd358af3e8d675a32747df6d33ef6278262936964a0f80c5845c04e5b978",
+  "retrieved_at": "2026-11-24T04:30:25.854838+00:00",
+  "snapshot_id": 4,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020387/boxscore",
+  "validation_status": "VALID"
+}
