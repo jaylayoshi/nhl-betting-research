@@ -21,12 +21,15 @@ class _ArticleParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.blocks=[]; self.active=None; self.suppressed_depth=0; self.publication_values=[]
+        self.jsonld_scripts=[]; self.jsonld_active=False; self.jsonld_parts=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         key=(a.get("property") or a.get("name") or a.get("itemprop") or "").casefold()
         value=a.get("content") or ""
         if key in {"article:published_time","datepublished","pubdate","date"} and value:
             self.publication_values.append((value.strip(),key))
+        if tag=="script" and "ld+json" in a.get("type","").casefold():
+            self.jsonld_active=True; self.jsonld_parts=[]
         if tag=="time" and a.get("itemprop","").casefold()=="datepublished" and a.get("datetime"):
             self.publication_values.append((a["datetime"].strip(),"time[itemprop=datePublished]"))
         if self.suppressed_depth:
@@ -37,8 +40,12 @@ class _ArticleParser(HTMLParser):
             self.active={"tag":tag,"parts":[]}
     def handle_startendtag(self,tag,attrs): pass
     def handle_data(self,data):
+        if self.jsonld_active: self.jsonld_parts.append(data)
         if self.suppressed_depth==0 and self.active is not None: self.active["parts"].append(data)
     def handle_endtag(self,tag):
+        if tag=="script" and self.jsonld_active:
+            self.jsonld_scripts.append("".join(self.jsonld_parts))
+            self.jsonld_active=False; self.jsonld_parts=[]
         if self.suppressed_depth:
             self.suppressed_depth-=1; return
         if self.active is not None and tag==self.active["tag"]:
@@ -52,14 +59,32 @@ def _parse_timestamp(value):
     if dt.tzinfo is None or dt.utcoffset() is None: return None
     return dt.astimezone(timezone.utc).isoformat().replace("+00:00","Z")
 
+def _jsonld_publication_values(value):
+    """Yield explicit datePublished values from official-page JSON-LD objects."""
+    if isinstance(value,dict):
+        for key,item in value.items():
+            if key.casefold()=="datepublished" and isinstance(item,str) and item.strip():
+                yield item.strip()
+            else:
+                yield from _jsonld_publication_values(item)
+    elif isinstance(value,list):
+        for item in value:
+            yield from _jsonld_publication_values(item)
+
 def extract_article_metadata(html_text):
     p=_ArticleParser(); p.feed(html_text)
-    # Prefer explicit Open Graph publication time; never infer from capture/title/URL.
+    # Prefer explicit page metadata; JSON-LD datePublished is also a page metadata source.
     values=sorted(p.publication_values,key=lambda x:0 if x[1]=="article:published_time" else 1)
     for raw,source in values:
         parsed=_parse_timestamp(raw)
         if parsed: return parsed,source,"VERIFIED_OFFICIAL_PAGE_METADATA"
-    if values: return "","","PUBLICATION_TIME_INVALID"
+    for script in p.jsonld_scripts:
+        try: data=json.loads(script)
+        except (ValueError,TypeError): continue
+        for raw in _jsonld_publication_values(data):
+            parsed=_parse_timestamp(raw)
+            if parsed: return parsed,"JSON_LD_datePublished","VERIFIED_OFFICIAL_PAGE_METADATA"
+    if values or p.jsonld_scripts: return "","","PUBLICATION_TIME_INVALID"
     return "","","PUBLICATION_TIME_UNKNOWN"
 
 def extract_article_blocks(html_text):
