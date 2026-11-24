@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020399",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CHI",
+      "commonName": {
+        "default": "Blackhawks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+      "id": 16,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+      "placeName": {
+        "default": "Chicago"
+      },
+      "placeNameWithPreposition": {
+        "default": "Chicago",
+        "fr": "de Chicago"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-25",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "SEA",
+      "commonName": {
+        "default": "Kraken"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+      "id": 55,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+      "placeName": {
+        "default": "Seattle"
+      },
+      "placeNameWithPreposition": {
+        "default": "Seattle",
+        "fr": "de Seattle"
+      }
+    },
+    "id": 2026020399,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-26T02:40:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 551,
+        "market": "A",
+        "network": "CHSN",
+        "sequenceNumber": 267
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "H",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 387,
+        "market": "H",
+        "network": "KING",
+        "sequenceNumber": 615
+      },
+      {
+        "countryCode": "US",
+        "id": 388,
+        "market": "H",
+        "network": "KONG",
+        "sequenceNumber": 654
+      }
+    ],
+    "venue": {
+      "default": "Climate Pledge Arena"
+    },
+    "venueLocation": {
+      "default": "Seattle"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "d7c3b33f320adf8aee039c9abebcea51ab636cec2d5f2b93636ead7b8d7239d8",
+  "retrieved_at": "2026-11-24T09:40:05.089484+00:00",
+  "snapshot_id": 15,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020399/boxscore",
+  "validation_status": "VALID"
+}
