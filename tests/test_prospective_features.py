@@ -61,14 +61,14 @@ def make_inputs(tmp_path: Path, eligible: bool = True):
         {**history_row(12, "2030-01-01", "EDM", "away", 0), "player_id": 202, "player_name": "Other Skater"},
     ])
     write_csv(schedule, SCHEDULE_FIELDS, [{
-        "observed_at_utc": "2030-01-01T12:00:00Z",
+        "observed_at_utc": "2029-12-30T12:00:00Z",
         "event_start_utc": "2030-01-01T03:00:00Z",
         "game_date": "2030-01-01", "game_id": 999, "season": 20262027,
         "game_type": 2, "game_state": "FUT", "schedule_state": "OK",
         "home_team_abbrev": "VAN", "away_team_abbrev": "EDM",
     }])
     write_csv(slate, SLATE_FIELDS, [{
-        "observed_at_utc": "2030-01-01T12:30:00Z",
+        "observed_at_utc": "2029-12-30T12:30:00Z",
         "event_start_utc": "2030-01-01T03:00:00Z",
         "game_id": 999, "game_date": "2030-01-01", "team_abbrev": "VAN",
         "opponent_abbrev": "EDM", "player_id": 101, "player_name": "Example Skater",
