@@ -35,6 +35,21 @@ class OfficialLineupNewsTests(unittest.TestCase):
             discover_articles('<a href="/news/lineup">Lineup</a>',
                               "2026-11-22T01:00:00Z", index_url="https://example.com/news")
 
+
+    def test_accepts_only_allowlisted_team_news_paths_and_tags_team(self):
+        html = """
+        <a href="/canucks/news/lineup-update">Projected lineup update</a>
+        <a href="/fake-team/news/lineup-update">Projected lineup update</a>
+        <a href="/news/status-report">NHL Status Report</a>
+        """
+        rows = discover_articles(html, "2026-11-22T01:00:00Z")
+        team_rows = [row for row in rows if row["source_team_slug"]]
+        self.assertEqual(len(team_rows), 1)
+        self.assertEqual(team_rows[0]["source_team_slug"], "canucks")
+        self.assertEqual(team_rows[0]["source_type"], "OFFICIAL_NHL_TEAM_ARTICLE_DISCOVERY")
+        central_rows = [row for row in rows if not row["source_team_slug"]]
+        self.assertEqual(len(central_rows), 1)
+
     def test_requires_explicit_utc_capture_time(self):
         with self.assertRaises(ValueError):
             discover_articles('<a href="/news/lineup">Lineup</a>', "2026-11-22T01:00:00")
