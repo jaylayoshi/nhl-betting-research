@@ -52,25 +52,25 @@ def make_inputs(tmp_path: Path, eligible: bool = True):
     schedule = tmp_path / "schedule.csv"
     slate = tmp_path / "slate.csv"
     write_csv(history, HISTORY_FIELDS, [
-        history_row(10, "2026-11-18", "VAN", "home", 3),
-        {**history_row(10, "2026-11-18", "EDM", "away", 0), "player_id": 202, "player_name": "Other Skater"},
-        history_row(11, "2026-11-19", "VAN", "away", 2),
-        {**history_row(11, "2026-11-19", "EDM", "home", 0), "player_id": 202, "player_name": "Other Skater"},
+        history_row(10, "2029-12-28", "VAN", "home", 3),
+        {**history_row(10, "2029-12-28", "EDM", "away", 0), "player_id": 202, "player_name": "Other Skater"},
+        history_row(11, "2029-12-29", "VAN", "away", 2),
+        {**history_row(11, "2029-12-29", "EDM", "home", 0), "player_id": 202, "player_name": "Other Skater"},
         # Same-date observation must be excluded from the upcoming game.
-        history_row(12, "2026-11-20", "VAN", "home", 5),
-        {**history_row(12, "2026-11-20", "EDM", "away", 0), "player_id": 202, "player_name": "Other Skater"},
+        history_row(12, "2030-01-01", "VAN", "home", 5),
+        {**history_row(12, "2030-01-01", "EDM", "away", 0), "player_id": 202, "player_name": "Other Skater"},
     ])
     write_csv(schedule, SCHEDULE_FIELDS, [{
-        "observed_at_utc": "2026-11-20T12:00:00Z",
-        "event_start_utc": "2026-11-24T03:00:00Z",
-        "game_date": "2026-11-20", "game_id": 999, "season": 20262027,
+        "observed_at_utc": "2030-01-01T12:00:00Z",
+        "event_start_utc": "2030-01-01T03:00:00Z",
+        "game_date": "2030-01-01", "game_id": 999, "season": 20262027,
         "game_type": 2, "game_state": "FUT", "schedule_state": "OK",
         "home_team_abbrev": "VAN", "away_team_abbrev": "EDM",
     }])
     write_csv(slate, SLATE_FIELDS, [{
-        "observed_at_utc": "2026-11-20T12:30:00Z",
-        "event_start_utc": "2026-11-24T03:00:00Z",
-        "game_id": 999, "game_date": "2026-11-20", "team_abbrev": "VAN",
+        "observed_at_utc": "2030-01-01T12:30:00Z",
+        "event_start_utc": "2030-01-01T03:00:00Z",
+        "game_id": 999, "game_date": "2030-01-01", "team_abbrev": "VAN",
         "opponent_abbrev": "EDM", "player_id": 101, "player_name": "Example Skater",
         "position_group": "skaters", "participation_status": "CONFIRMED",
         "schedule_match_status": "MATCHED",
@@ -94,8 +94,8 @@ def test_builds_only_strictly_prior_target_free_features(tmp_path: Path):
     assert row["overall_toi_seconds_last5_games"] == "2"
     assert float(row["overall_shots_per_60_last5_avg"]) == pytest.approx((10.0 + 6.6666666667) / 2)
     assert float(row["overall_shots_per_60_last5_weighted_avg"]) == pytest.approx(8.3333333333)
-    assert row["history_last_game_date"] == "2026-11-19"
-    assert row["feature_cutoff_date_exclusive"] == "2026-11-20"
+    assert row["history_last_game_date"] == "2029-12-29"
+    assert row["feature_cutoff_date_exclusive"] == "2030-01-01"
     assert not any(field.startswith("target_") for field in row)
     assert json.loads(report.read_text())["betting_status"] == "NO_BET"
 
@@ -168,7 +168,7 @@ def test_past_schedule_rows_are_retained_for_identity_but_not_candidates(tmp_pat
     history, schedule, slate = make_inputs(tmp_path, eligible=False)
     with schedule.open(newline="", encoding="utf-8") as handle:
         row = next(csv.DictReader(handle))
-    row["observed_at_utc"] = "2026-11-24T04:00:00Z"
+    row["observed_at_utc"] = "2030-01-01T04:00:00Z"
     write_csv(schedule, SCHEDULE_FIELDS, [row])
     output, report = tmp_path / "features.csv", tmp_path / "report.json"
     result = build_prospective_features(history, schedule, slate, output, report)
@@ -181,7 +181,7 @@ def test_candidate_rejects_schedule_observation_at_or_after_event_start(tmp_path
     history, schedule, slate = make_inputs(tmp_path)
     with schedule.open(newline="", encoding="utf-8") as handle:
         row = next(csv.DictReader(handle))
-    row["observed_at_utc"] = "2026-11-24T04:00:00Z"
+    row["observed_at_utc"] = "2030-01-01T04:00:00Z"
     write_csv(schedule, SCHEDULE_FIELDS, [row])
     with pytest.raises(ValueError, match="observations must both precede event start"):
         build_prospective_features(history, schedule, slate, tmp_path / "out.csv", tmp_path / "report.json")
