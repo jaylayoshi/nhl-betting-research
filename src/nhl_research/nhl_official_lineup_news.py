@@ -27,9 +27,29 @@ EXCLUDED_TITLE_TERMS = re.compile(r"fantasy|podcast|rankings|\\bstats\\b|celebri
 
 FIELDS = (
     "captured_at_utc", "published_date_text", "article_title", "article_url",
-    "source_publisher", "source_type", "discovery_reason", "source_record_id",
+    "source_publisher", "source_type", "source_team_slug", "discovery_reason", "source_record_id",
     "review_status", "player_identity_status", "participation_status",
 )
+TEAM_NEWS_SLUGS = {
+    "anaheim-ducks", "boston-bruins", "buffalo-sabres", "calgary-flames",
+    "carolina-hurricanes", "chicago-blackhawks", "colorado-avalanche",
+    "columbus-blue-jackets", "dallas-stars", "detroit-red-wings",
+    "edmonton-oilers", "florida-panthers", "los-angeles-kings",
+    "minnesota-wild", "montreal-canadiens", "nashville-predators",
+    "new-jersey-devils", "new-york-islanders", "new-york-rangers",
+    "ottawa-senators", "philadelphia-flyers", "pittsburgh-penguins",
+    "san-jose-sharks", "seattle-kraken", "st-louis-blues",
+    "tampa-bay-lightning", "toronto-maple-leafs", "utah-mammoth",
+    "vancouver-canucks", "vegas-golden-knights", "washington-capitals",
+    "winnipeg-jets",
+}
+
+def _source_team_slug(path: str) -> str:
+    parts = [part for part in path.split("/") if part]
+    if len(parts) >= 3 and parts[0] in TEAM_NEWS_SLUGS and parts[1] == "news":
+        return parts[0]
+    return ""
+
 class _Links(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -74,7 +94,9 @@ def discover_articles(html_text: str, captured_at_utc: str, *, index_url: str = 
         if not _official_nhl_url(url):
             continue
         parsed = urlsplit(url)
-        if not parsed.path.startswith("/news/") or parsed.path.rstrip("/") == "/news":
+        central_news_path = parsed.path.startswith("/news/") and parsed.path.rstrip("/") != "/news"
+        team_slug = _source_team_slug(parsed.path)
+        if not (central_news_path or team_slug):
             continue
         url = parsed._replace(query="", fragment="").geturl()
         if url in seen:
@@ -87,7 +109,8 @@ def discover_articles(html_text: str, captured_at_utc: str, *, index_url: str = 
             "article_title": title[:300],
             "article_url": url,
             "source_publisher": "NHL.com",
-            "source_type": "OFFICIAL_NHL_ARTICLE_DISCOVERY",
+            "source_type": "OFFICIAL_NHL_TEAM_ARTICLE_DISCOVERY" if team_slug else "OFFICIAL_NHL_ARTICLE_DISCOVERY",
+            "source_team_slug": team_slug,
             "discovery_reason": "TITLE_KEYWORD_MATCH",
             "source_record_id": digest,
             "review_status": "UNREVIEWED",
@@ -127,7 +150,8 @@ def capture_news(output_csv: str | Path, report_json: str | Path, *, html_text: 
         "status": "ARTICLES_DISCOVERED" if rows else "NO_MATCHING_ARTICLES",
         "betting_status": "NO_BET",
         "limitations": [
-            "Discovery uses NHL.com news-index anchor titles only; article bodies are not interpreted.",
+            "Discovery uses official NHL.com news-index anchor titles only; article bodies are not interpreted.",
+            "Team attribution is populated only for an exact allowlisted /team-slug/news/ URL path; central NHL news remains unattributed.",
             "A keyword match is not proof of a player-level claim, participation, scratch, injury, or goalie start.",
             "All rows remain UNREVIEWED and NOT_ESTABLISHED; no player IDs are assigned.",
             "No permanent evidence ledger or betting eligibility state is modified.",
