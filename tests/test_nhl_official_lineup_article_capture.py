@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from nhl_research.nhl_official_lineup_article_capture import (
-    capture_articles, extract_article_blocks,
+    capture_articles, extract_article_blocks, extract_article_metadata,
 )
 
 
@@ -26,6 +26,20 @@ class ArticleBlockCaptureTests(unittest.TestCase):
             ("p", "Nikolaj Ehlers will not play."),
             ("li", "Another source sentence."),
         ])
+
+    def test_extracts_explicit_jsonld_date_published(self):
+        html = """
+        <html><head>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"NewsArticle",
+         "headline":"Lineup update","datePublished":"2026-11-24T10:30:00-05:00"}
+        </script>
+        </head><body><p>Article text.</p></body></html>
+        """
+        published, source, status = extract_article_metadata(html)
+        self.assertEqual(published, "2026-11-24T15:30:00Z")
+        self.assertEqual(source, "JSON_LD_datePublished")
+        self.assertEqual(status, "VERIFIED_OFFICIAL_PAGE_METADATA")
 
     def test_capture_is_staging_only_and_records_fetch_failure(self):
         class Response:
