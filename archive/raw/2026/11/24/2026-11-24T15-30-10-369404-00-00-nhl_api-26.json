@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020394",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "VAN",
+      "commonName": {
+        "default": "Canucks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+      "id": 23,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "placeName": {
+        "default": "Vancouver"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vancouver",
+        "fr": "de Vancouver"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-25",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "DET",
+      "commonName": {
+        "default": "Red Wings"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+      "id": 17,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+      "placeName": {
+        "default": "Detroit"
+      },
+      "placeNameWithPreposition": {
+        "default": "Detroit",
+        "fr": "de Detroit"
+      },
+      "score": 0
+    },
+    "id": 2026020394,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-26T00:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 548,
+        "market": "N",
+        "network": "Prime",
+        "sequenceNumber": 116
+      },
+      {
+        "countryCode": "US",
+        "id": 645,
+        "market": "H",
+        "network": "DSN",
+        "sequenceNumber": 204
+      }
+    ],
+    "venue": {
+      "default": "Little Caesars Arena"
+    },
+    "venueLocation": {
+      "default": "Detroit"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "9124bceb8df013428d322c4d100c7a7e5fc9088d790876dbfa8bf7d8107c03fd",
+  "retrieved_at": "2026-11-24T15:30:10.369404+00:00",
+  "snapshot_id": 26,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020394/play-by-play",
+  "validation_status": "VALID"
+}
