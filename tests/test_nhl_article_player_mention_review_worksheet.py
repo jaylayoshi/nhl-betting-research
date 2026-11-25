@@ -258,11 +258,23 @@ def test_publication_age_is_joined_and_recent_articles_sort_first(tmp_path):
     assert saved["betting_status"] == "NO_BET"
 
 
-def test_publication_audit_requires_exact_article_url_coverage(tmp_path):
+def test_publication_audit_allows_extra_articles_without_player_mentions(tmp_path):
+    mention = _row()
+    extra = _publication(mention, 30, "AGE_UNDER_24_HOURS")
+    extra["article_url"] = "https://www.nhl.com/news/unmatched-article"
+    report, rows, _ = _run(tmp_path, [mention], publication_rows=[
+        _publication(mention, 45, "AGE_UNDER_24_HOURS"), extra,
+    ])
+    assert len(rows) == 1
+    assert rows[0]["publication_age_minutes"] == "45"
+    assert report["publication_audit_articles_joined"] == 2
+
+
+def test_publication_audit_requires_every_mention_article_url(tmp_path):
     mention = _row()
     wrong = _publication(mention, 30, "AGE_UNDER_24_HOURS")
     wrong["article_url"] = "https://www.nhl.com/news/different-article"
-    with pytest.raises(ValueError, match="match mention article URLs exactly"):
+    with pytest.raises(ValueError, match="missing mention article URLs"):
         _run(tmp_path, [mention], publication_rows=[wrong])
 
 
