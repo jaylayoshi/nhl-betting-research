@@ -73,7 +73,7 @@ CONTEXT_FIELDS = [
 ]
 
 
-def _run(tmp_path, rows, context_rows=None):
+def _run(tmp_path, rows, context_rows=None, publication_rows=None):
     source = tmp_path / "mentions.csv"
     with source.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)
@@ -88,8 +88,21 @@ def _run(tmp_path, rows, context_rows=None):
             writer = csv.DictWriter(handle, fieldnames=CONTEXT_FIELDS)
             writer.writeheader()
             writer.writerows(context_rows)
+    publication_path = None
+    if publication_rows is not None:
+        publication_path = tmp_path / "publication_audit.csv"
+        publication_fields = [
+            "article_url", "article_title", "captured_at_utc", "published_at_utc",
+            "publication_metadata_source", "publication_time_status",
+            "publication_age_minutes", "publication_age_bucket", "review_status",
+            "claim_currentness_status",
+        ]
+        with publication_path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=publication_fields)
+            writer.writeheader()
+            writer.writerows(publication_rows)
     report = build_article_player_mention_review_worksheet(
-        source, output, report_path, context_path
+        source, output, report_path, context_path, publication_path
     )
     with output.open(newline="", encoding="utf-8") as handle:
         worksheet = list(csv.DictReader(handle))
@@ -204,3 +217,63 @@ def test_rejects_unsafe_schedule_context(tmp_path, updates, message):
     mention = _row()
     with pytest.raises(ValueError, match=message):
         _run(tmp_path, [mention], [_context(mention, **updates)])
+
+
+def _publication(row, age_minutes, bucket):
+    return {
+        "article_url": row["article_url"],
+        "article_title": row["article_title"],
+        "captured_at_utc": "2026-11-25T12:00:00Z",
+        "published_at_utc": "2026-11-25T11:00:00Z",
+        "publication_metadata_source": "JSON_LD_datePublished",
+        "publication_time_status": "VERIFIED_OFFICIAL_PAGE_METADATA",
+        "publication_age_minutes": str(age_minutes),
+        "publication_age_bucket": bucket,
+        "review_status": "UNREVIEWED",
+        "claim_currentness_status": "NOT_ASSESSED",
+    }
+
+
+def test_publication_age_is_joined_and_recent_articles_sort_first(tmp_path):
+    older = _row()
+    newer = _row(
+        article_url="https://www.nhl.com/news/newer-example",
+        article_title="Newer lineup update",
+        source_record_id="article-2:block-4",
+    )
+    report, rows, saved = _run(
+        tmp_path, [older, newer],
+        publication_rows=[
+            _publication(older, 9000, "AGE_1_TO_7_DAYS"),
+            _publication(newer, 30, "AGE_UNDER_24_HOURS"),
+        ],
+    )
+    assert rows[0]["article_url"] == newer["article_url"]
+    assert rows[0]["publication_age_bucket"] == "AGE_UNDER_24_HOURS"
+    assert rows[1]["publication_age_bucket"] == "AGE_1_TO_7_DAYS"
+    assert rows[0]["publication_review_status"] == "UNREVIEWED"
+    assert rows[0]["claim_currentness_status"] == "NOT_ASSESSED"
+    assert report["publication_audit_articles_joined"] == 2
+    assert report["publication_claim_currentness_established"] is False
+    assert saved["betting_status"] == "NO_BET"
+
+
+def test_publication_audit_requires_exact_article_url_coverage(tmp_path):
+    mention = _row()
+    wrong = _publication(mention, 30, "AGE_UNDER_24_HOURS")
+    wrong["article_url"] = "https://www.nhl.com/news/different-article"
+    with pytest.raises(ValueError, match="match mention article URLs exactly"):
+        _run(tmp_path, [mention], publication_rows=[wrong])
+
+
+@pytest.mark.parametrize("updates, message", [
+    ({"review_status": "REVIEWED"}, "remain unreviewed"),
+    ({"claim_currentness_status": "CURRENT"}, "remain unreviewed"),
+    ({"publication_age_minutes": "-1"}, "negative publication age"),
+])
+def test_rejects_unsafe_publication_audit_rows(tmp_path, updates, message):
+    mention = _row()
+    publication = _publication(mention, 30, "AGE_UNDER_24_HOURS")
+    publication.update(updates)
+    with pytest.raises(ValueError, match=message):
+        _run(tmp_path, [mention], publication_rows=[publication])
