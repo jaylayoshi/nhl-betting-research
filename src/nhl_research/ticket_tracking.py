@@ -288,7 +288,7 @@ def main() -> int:
         report = build_report(connection)
         path = Path(args.report)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(json.dumps(report, indent=2, sort_keys=True))
         print("Tracking only; no betting recommendations generated. Betting status: NO_BET")
     finally:
