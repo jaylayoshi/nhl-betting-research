@@ -1,0 +1,98 @@
+{
+  "event_id": "2026020388",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CAR",
+      "commonName": {
+        "default": "Hurricanes"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+      "id": 12,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+      "placeName": {
+        "default": "Carolina",
+        "fr": "Caroline"
+      },
+      "placeNameWithPreposition": {
+        "default": "Carolina",
+        "fr": "de la Caroline"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-25",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "TBL",
+      "commonName": {
+        "default": "Lightning"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+      "id": 14,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+      "placeName": {
+        "default": "Tampa Bay"
+      },
+      "placeNameWithPreposition": {
+        "default": "Tampa Bay",
+        "fr": "de Tampa Bay"
+      },
+      "score": 0
+    },
+    "id": 2026020388,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-26T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 385,
+        "market": "N",
+        "network": "TNT",
+        "sequenceNumber": 11
+      },
+      {
+        "countryCode": "US",
+        "id": 501,
+        "market": "N",
+        "network": "truTV",
+        "sequenceNumber": 14
+      },
+      {
+        "countryCode": "US",
+        "id": 578,
+        "market": "N",
+        "network": "HBO MAX",
+        "sequenceNumber": 19
+      }
+    ],
+    "venue": {
+      "default": "Benchmark International Arena"
+    },
+    "venueLocation": {
+      "default": "Tampa"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "b80a8d971a12f58f4df52bc5d828e7ec2e9590eea4ab77f51bf1458bb787983c",
+  "retrieved_at": "2026-11-25T10:56:41.979812+00:00",
+  "snapshot_id": 18,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020388/play-by-play",
+  "validation_status": "VALID"
+}
