@@ -1,0 +1,597 @@
+{
+  "event_id": null,
+  "payload": {
+    "currentDate": "2026-11-24",
+    "gameWeek": [
+      {
+        "date": "2026-11-21",
+        "dayAbbrev": "SAT",
+        "numberOfGames": 14
+      },
+      {
+        "date": "2026-11-22",
+        "dayAbbrev": "SUN",
+        "numberOfGames": 5
+      },
+      {
+        "date": "2026-11-23",
+        "dayAbbrev": "MON",
+        "numberOfGames": 7
+      },
+      {
+        "date": "2026-11-24",
+        "dayAbbrev": "TUE",
+        "numberOfGames": 1
+      },
+      {
+        "date": "2026-11-25",
+        "dayAbbrev": "WED",
+        "numberOfGames": 14
+      },
+      {
+        "date": "2026-11-26",
+        "dayAbbrev": "THU",
+        "numberOfGames": 0
+      },
+      {
+        "date": "2026-11-27",
+        "dayAbbrev": "FRI",
+        "numberOfGames": 15
+      }
+    ],
+    "games": [
+      {
+        "awayTeam": {
+          "abbrev": "VGK",
+          "id": 54,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+          "name": {
+            "default": "Golden Knights"
+          },
+          "score": 5,
+          "sog": 27
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/vgk-at-edm-condensed-game-6408853435112",
+        "condensedGameFr": "/fr/video/match-condense-knights-oilers-24-11-2026-6408852952112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/vgk-vs-edm/2026/11/24/2026020385",
+        "gameDate": "2026-11-24",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 24,
+                "name": {
+                  "default": "M. Marner"
+                },
+                "playerId": 8478483
+              },
+              {
+                "assistsToDate": 5,
+                "name": {
+                  "default": "V. Olofsson"
+                },
+                "playerId": 8478109
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6408848848112,
+            "discreteClipFr": 6408848315112,
+            "firstName": {
+              "default": "Jack"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 10,
+            "highlightClip": 6408849287112,
+            "highlightClipFr": 6408849881112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-eichel-scores-ppg-against-devon-levi-6408849287112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-eichel-marque-un-but-en-a-n-contre-devon-levi-6408849881112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Eichel"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8478403.png",
+            "name": {
+              "default": "J. Eichel"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8478403,
+            "strength": "pp",
+            "teamAbbrev": "VGK",
+            "timeInPeriod": "06:13"
+          },
+          {
+            "assists": [],
+            "awayScore": 2,
+            "discreteClip": 6408850780112,
+            "discreteClipFr": 6408848891112,
+            "firstName": {
+              "default": "Trevor"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 8,
+            "highlightClip": 6408850179112,
+            "highlightClipFr": 6408850272112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-connelly-scores-goal-against-devon-levi-6408850179112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-connelly-marque-un-but-contre-devon-levi-6408850272112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Connelly"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8484803.png",
+            "name": {
+              "default": "T. Connelly"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8484803,
+            "strength": "ev",
+            "teamAbbrev": "VGK",
+            "timeInPeriod": "09:07"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 28,
+                "name": {
+                  "default": "E. Bouchard"
+                },
+                "playerId": 8480803
+              },
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "M. Joseph"
+                },
+                "playerId": 8478472
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6408851685112,
+            "discreteClipFr": 6408849432112,
+            "firstName": {
+              "default": "Colton"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 6,
+            "highlightClip": 6408851594112,
+            "highlightClipFr": 6408850309112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-dach-scores-goal-against-carter-hart-6408851594112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-dach-marque-un-but-contre-carter-hart-6408850309112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Dach"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/EDM/8482703.png",
+            "name": {
+              "default": "C. Dach"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8482703,
+            "strength": "ev",
+            "teamAbbrev": "EDM",
+            "timeInPeriod": "03:03"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 9,
+                "name": {
+                  "default": "K. Kapanen"
+                },
+                "playerId": 8477953
+              },
+              {
+                "assistsToDate": 29,
+                "name": {
+                  "default": "E. Bouchard"
+                },
+                "playerId": 8480803
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6408850638112,
+            "discreteClipFr": 6408851731112,
+            "firstName": {
+              "default": "Connor"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 14,
+            "highlightClip": 6408850544112,
+            "highlightClipFr": 6408851626112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-mcdavid-scores-goal-against-carter-hart-6408850544112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-mcdavid-marque-un-but-contre-carter-hart-6408851626112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "McDavid"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/EDM/8478402.png",
+            "name": {
+              "default": "C. McDavid"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478402,
+            "strength": "ev",
+            "teamAbbrev": "EDM",
+            "timeInPeriod": "19:41"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 2,
+                "name": {
+                  "default": "M. Gatcomb"
+                },
+                "playerId": 8483553
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6408851746112,
+            "discreteClipFr": 6408851815112,
+            "firstName": {
+              "default": "Nic"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 1,
+            "highlightClip": 6408852120112,
+            "highlightClipFr": 6408852898112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-dowd-scores-goal-against-devon-levi-6408852120112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-dowd-marque-un-but-contre-devon-levi-6408852898112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Dowd"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8475343.png",
+            "name": {
+              "default": "N. Dowd"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8475343,
+            "strength": "ev",
+            "teamAbbrev": "VGK",
+            "timeInPeriod": "02:08"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "T. Connelly"
+                },
+                "playerId": 8484803
+              },
+              {
+                "assistsToDate": 6,
+                "name": {
+                  "default": "S. Theodore"
+                },
+                "playerId": 8477447
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6408853401112,
+            "discreteClipFr": 6408852811112,
+            "firstName": {
+              "default": "Jack"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 11,
+            "highlightClip": 6408851824112,
+            "highlightClipFr": 6408852241112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-eichel-scores-goal-against-devon-levi-6408851824112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-eichel-marque-un-but-contre-devon-levi-6408852241112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Eichel"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8478403.png",
+            "name": {
+              "default": "J. Eichel"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8478403,
+            "strength": "ev",
+            "teamAbbrev": "VGK",
+            "timeInPeriod": "05:29"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 3,
+                "name": {
+                  "default": "C. Murphy"
+                },
+                "playerId": 8476473
+              },
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "R. Shea"
+                },
+                "playerId": 8478854
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6408852233112,
+            "discreteClipFr": 6408853496112,
+            "firstName": {
+              "cs": "Vasilij",
+              "default": "Vasily",
+              "fi": "Vasili",
+              "sk": "Vasilij"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 14,
+            "highlightClip": 6408853596112,
+            "highlightClipFr": 6408852245112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-podkolzin-scores-goal-against-carter-hart-6408853596112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-podkolzin-marque-un-but-contre-carter-hart-6408852245112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Podkolzin"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/EDM/8481617.png",
+            "name": {
+              "default": "V. Podkolzin"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8481617,
+            "strength": "ev",
+            "teamAbbrev": "EDM",
+            "timeInPeriod": "05:45"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 25,
+                "name": {
+                  "default": "M. Marner"
+                },
+                "playerId": 8478483
+              },
+              {
+                "assistsToDate": 6,
+                "name": {
+                  "default": "W. Karlsson"
+                },
+                "playerId": 8476448
+              }
+            ],
+            "awayScore": 5,
+            "discreteClip": 6408853147112,
+            "discreteClipFr": 6408852537112,
+            "firstName": {
+              "default": "Trevor"
+            },
+            "goalInGame": 2,
+            "goalModifier": "empty-net",
+            "goalsToDate": 9,
+            "highlightClip": 6408852711112,
+            "highlightClipFr": 6408853629112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-edm-connelly-scores-empty-net-goal-6408852711112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-edm-connelly-vgk-marque-un-but-dans-un-filet-desert-6408853629112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Connelly"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8484803.png",
+            "name": {
+              "default": "T. Connelly"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8484803,
+            "strength": "ev",
+            "teamAbbrev": "VGK",
+            "timeInPeriod": "17:28"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "EDM",
+          "id": 22,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+          "name": {
+            "default": "Oilers"
+          },
+          "score": 3,
+          "sog": 24
+        },
+        "id": 2026020385,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-11-25T01:00:00Z",
+        "threeMinRecap": "/video/vgk-at-edm-recap-6408853929112",
+        "threeMinRecapFr": "/fr/video/vgk-vs-edm-24-11-2026-resume-6408853748112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "US",
+            "id": 385,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/385-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/385-light.svg"
+            },
+            "market": "N",
+            "network": "TNT",
+            "sequenceNumber": 11
+          },
+          {
+            "countryCode": "US",
+            "id": 578,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/578-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/578-light.svg"
+            },
+            "market": "N",
+            "network": "HBO MAX",
+            "sequenceNumber": 19
+          },
+          {
+            "countryCode": "CA",
+            "id": 282,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/282-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/282-light.svg"
+            },
+            "market": "N",
+            "network": "SN",
+            "parentId": 282,
+            "sequenceNumber": 107
+          },
+          {
+            "countryCode": "CA",
+            "id": 281,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/281-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/281-light.svg"
+            },
+            "market": "N",
+            "network": "TVAS",
+            "sequenceNumber": 120
+          }
+        ],
+        "venue": {
+          "default": "Rogers Place"
+        },
+        "venueTimezone": "America/Edmonton",
+        "venueUTCOffset": "-06:00"
+      }
+    ],
+    "nextDate": "2026-11-25",
+    "oddsPartners": [
+      {
+        "accentColor": "#3AAA35",
+        "bgColor": "#14805E",
+        "country": "SE",
+        "imageUrl": "https://assets.nhle.com/betting_partner/unibet.svg",
+        "name": "Unibet",
+        "partnerId": 2,
+        "siteUrl": "https://www.unibet.se/betting/sports/filter/ice_hockey/nhl/all/matches",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#2497F2",
+        "country": "CZ",
+        "imageUrl": "https://assets.nhle.com/betting_partner/tipsport.svg",
+        "name": "Tipsport",
+        "partnerId": 3,
+        "siteUrl": "https://www.tipsport.cz/PartnerRedirectAction.do?pid=16961&sid=20360&bid=34954&tid=11268",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#0025F5",
+        "country": "FI",
+        "imageUrl": "https://assets.nhle.com/betting_partner/veikkaus.svg",
+        "name": "Veikkaus",
+        "partnerId": 6,
+        "siteUrl": "https://www.veikkaus.fi/fi/vedonlyonti/pitkaveto?t=3-2-1_NHL",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#0078ff",
+        "country": "CA",
+        "imageUrl": "https://assets.nhle.com/betting_partner/fanduel.svg",
+        "name": "FanDuel",
+        "partnerId": 7,
+        "siteUrl": "https://fanduel.com",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#E6E6E6",
+        "bgColor": "#000000",
+        "country": "DE",
+        "imageUrl": "https://assets.nhle.com/betting_partner/sportsradar.svg",
+        "name": "Sportradar",
+        "partnerId": 8,
+        "siteUrl": "https://sportradar.com",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#000000",
+        "country": "US",
+        "imageUrl": "https://assets.nhle.com/betting_partner/draftkings.svg",
+        "name": "DraftKings",
+        "partnerId": 9,
+        "siteUrl": "https://dksb.sng.link/As9kz/3i4d?_dl=https%3A%2F%2Fsportsbook.draftkings.com%2Fgateway%3Fs%3D333653091&pcid=427326&psn=1320&pcn=NHL&pscn=OddsWidget&pcrn=NoOffer&pscid=SP&wpcid=427326&wpsrc=1320&wpcn=NHL&wpscn=OddsWidget&wpcrn=NoOffer&wpscid=SP&_forward_params=1",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#ffffff",
+        "bgColor": "#f30d31",
+        "country": "SK",
+        "imageUrl": "https://assets.nhle.com/betting_partner/doxxbet.svg",
+        "name": "Doxxbet",
+        "partnerId": 10,
+        "siteUrl": "https://www.doxxbet.sk/sk/sportove-tipovanie-online/kurzy/ladovy-hokej/usa/nhl/?msID=21&mbID=27",
+        "textColor": "#202020"
+      }
+    ],
+    "prevDate": "2026-11-23"
+  },
+  "payload_sha256": "6ace59b97fbba1433cdb69b5a82609bc94016c4998085b6abd56e1838157ca96",
+  "retrieved_at": "2026-11-25T13:42:16.010324+00:00",
+  "snapshot_id": 16,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/score/now",
+  "validation_status": "VALID"
+}
