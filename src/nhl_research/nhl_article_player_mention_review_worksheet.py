@@ -33,13 +33,32 @@ SCHEDULE_REVIEW_FIELDS = (
     "candidate_team_game_ids", "nearest_candidate_team_game_start_utc",
     "schedule_observed_at_utc", "schedule_context_review_status",
 )
+PUBLICATION_FIELDS = {
+    "article_url", "published_at_utc", "publication_metadata_source",
+    "publication_time_status", "publication_age_minutes",
+    "publication_age_bucket", "review_status", "claim_currentness_status",
+}
+PUBLICATION_REVIEW_FIELDS = (
+    "published_at_utc", "publication_metadata_source",
+    "publication_time_status", "publication_age_minutes",
+    "publication_age_bucket", "publication_review_status",
+    "claim_currentness_status",
+)
+PUBLICATION_BUCKET_PRIORITY = {
+    "AGE_UNDER_24_HOURS": 0,
+    "AGE_1_TO_7_DAYS": 1,
+    "AGE_OVER_7_DAYS": 2,
+    "PUBLICATION_TIME_UNKNOWN": 3,
+    "PUBLICATION_TIME_INVALID": 4,
+    "PUBLICATION_TIMESTAMP_AFTER_CAPTURE_INVALID": 4,
+}
 REVIEW_FIELDS = (
     "review_priority", "article_url", "article_title", "captured_at_utc",
     "section_heading", "source_block_index", "source_record_id",
     "candidate_category", "trigger_phrase", "source_text", "matched_context",
     "matched_player_name", "matched_player_id", "matched_team_abbrev",
     "matched_position_code", "identity_match_status", *SCHEDULE_REVIEW_FIELDS,
-    "review_status", "reviewer_identity_status", "reviewer_game_status",
+    *PUBLICATION_REVIEW_FIELDS, "review_status", "reviewer_identity_status", "reviewer_game_status",
     "reviewer_claim_support_status", "reviewer_notes",
     "game_id", "game_identity_status", "participation_status",
 )
@@ -119,13 +138,57 @@ def _load_schedule_context(path: str | Path, source_rows: list[dict[str, str]]) 
     return context_by_key
 
 
+
+
+def _load_publication_metadata(path: str | Path, source_rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
+    rows = _read_csv(path, PUBLICATION_FIELDS, "Publication audit")
+    by_url: dict[str, dict[str, str]] = {}
+    for number, row in enumerate(rows, start=2):
+        url = row["article_url"]
+        if not url.startswith("https://"):
+            raise ValueError(f"Publication audit row {number}: article URL must use HTTPS")
+        if url in by_url:
+            raise ValueError(f"Publication audit row {number}: duplicate article URL")
+        if row["review_status"] != "UNREVIEWED" or row["claim_currentness_status"] != "NOT_ASSESSED":
+            raise ValueError(f"Publication audit row {number}: publication data must remain unreviewed")
+        if row["publication_time_status"] not in {
+            "VERIFIED_OFFICIAL_PAGE_METADATA", "PUBLICATION_TIME_UNKNOWN", "PUBLICATION_TIME_INVALID"
+        }:
+            raise ValueError(f"Publication audit row {number}: invalid publication status")
+        if row["publication_age_bucket"] not in PUBLICATION_BUCKET_PRIORITY:
+            raise ValueError(f"Publication audit row {number}: invalid publication age bucket")
+        if row["publication_age_minutes"]:
+            try:
+                age = float(row["publication_age_minutes"])
+            except ValueError as exc:
+                raise ValueError(f"Publication audit row {number}: invalid publication age") from exc
+            if age < 0:
+                raise ValueError(f"Publication audit row {number}: negative publication age")
+        if row["publication_time_status"] != "VERIFIED_OFFICIAL_PAGE_METADATA" and row["publication_age_minutes"]:
+            raise ValueError(f"Publication audit row {number}: unverified publication time cannot have an age")
+        by_url[url] = row
+    source_urls = {row["article_url"] for row in source_rows}
+    missing = source_urls - set(by_url)
+    extra = set(by_url) - source_urls
+    if missing or extra:
+        raise ValueError(
+            f"Publication audit must match mention article URLs exactly (missing={len(missing)}, extra={len(extra)})"
+        )
+    return by_url
+
+
 def build_article_player_mention_review_worksheet(
     input_csv: str | Path,
     output_csv: str | Path,
     report_json: str | Path,
     schedule_context_csv: str | Path | None = None,
+    publication_audit_csv: str | Path | None = None,
 ) -> dict[str, Any]:
     source_rows = _read_csv(input_csv, REQUIRED_FIELDS, "Player mention")
+    publication_by_url = (
+        _load_publication_metadata(publication_audit_csv, source_rows)
+        if publication_audit_csv is not None else {}
+    )
     context_by_key = (
         _load_schedule_context(schedule_context_csv, source_rows)
         if schedule_context_csv is not None else {}
@@ -160,6 +223,7 @@ def build_article_player_mention_review_worksheet(
             raise ValueError(f"Player mention row {number}: duplicate candidate record")
         seen.add(key)
         context = context_by_key.get(_context_key(row), {})
+        publication = publication_by_url.get(row["article_url"], {})
         output.append({
             "review_priority": str(PRIORITY.get(row["candidate_category"], 99)),
             **{field: row[field] for field in (
@@ -170,6 +234,13 @@ def build_article_player_mention_review_worksheet(
                 "matched_position_code", "identity_match_status",
             )},
             **{field: context.get(field, "") for field in SCHEDULE_REVIEW_FIELDS},
+            **{field: publication.get(field, "") for field in (
+                "published_at_utc", "publication_metadata_source",
+                "publication_time_status", "publication_age_minutes",
+                "publication_age_bucket",
+            )},
+            "publication_review_status": publication.get("review_status", ""),
+            "claim_currentness_status": publication.get("claim_currentness_status", ""),
             "review_status": "UNREVIEWED",
             "reviewer_identity_status": "",
             "reviewer_game_status": "",
@@ -181,6 +252,9 @@ def build_article_player_mention_review_worksheet(
         })
 
     output.sort(key=lambda row: (
+        0 if row["schedule_context_status"] == "TEAM_HAS_UPCOMING_SCHEDULED_GAME" else 1,
+        PUBLICATION_BUCKET_PRIORITY.get(row["publication_age_bucket"], 5),
+        float(row["publication_age_minutes"]) if row["publication_age_minutes"] else float("inf"),
         int(row["review_priority"]), row["article_title"],
         row["source_block_index"], row["matched_player_name"],
         row["matched_player_id"],
@@ -195,11 +269,16 @@ def build_article_player_mention_review_worksheet(
     categories = Counter(row["candidate_category"] for row in source_rows)
     identities = Counter(row["identity_match_status"] for row in source_rows)
     context_statuses = Counter(row["schedule_context_status"] for row in output if row["schedule_context_status"])
+    publication_statuses = Counter(row["publication_age_bucket"] for row in output if row["publication_age_bucket"])
     report: dict[str, Any] = {
         "input_rows": len(source_rows),
         "worksheet_rows": len(output),
         "schedule_context_rows_joined": len(context_by_key),
         "schedule_context_status_counts": dict(sorted(context_statuses.items())),
+        "publication_age_bucket_counts": dict(sorted(publication_statuses.items())),
+        "publication_audit_articles_joined": len(publication_by_url),
+        "publication_metadata_rows_joined": sum(bool(row["publication_time_status"]) for row in output),
+        "publication_claim_currentness_established": False,
         "identity_match_status_counts": dict(sorted(identities.items())),
         "candidate_category_counts": dict(sorted(categories.items())),
         "review_status": "UNREVIEWED",
@@ -232,15 +311,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build a review-only worksheet from official NHL article player mentions.")
     parser.add_argument("--input", required=True)
     parser.add_argument("--schedule-context", help="Optional team-level schedule-context CSV; never a game assignment.")
+    parser.add_argument("--publication-audit", help="Optional exact-URL publication audit CSV; age is a review-order hint only.")
     parser.add_argument("--output", default="data/processed/nhl_article_player_mention_review_worksheet.csv")
     parser.add_argument("--report", default="data/processed/nhl_article_player_mention_review_worksheet_report.json")
     args = parser.parse_args()
     report = build_article_player_mention_review_worksheet(
-        args.input, args.output, args.report, args.schedule_context
+        args.input, args.output, args.report, args.schedule_context, args.publication_audit
     )
     for field in (
         "input_rows", "worksheet_rows", "schedule_context_rows_joined",
-        "schedule_context_status_counts", "identity_match_status_counts",
+        "schedule_context_status_counts", "publication_age_bucket_counts",
+        "publication_audit_articles_joined", "identity_match_status_counts",
         "game_ids_assigned", "participation_claims_created",
         "evidence_ledger_modified", "status", "betting_status",
     ):
