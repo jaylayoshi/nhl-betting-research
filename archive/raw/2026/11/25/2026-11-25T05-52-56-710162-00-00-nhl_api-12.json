@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020396",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "UTA",
+      "commonName": {
+        "default": "Mammoth"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+      "id": 68,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+      "placeName": {
+        "default": "Utah"
+      },
+      "placeNameWithPreposition": {
+        "default": "Utah",
+        "fr": "de l'Utah"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-25",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "MIN",
+      "commonName": {
+        "default": "Wild"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+      "id": 30,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "placeName": {
+        "default": "Minnesota"
+      },
+      "placeNameWithPreposition": {
+        "default": "Minnesota",
+        "fr": "du Minnesota"
+      }
+    },
+    "id": 2026020396,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-26T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 783,
+        "market": "A",
+        "network": "Mammoth+",
+        "sequenceNumber": 210
+      },
+      {
+        "countryCode": "US",
+        "id": 758,
+        "market": "H",
+        "network": "Wild+",
+        "sequenceNumber": 211
+      },
+      {
+        "countryCode": "US",
+        "id": 558,
+        "market": "A",
+        "network": "Utah16",
+        "sequenceNumber": 394
+      },
+      {
+        "countryCode": "US",
+        "id": 648,
+        "market": "H",
+        "network": "MINNHL",
+        "sequenceNumber": 436
+      }
+    ],
+    "venue": {
+      "default": "Grand Casino Arena"
+    },
+    "venueLocation": {
+      "default": "St. Paul"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "52c98675d42759d941e7e23f18bd9dd208586b8cb772f9e699f53752f5ae673f",
+  "retrieved_at": "2026-11-25T05:52:56.710162+00:00",
+  "snapshot_id": 12,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020396/boxscore",
+  "validation_status": "VALID"
+}
