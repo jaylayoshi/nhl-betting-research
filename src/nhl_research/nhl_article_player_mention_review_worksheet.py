@@ -169,10 +169,9 @@ def _load_publication_metadata(path: str | Path, source_rows: list[dict[str, str
         by_url[url] = row
     source_urls = {row["article_url"] for row in source_rows}
     missing = source_urls - set(by_url)
-    extra = set(by_url) - source_urls
-    if missing or extra:
+    if missing:
         raise ValueError(
-            f"Publication audit must match mention article URLs exactly (missing={len(missing)}, extra={len(extra)})"
+            f"Publication audit is missing mention article URLs (missing={len(missing)})"
         )
     return by_url
 
