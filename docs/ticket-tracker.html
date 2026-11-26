@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NHL Ticket Tracker — Private Offline Ledger</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:1100px;margin:auto}
+header{margin-bottom:20px}h1{font-size:1.7rem;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 14px}
+.muted{color:#5b6578;font-size:.92rem}.notice{padding:12px 14px;background:#fff8df;border:1px solid #ead58c;border-radius:10px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.panel{background:white;border:1px solid #dce2ec;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 2px 8px #1720330a}
+label{display:block;font-size:.86rem;font-weight:650;margin:0 0 5px}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd3df;border-radius:8px;background:#fff;color:#172033}
+button{border:0;border-radius:8px;padding:10px 14px;background:#1d4ed8;color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#e8edf5;color:#1d293d}button.danger{background:#9f2535}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.leg{border:1px solid #e0e5ed;border-radius:10px;padding:14px;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.metric{background:#f6f8fb;border-radius:9px;padding:12px}.metric strong{display:block;font-size:1.35rem}
+.ticket{border:1px solid #dce2ec;border-radius:10px;padding:14px;margin:10px 0}
+.ticket-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{font-size:.78rem;background:#edf1f7;border-radius:20px;padding:4px 9px}
+.small{font-size:.84rem}.hidden{display:none}.legrow{padding:8px 0;border-top:1px solid #edf0f5}
+@media(max-width:600px){body{padding:12px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>NHL Ticket Tracker</h1>
+<div class="muted">A private, offline ledger for tickets you have already placed. It never places bets or connects to a sportsbook.</div>
+</header>
+<div class="notice"><strong>Privacy:</strong> Your entries stay in this browser on this device using local storage. They are not sent to GitHub or a server. Use “Export backup” regularly; clearing browser data or changing devices can erase the ledger.</div>
+<section class="panel">
+<h2>Performance overview</h2>
+<div class="cards" id="metrics"></div>
+<p class="muted small" id="roi-note">ROI uses only settled tickets with a recorded returned amount.</p>
+</section>
+<section class="panel">
+<h2>Record a placed ticket</h2>
+<form id="ticket-form">
+<div class="grid">
+<div><label for="book">Sportsbook</label><input id="book" value="Bet365" required></div>
+<div><label for="type">Ticket type</label><select id="type"><option value="SINGLE">Single</option><option value="SAME_GAME_PARLAY">Same-game parlay</option><option value="MULTI_GAME_PARLAY">Multi-game parlay</option></select></div>
+<div><label for="placed">Date/time placed</label><input id="placed" type="datetime-local" required></div>
+<div><label for="stake">Stake (CAD)</label><input id="stake" type="number" min="0.01" step="0.01" required></div>
+<div><label for="total-odds">Accepted total decimal odds</label><input id="total-odds" type="number" min="1.01" step="0.01" required></div>
+</div>
+<div id="legs">
+<div class="leg">
+<h3 class="small">Leg 1</h3>
+<div class="grid">
+<div><label>Game ID</label><input name="game_id" required></div>
+<div><label>Game date</label><input name="game_date" type="date" required></div>
+<div><label>Player</label><input name="player_name" required></div>
+<div><label>Player ID (optional)</label><input name="player_id"></div>
+<div><label>Market</label><select name="market"><option value="player_shots_on_goal">Shots on goal</option><option value="player_goals">Goals</option><option value="player_points">Points</option><option value="goalie_saves">Goalie saves</option><option value="player_hits">Hits</option><option value="other">Other</option></select></div>
+<div><label>Line</label><input name="line" type="number" step="0.5" required></div>
+<div><label>Side</label><select name="side"><option>OVER</option><option>UNDER</option><option>YES</option><option>NO</option></select></div>
+<div><label>Accepted odds (American, optional)</label><input name="american" type="number" step="1"></div>
+<div><label>Model probability (optional, %)</label><input name="probability" type="number" min="0" max="100" step="0.1"></div>
+</div>
+</div>
+</div>
+<div class="actions"><button type="button" class="secondary" id="add-leg">Add another leg</button><button type="submit">Save placed ticket</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="ticket-head"><h2>Ticket history</h2><span class="muted small" id="count"></span></div>
+<div id="tickets"></div>
+<div class="actions">
+<button type="button" class="secondary" id="export">Export backup</button>
+<label class="secondary" style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:8px;cursor:pointer">Import backup<input id="import" type="file" accept="application/json" style="display:none"></label>
+</div>
+</section>
+<footer class="muted small">Tracking only. Recorded outcomes do not automatically retrain the NHL models. Keep your original sportsbook settlement as the authority for parlay results.</footer>
+</div>
+<script>
+"use strict";
+const KEY="nhl_ticket_tracker_v1";
+let tickets=load();
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch{return[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(tickets));render()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(Number(n)||0)}
+function status(t){return t.result||"PENDING"}
+function render(){
+ const settled=tickets.filter(t=>t.result&&t.returned!==null&&t.returned!==undefined);
+ const stake=settled.reduce((a,t)=>a+t.stake,0),returned=settled.reduce((a,t)=>a+t.returned,0),net=returned-stake;
+ const wins=tickets.filter(t=>t.result==="WON").length,losses=tickets.filter(t=>t.result==="LOST").length;
+ document.getElementById("metrics").innerHTML=[
+ ["Tickets",tickets.length],["Settled",tickets.filter(t=>t.result).length],["Wins / losses",wins+" / "+losses],
+ ["Recorded stake",money(stake)],["Returned",money(returned)],["Net",money(net)],["ROI",stake?(net/stake*100).toFixed(1)+"%":"—"]
+ ].map(x=>'<div class="metric"><span class="muted small">'+x[0]+'</span><strong>'+esc(x[1])+'</strong></div>').join("");
+ document.getElementById("count").textContent=tickets.length+" total";
+ const root=document.getElementById("tickets");
+ if(!tickets.length){root.innerHTML='<p class="muted">No tickets recorded yet. Add a ticket above after placing it with your sportsbook.</p>';return}
+ root.innerHTML=[...tickets].reverse().map(t=>{
+  const legs=t.legs.map((l,i)=>'<div class="legrow small"><strong>'+esc(l.player)+'</strong> · '+esc(l.market)+' '+esc(l.side)+' '+esc(l.line)+' · '+esc(l.game_date)+' <span class="muted">('+esc(l.game_id)+')</span><br><span class="muted">Leg result: '+esc(l.result||"PENDING")+(l.actual!==undefined&&l.actual!==""?' · Actual: '+esc(l.actual):"")+'</span> <button class="secondary" data-leg="'+t.id+':'+i+'" style="padding:4px 8px;font-size:.78rem">Update leg</button></div>').join("");
+  return '<article class="ticket"><div class="ticket-head"><div><strong>'+esc(t.book)+' · '+esc(t.type.replaceAll("_"," "))+'</strong><div class="muted small">'+esc(new Date(t.placed).toLocaleString())+' · Stake '+money(t.stake)+' · Odds '+esc(t.odds)+'</div></div><span class="tag">'+esc(status(t))+'</span></div>'+legs+'<div class="actions"><button class="secondary" data-settle="'+t.id+'">Settle ticket</button></div>'+(t.result?'<p class="small muted">Returned: '+(t.returned===null?"not recorded":money(t.returned))+' · Net: '+(t.returned===null?"not calculated":money(t.returned-t.stake))+'</p>':"")+'</article>'
+ }).join("");
+}
+let legCount=1;
+document.getElementById("add-leg").addEventListener("click",()=>{
+ const source=document.querySelector(".leg"),clone=source.cloneNode(true);legCount++;
+ clone.querySelector("h3").textContent="Leg "+legCount;
+ clone.querySelectorAll("input").forEach(x=>x.value="");
+ document.getElementById("legs").appendChild(clone);
+});
+document.getElementById("ticket-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const type=document.getElementById("type").value;
+ const legs=[...document.querySelectorAll(".leg")].map(el=>{
+  const val=n=>el.querySelector('[name="'+n+'"]').value;
+  return {game_id:val("game_id").trim(),game_date:val("game_date"),player:val("player_name").trim(),player_id:val("player_id"),market:val("market"),line:Number(val("line")),side:val("side"),american:val("american")?Number(val("american")):null,probability:val("probability")?Number(val("probability"))/100:null,result:"PENDING"};
+ });
+ if(type==="SINGLE"&&legs.length!==1){alert("A single must contain exactly one leg.");return}
+ if(type==="SAME_GAME_PARLAY"&&new Set(legs.map(l=>l.game_id)).size!==1){alert("All same-game parlay legs must use the same Game ID.");return}
+ if(type==="MULTI_GAME_PARLAY"&&new Set(legs.map(l=>l.game_id)).size<2){alert("A multi-game parlay must contain at least two different Game IDs.");return}
+ const stake=Number(document.getElementById("stake").value),odds=Number(document.getElementById("total-odds").value);
+ if(!(stake>0&&odds>1)){alert("Enter a positive stake and decimal odds greater than 1.");return}
+ tickets.push({id:crypto.randomUUID(),book:document.getElementById("book").value.trim(),type,placed:new Date(document.getElementById("placed").value).toISOString(),stake,odds,legs,result:null,returned:null});
+ persist();e.target.reset();document.getElementById("book").value="Bet365";document.getElementById("legs").innerHTML=sourceLeg();legCount=1;
+});
+function sourceLeg(){return document.querySelector(".leg")?.outerHTML||""}
+document.getElementById("tickets").addEventListener("click",e=>{
+ const settle=e.target.closest("[data-settle]");if(settle){const t=tickets.find(x=>x.id===settle.dataset.settle);if(!t)return;
+  const result=prompt("Final sportsbook ticket result: WON, LOST, PUSH, or VOID", "WON");if(!result)return;
+  const r=result.toUpperCase();if(!["WON","LOST","PUSH","VOID"].includes(r)){alert("Use WON, LOST, PUSH, or VOID.");return}
+  const returned=prompt("Total amount returned including stake (enter 0 for a loss). Leave blank if unknown:",r==="LOST"?"0":"");
+  if(returned!==null&&returned.trim()!==""&&(!Number.isFinite(Number(returned))||Number(returned)<0)){alert("Returned amount must be zero or greater.");return}
+  t.result=r;t.returned=returned===null||returned.trim()===""?null:Number(returned);t.settledAt=new Date().toISOString();persist();return;
+ }
+ const leg=e.target.closest("[data-leg]");if(leg){const [id,index]=leg.dataset.leg.split(":");const t=tickets.find(x=>x.id===id),l=t?.legs[Number(index)];if(!l)return;
+  const result=prompt("Leg result: WON, LOST, PUSH, or VOID",l.result||"WON");if(!result)return;
+  const r=result.toUpperCase();if(!["WON","LOST","PUSH","VOID"].includes(r)){alert("Use WON, LOST, PUSH, or VOID.");return}
+  const actual=prompt("Actual player statistic (optional):",l.actual??"");l.result=r;if(actual!==null&&actual.trim()!=="")l.actual=actual.trim();l.events=l.events||[];l.events.push({result:r,actual:l.actual??null,at:new Date().toISOString()});persist();
+ }
+});
+document.getElementById("export").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify({format:"nhl-ticket-tracker-v1",exported_at:new Date().toISOString(),tickets},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nhl-ticket-tracker-backup.json";a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById("import").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.tickets;
+  if(!Array.isArray(incoming)||incoming.some(t=>!t.id||!Array.isArray(t.legs)))throw new Error("This file is not a valid ticket tracker backup.");
+  if(!confirm("Import "+incoming.length+" tickets? Existing records with the same IDs will be replaced; other records will be kept."))return;
+  const map=new Map(tickets.map(t=>[t.id,t]));incoming.forEach(t=>map.set(t.id,t));tickets=[...map.values()];persist();alert("Backup imported.");
+ }catch(err){alert(err.message||"Could not import this backup.")}finally{e.target.value=""}
+});
+render();
+</script>
+</body></html>
