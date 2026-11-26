@@ -105,3 +105,54 @@ def test_roi_excludes_settled_tickets_without_actual_return_amount(tmp_path):
     assert report["settled_ticket_count"] == 1
     assert report["settled_tickets_with_return_data"] == 0
     assert report["roi"] is None
+
+
+
+def test_template_command_writes_starter_json(tmp_path):
+    import json
+    from nhl_research.ticket_tracking import main
+
+    output = tmp_path / "ticket.json"
+    assert main(["template", "--output", str(output)]) == 0
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    assert payload["ticket_type"] == "SINGLE"
+    assert len(payload["legs"]) == 1
+    assert payload["currency"] == "CAD"
+
+
+def test_cli_add_ticket_then_report(tmp_path, capsys):
+    import json
+    from nhl_research.ticket_tracking import main
+
+    database = tmp_path / "private" / "tickets.sqlite3"
+    payload = {
+        "sportsbook": "Bet365",
+        "ticket_type": "SINGLE",
+        "accepted_total_decimal_odds": 1.9,
+        "stake": 10,
+        "placed_at_utc": "2026-11-25T18:00:00Z",
+        "legs": [_leg()],
+    }
+    source = tmp_path / "ticket.json"
+    source.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert main(["--database", str(database), "add-ticket", "--input", str(source)]) == 0
+    created = json.loads(capsys.readouterr().out)
+    assert created["status"] == "RECORDED"
+    assert len(created["leg_ids"]) == 1
+
+    assert main(["--database", str(database), "report"]) == 0
+    report_output = capsys.readouterr().out
+    assert '"ticket_count": 1' in report_output
+    assert "NO_BET" in report_output
+
+
+def test_cli_rejects_invalid_ticket_json(tmp_path):
+    import json
+    from nhl_research.ticket_tracking import main
+
+    source = tmp_path / "ticket.json"
+    source.write_text(json.dumps({"bad": "payload"}), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        main(["--database", str(tmp_path / "tickets.sqlite3"),
+              "add-ticket", "--input", str(source)])
