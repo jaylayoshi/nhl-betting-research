@@ -1,0 +1,85 @@
+{
+  "event_id": "2026020405",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "VAN",
+      "commonName": {
+        "default": "Canucks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+      "id": 23,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "placeName": {
+        "default": "Vancouver"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vancouver",
+        "fr": "de Vancouver"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-27",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "PHI",
+      "commonName": {
+        "default": "Flyers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+      "id": 4,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+      "placeName": {
+        "default": "Philadelphia",
+        "fr": "Philadelphie"
+      },
+      "placeNameWithPreposition": {
+        "default": "Philadelphia",
+        "fr": "de Philadelphie"
+      }
+    },
+    "id": 2026020405,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-27T20:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 290,
+        "market": "N",
+        "network": "SNP",
+        "sequenceNumber": 33
+      },
+      {
+        "countryCode": "CA",
+        "id": 284,
+        "market": "N",
+        "network": "SN1",
+        "sequenceNumber": 113
+      },
+      {
+        "countryCode": "US",
+        "id": 322,
+        "market": "H",
+        "network": "NBCSP",
+        "sequenceNumber": 402
+      }
+    ],
+    "venue": {
+      "default": "Xfinity Mobile Arena"
+    },
+    "venueLocation": {
+      "default": "Philadelphia",
+      "fr": "Philadelphie"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "68479a2f6d0ecbeb29b21a0db39740979669503a3218f0553ae3147be680b02d",
+  "retrieved_at": "2026-11-26T08:28:27.243386+00:00",
+  "snapshot_id": 7,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020405/boxscore",
+  "validation_status": "VALID"
+}
