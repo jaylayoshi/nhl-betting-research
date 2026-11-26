@@ -291,7 +291,7 @@ def _load_json(path: str) -> dict[str, Any]:
 def _write_json(path: str, value: dict[str, Any]) -> None:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(value, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    target.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def _ticket_template() -> dict[str, Any]:
@@ -362,7 +362,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "add-ticket":
             payload = _load_json(args.input)
-            ticket_id = add_ticket(connection, **payload)
+            try:
+                ticket_id = add_ticket(connection, **payload)
+            except TypeError as exc:
+                raise ValueError(
+                    "Ticket JSON contains unsupported or misspelled fields, or is missing required fields."
+                ) from exc
             leg_ids = [row["leg_id"] for row in connection.execute(
                 "SELECT leg_id FROM legs WHERE ticket_id=? ORDER BY rowid", (ticket_id,)).fetchall()]
             print(json.dumps({"ticket_id": ticket_id, "leg_ids": leg_ids, "status": "RECORDED"}, indent=2))
