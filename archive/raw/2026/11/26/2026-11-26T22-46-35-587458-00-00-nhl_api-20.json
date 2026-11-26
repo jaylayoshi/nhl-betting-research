@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020402",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "UTA",
+      "commonName": {
+        "default": "Mammoth"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+      "id": 68,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+      "placeName": {
+        "default": "Utah"
+      },
+      "placeNameWithPreposition": {
+        "default": "Utah",
+        "fr": "de l'Utah"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-27",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NSH",
+      "commonName": {
+        "default": "Predators"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+      "id": 18,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "placeName": {
+        "default": "Nashville"
+      },
+      "placeNameWithPreposition": {
+        "default": "Nashville",
+        "fr": "de Nashville"
+      },
+      "score": 0
+    },
+    "id": 2026020402,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-27T18:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 783,
+        "market": "A",
+        "network": "Mammoth+",
+        "sequenceNumber": 210
+      },
+      {
+        "countryCode": "US",
+        "id": 558,
+        "market": "A",
+        "network": "Utah16",
+        "sequenceNumber": 394
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "H",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Bridgestone Arena"
+    },
+    "venueLocation": {
+      "default": "Nashville"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "8b95bde09faca76663b3a86c0fd758567ba41ab9a880c26765d9030c232ffd6b",
+  "retrieved_at": "2026-11-26T22:46:35.587458+00:00",
+  "snapshot_id": 20,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020402/play-by-play",
+  "validation_status": "VALID"
+}
