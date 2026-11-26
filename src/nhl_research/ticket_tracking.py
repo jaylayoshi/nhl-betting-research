@@ -278,19 +278,112 @@ def build_report(connection: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Report on manually recorded NHL tickets and results.")
-    parser.add_argument("--database", default="data/private/ticket_tracking.sqlite3")
-    parser.add_argument("--report", default="data/private/ticket_tracking_report.json")
-    args = parser.parse_args()
+def _load_json(path: str) -> dict[str, Any]:
+    try:
+        value = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Could not read valid JSON input from {path}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ValueError("JSON input must contain an object.")
+    return value
+
+
+def _write_json(path: str, value: dict[str, Any]) -> None:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(value, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+
+
+def _ticket_template() -> dict[str, Any]:
+    return {
+        "sportsbook": "Bet365",
+        "ticket_type": "SINGLE",
+        "accepted_total_decimal_odds": 1.90,
+        "stake": 10.00,
+        "currency": "CAD",
+        "placed_at_utc": "2026-11-26T16:00:00Z",
+        "notes": "",
+        "legs": [{
+            "game_id": "REPLACE_WITH_NHL_GAME_ID",
+            "game_date": "2026-11-26",
+            "player_id": "REPLACE_WITH_NHL_PLAYER_ID",
+            "player_name": "REPLACE_WITH_PLAYER_NAME",
+            "market": "player_shots_on_goal",
+            "line": 2.5,
+            "side": "OVER",
+            "accepted_american_odds": -110,
+            "accepted_decimal_odds": 1.91,
+            "model_probability": None,
+            "model_version": None,
+            "recommendation_id": None
+        }]
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Track manually placed NHL tickets and results. This tool never places bets."
+    )
+    parser.add_argument("--database", default="data/private/ticket_tracking.sqlite3",
+                        help="Local private database path (default: data/private/ticket_tracking.sqlite3).")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    template = commands.add_parser("template", help="Write a starter ticket JSON file.")
+    template.add_argument("--output", default="data/private/new_ticket.json")
+
+    add = commands.add_parser("add-ticket", help="Record a ticket from a completed JSON input file.")
+    add.add_argument("--input", required=True, help="Path to the ticket JSON file.")
+
+    settle_ticket = commands.add_parser("settle-ticket", help="Record the sportsbook's final ticket settlement.")
+    settle_ticket.add_argument("--ticket-id", required=True)
+    settle_ticket.add_argument("--result", required=True, choices=("WON", "LOST", "PUSH", "VOID"))
+    settle_ticket.add_argument("--returned-amount", type=float,
+                               help="Total amount returned, including stake; enter 0 for a loss.")
+    settle_ticket.add_argument("--recorded-at-utc", required=True)
+    settle_ticket.add_argument("--note", default="")
+
+    settle_leg = commands.add_parser("settle-leg", help="Append an individual leg result.")
+    settle_leg.add_argument("--leg-id", required=True)
+    settle_leg.add_argument("--result", required=True, choices=tuple(sorted(VALID_RESULTS)))
+    settle_leg.add_argument("--recorded-at-utc", required=True)
+    settle_leg.add_argument("--actual-stat", type=float)
+    settle_leg.add_argument("--note", default="")
+
+    commands.add_parser("report", help="Print a summary of tracked tickets and results.")
+    args = parser.parse_args(argv)
+
+    if args.command == "template":
+        _write_json(args.output, _ticket_template())
+        print(f"Starter ticket template written to {args.output}")
+        print("Replace the example values with the details from a ticket you have already placed.")
+        return 0
+
     connection = connect(args.database)
     try:
-        report = build_report(connection)
-        path = Path(args.report)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        print(json.dumps(report, indent=2, sort_keys=True))
-        print("Tracking only; no betting recommendations generated. Betting status: NO_BET")
+        if args.command == "add-ticket":
+            payload = _load_json(args.input)
+            ticket_id = add_ticket(connection, **payload)
+            leg_ids = [row["leg_id"] for row in connection.execute(
+                "SELECT leg_id FROM legs WHERE ticket_id=? ORDER BY rowid", (ticket_id,)).fetchall()]
+            print(json.dumps({"ticket_id": ticket_id, "leg_ids": leg_ids, "status": "RECORDED"}, indent=2))
+        elif args.command == "settle-ticket":
+            event_id = record_ticket_result(
+                connection, ticket_id=args.ticket_id, result=args.result,
+                recorded_at_utc=args.recorded_at_utc,
+                returned_amount=args.returned_amount, note=args.note)
+            print(json.dumps({"ticket_id": args.ticket_id, "event_id": event_id, "status": "RECORDED"}, indent=2))
+        elif args.command == "settle-leg":
+            event_id = record_leg_result(
+                connection, leg_id=args.leg_id, result=args.result,
+                recorded_at_utc=args.recorded_at_utc, actual_stat=args.actual_stat, note=args.note)
+            print(json.dumps({"leg_id": args.leg_id, "event_id": event_id, "status": "RECORDED"}, indent=2))
+        else:
+            report = build_report(connection)
+            _write_json("data/private/ticket_tracking_report.json", report)
+            print(json.dumps(report, indent=2, sort_keys=True))
+            print("Tracking only; no betting recommendations generated. Betting status: NO_BET")
+    except (ValueError, sqlite3.IntegrityError) as exc:
+        parser.error(str(exc))
     finally:
         connection.close()
     return 0
