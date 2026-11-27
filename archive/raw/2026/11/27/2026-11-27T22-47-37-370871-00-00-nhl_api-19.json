@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020429",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "VAN",
+      "commonName": {
+        "default": "Canucks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+      "id": 23,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "placeName": {
+        "default": "Vancouver"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vancouver",
+        "fr": "de Vancouver"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-29",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "BOS",
+      "commonName": {
+        "default": "Bruins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+      "id": 6,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+      "placeName": {
+        "default": "Boston"
+      },
+      "placeNameWithPreposition": {
+        "default": "Boston",
+        "fr": "de Boston"
+      }
+    },
+    "id": 2026020429,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-29T22:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 31,
+        "market": "H",
+        "network": "NESN",
+        "sequenceNumber": 418
+      }
+    ],
+    "venue": {
+      "default": "TD Garden"
+    },
+    "venueLocation": {
+      "default": "Boston"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "c0a82083abc3bde749b4e63242429d9a46e2b152bd1743fe2b8bfbf6700a6bb5",
+  "retrieved_at": "2026-11-27T22:47:37.370871+00:00",
+  "snapshot_id": 19,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020429/boxscore",
+  "validation_status": "VALID"
+}
