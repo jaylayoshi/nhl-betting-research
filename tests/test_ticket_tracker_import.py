@@ -11,7 +11,7 @@ def _browser_ticket(**overrides):
         "result": "WON", "returned": 18, "settledAt": "2026-11-28T00:00:00Z",
         "legs": [{
             "game_id": "2026020001", "game_date": "2026-11-27",
-            "player_id": "8478402", "player": "Example Player",
+            "player_id": "8478402", "player": "Connor McDavid",
             "market": "player_shots_on_goal", "line": 2.5, "side": "OVER",
             "american": -110, "probability": 0.61, "result": "WON", "actual": "4",
         }],
