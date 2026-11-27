@@ -140,31 +140,44 @@ def import_backup(connection: sqlite3.Connection, payload: dict[str, Any]) -> di
                     accepted_total_decimal_odds=item["odds"], stake=item["stake"],
                     legs=item["legs"], placed_at_utc=item["placed_at_utc"], ticket_id=stable_id,
                 )
-                leg_rows = connection.execute(
-                    "SELECT leg_id FROM legs WHERE ticket_id=? ORDER BY rowid", (ticket_id,)
-                ).fetchall()
-                for leg_row, source_leg in zip(leg_rows, raw["legs"]):
-                    result = str(source_leg.get("result") or "PENDING").upper()
-                    if result in {"WON", "LOST", "PUSH", "VOID"}:
-                        record_leg_result(
-                            connection, leg_id=leg_row["leg_id"], result=result,
-                            recorded_at_utc=_utc(source_leg.get("events", [{}])[-1].get("at")
-                                                 if source_leg.get("events") else item["placed_at_utc"],
-                                                 "leg result timestamp"),
-                            actual_stat=_number(source_leg["actual"], "actual stat")
-                                if source_leg.get("actual") not in (None, "") else None,
-                        )
-                result = str(item["result"] or "").upper()
-                if result in {"WON", "LOST", "PUSH", "VOID"}:
-                    record_ticket_result(
-                        connection, ticket_id=ticket_id, result=result,
-                        recorded_at_utc=_utc(item["settled_at"] or item["placed_at_utc"], "settledAt"),
-                        returned_amount=_number(item["returned"], "returned")
-                            if item["returned"] is not None else None,
-                        note="Imported from browser ticket tracker backup.",
-                    )
             else:
                 ticket_id = stable_id
+
+            # Resume safely after an interrupted import: only append a final result
+            # when the latest ledger event for that item is still PENDING.
+            leg_rows = connection.execute(
+                "SELECT leg_id FROM legs WHERE ticket_id=? ORDER BY rowid", (ticket_id,)
+            ).fetchall()
+            if len(leg_rows) != len(raw["legs"]):
+                raise ValueError("Existing imported ticket has an unexpected leg count.")
+            for leg_row, source_leg in zip(leg_rows, raw["legs"]):
+                latest = connection.execute(
+                    """SELECT result FROM leg_result_events WHERE leg_id=?
+                    ORDER BY event_id DESC LIMIT 1""", (leg_row["leg_id"],)
+                ).fetchone()
+                result = str(source_leg.get("result") or "PENDING").upper()
+                if latest and latest["result"] == "PENDING" and result in {"WON", "LOST", "PUSH", "VOID"}:
+                    record_leg_result(
+                        connection, leg_id=leg_row["leg_id"], result=result,
+                        recorded_at_utc=_utc(source_leg.get("events", [{}])[-1].get("at")
+                                             if source_leg.get("events") else item["placed_at_utc"],
+                                             "leg result timestamp"),
+                        actual_stat=_number(source_leg["actual"], "actual stat")
+                            if source_leg.get("actual") not in (None, "") else None,
+                    )
+            latest_ticket = connection.execute(
+                """SELECT result FROM ticket_result_events WHERE ticket_id=?
+                ORDER BY event_id DESC LIMIT 1""", (ticket_id,)
+            ).fetchone()
+            result = str(item["result"] or "").upper()
+            if latest_ticket and latest_ticket["result"] == "PENDING" and result in {"WON", "LOST", "PUSH", "VOID"}:
+                record_ticket_result(
+                    connection, ticket_id=ticket_id, result=result,
+                    recorded_at_utc=_utc(item["settled_at"] or item["placed_at_utc"], "settledAt"),
+                    returned_amount=_number(item["returned"], "returned")
+                        if item["returned"] is not None else None,
+                    note="Imported from browser ticket tracker backup.",
+                )
             with connection:
                 connection.execute(
                     "INSERT OR IGNORE INTO browser_ticket_imports(external_ticket_id,ticket_id,imported_at_utc) VALUES(?,?,?)",
