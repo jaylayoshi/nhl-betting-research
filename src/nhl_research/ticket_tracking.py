@@ -121,7 +121,8 @@ def connect(database_path: str | Path) -> sqlite3.Connection:
 def add_ticket(connection: sqlite3.Connection, *, sportsbook: str, ticket_type: str,
                accepted_total_decimal_odds: float, stake: float,
                legs: list[dict[str, Any]], placed_at_utc: str,
-               currency: str = "CAD", notes: str = "") -> str:
+               currency: str = "CAD", notes: str = "",
+               ticket_id: str | None = None) -> str:
     """Append a placed ticket and its legs atomically; no bet is placed by this function."""
     ticket_type = str(ticket_type).strip().upper()
     if ticket_type not in VALID_TYPES:
@@ -135,7 +136,9 @@ def add_ticket(connection: sqlite3.Connection, *, sportsbook: str, ticket_type: 
     odds = _positive_number(accepted_total_decimal_odds, "accepted_total_decimal_odds", 1.0)
     stake_value = _positive_number(stake, "stake")
     placed = _utc(placed_at_utc, "placed_at_utc")
-    ticket_id = str(uuid.uuid4())
+    ticket_id = str(ticket_id or uuid.uuid4())
+    if connection.execute("SELECT 1 FROM tickets WHERE ticket_id=?", (ticket_id,)).fetchone():
+        raise ValueError(f"Ticket ID already exists: {ticket_id}")
     prepared: list[dict[str, Any]] = []
     for index, leg in enumerate(legs, start=1):
         required = ("game_id", "game_date", "player_id", "player_name", "market", "line", "side")
