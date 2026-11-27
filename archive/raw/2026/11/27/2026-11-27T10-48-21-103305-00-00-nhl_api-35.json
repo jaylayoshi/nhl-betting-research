@@ -1,0 +1,99 @@
+{
+  "event_id": "2026020405",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "VAN",
+      "commonName": {
+        "default": "Canucks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+      "id": 23,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "placeName": {
+        "default": "Vancouver"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vancouver",
+        "fr": "de Vancouver"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-27",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "PHI",
+      "commonName": {
+        "default": "Flyers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+      "id": 4,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+      "placeName": {
+        "default": "Philadelphia",
+        "fr": "Philadelphie"
+      },
+      "placeNameWithPreposition": {
+        "default": "Philadelphia",
+        "fr": "de Philadelphie"
+      },
+      "score": 0
+    },
+    "id": 2026020405,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-27T20:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 290,
+        "market": "N",
+        "network": "SNP",
+        "sequenceNumber": 33
+      },
+      {
+        "countryCode": "CA",
+        "id": 284,
+        "market": "N",
+        "network": "SN1",
+        "sequenceNumber": 113
+      },
+      {
+        "countryCode": "US",
+        "id": 322,
+        "market": "H",
+        "network": "NBCSP",
+        "sequenceNumber": 402
+      }
+    ],
+    "venue": {
+      "default": "Xfinity Mobile Arena"
+    },
+    "venueLocation": {
+      "default": "Philadelphia",
+      "fr": "Philadelphie"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "3eba5fb0d36b374b5ba8651ae2a24f100a0008c789382acb5e9a535db2e94a06",
+  "retrieved_at": "2026-11-27T10:48:21.103305+00:00",
+  "snapshot_id": 35,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020405/play-by-play",
+  "validation_status": "VALID"
+}
