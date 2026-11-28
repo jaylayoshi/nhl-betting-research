@@ -1,0 +1,710 @@
+{
+  "event_id": "2026020421",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "OTT",
+      "commonName": {
+        "default": "Senators",
+        "fr": "Sénateurs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+      "id": 9,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+      "placeName": {
+        "default": "Ottawa"
+      },
+      "placeNameWithPreposition": {
+        "default": "Ottawa",
+        "fr": "d'Ottawa"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-28",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "CAR",
+      "commonName": {
+        "default": "Hurricanes"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+      "id": 12,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+      "placeName": {
+        "default": "Carolina",
+        "fr": "Caroline"
+      },
+      "placeNameWithPreposition": {
+        "default": "Carolina",
+        "fr": "de la Caroline"
+      },
+      "score": 0
+    },
+    "id": 2026020421,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [
+      {
+        "firstName": {
+          "default": "Claude"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8473512.png",
+        "lastName": {
+          "default": "Giroux"
+        },
+        "playerId": 8473512,
+        "positionCode": "R",
+        "sweaterNumber": 28,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Jordan"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8473533.png",
+        "lastName": {
+          "default": "Staal"
+        },
+        "playerId": 8473533,
+        "positionCode": "C",
+        "sweaterNumber": 11,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Nicolas"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8475235.png",
+        "lastName": {
+          "default": "Deslauriers"
+        },
+        "playerId": 8475235,
+        "positionCode": "L",
+        "sweaterNumber": 44,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Taylor"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8475791.png",
+        "lastName": {
+          "default": "Hall"
+        },
+        "playerId": 8475791,
+        "positionCode": "L",
+        "sweaterNumber": 71,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Nick"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8476393.png",
+        "lastName": {
+          "default": "Cousins"
+        },
+        "playerId": 8476393,
+        "positionCode": "C",
+        "sweaterNumber": 21,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Mark"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8476873.png",
+        "lastName": {
+          "default": "Jankowski"
+        },
+        "playerId": 8476873,
+        "positionCode": "L",
+        "sweaterNumber": 77,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Shayne"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8476906.png",
+        "lastName": {
+          "default": "Gostisbehere"
+        },
+        "playerId": 8476906,
+        "positionCode": "D",
+        "sweaterNumber": 4,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Jordan"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8476921.png",
+        "lastName": {
+          "default": "Martinook"
+        },
+        "playerId": 8476921,
+        "positionCode": "L",
+        "sweaterNumber": 48,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Jaccob"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8476958.png",
+        "lastName": {
+          "default": "Slavin"
+        },
+        "playerId": 8476958,
+        "positionCode": "D",
+        "sweaterNumber": 74,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Linus"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8476999.png",
+        "lastName": {
+          "default": "Ullmark"
+        },
+        "playerId": 8476999,
+        "positionCode": "G",
+        "sweaterNumber": 35,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "cs": "André",
+          "default": "Andre",
+          "sk": "André",
+          "sv": "André"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8477444.png",
+        "lastName": {
+          "default": "Burakovsky"
+        },
+        "playerId": 8477444,
+        "positionCode": "L",
+        "sweaterNumber": 95,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "William"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8477478.png",
+        "lastName": {
+          "default": "Carrier"
+        },
+        "playerId": 8477478,
+        "positionCode": "L",
+        "sweaterNumber": 28,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Nikolaj"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8477940.png",
+        "lastName": {
+          "default": "Ehlers"
+        },
+        "playerId": 8477940,
+        "positionCode": "L",
+        "sweaterNumber": 27,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Michael"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8478020.png",
+        "lastName": {
+          "default": "Amadio"
+        },
+        "playerId": 8478020,
+        "positionCode": "R",
+        "sweaterNumber": 22,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Hayden"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8478173.png",
+        "lastName": {
+          "default": "Hodgson"
+        },
+        "playerId": 8478173,
+        "positionCode": "R",
+        "sweaterNumber": 42,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Sebastian"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8478427.png",
+        "lastName": {
+          "default": "Aho"
+        },
+        "playerId": 8478427,
+        "positionCode": "C",
+        "sweaterNumber": 20,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Thomas"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8478469.png",
+        "lastName": {
+          "default": "Chabot"
+        },
+        "playerId": 8478469,
+        "positionCode": "D",
+        "sweaterNumber": 72,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Jalen"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8478970.png",
+        "lastName": {
+          "default": "Chatfield"
+        },
+        "playerId": 8478970,
+        "positionCode": "D",
+        "sweaterNumber": 5,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Juuso"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8479976.png",
+        "lastName": {
+          "de": "Valimaki",
+          "default": "Välimäki",
+          "es": "Valimaki",
+          "fr": "Valimaki"
+        },
+        "playerId": 8479976,
+        "positionCode": "D",
+        "sweaterNumber": 8,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Fabian"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8480188.png",
+        "lastName": {
+          "default": "Zetterlund"
+        },
+        "playerId": 8480188,
+        "positionCode": "L",
+        "sweaterNumber": 20,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Drake"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8480208.png",
+        "lastName": {
+          "default": "Batherson"
+        },
+        "playerId": 8480208,
+        "positionCode": "R",
+        "sweaterNumber": 19,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Sean"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8480336.png",
+        "lastName": {
+          "default": "Walker"
+        },
+        "playerId": 8480336,
+        "positionCode": "D",
+        "sweaterNumber": 26,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Eric"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8480762.png",
+        "lastName": {
+          "default": "Robinson"
+        },
+        "playerId": 8480762,
+        "positionCode": "L",
+        "sweaterNumber": 50,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "K'Andre"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8480817.png",
+        "lastName": {
+          "default": "Miller"
+        },
+        "playerId": 8480817,
+        "positionCode": "D",
+        "sweaterNumber": 19,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Jesperi"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8480829.png",
+        "lastName": {
+          "default": "Kotkaniemi"
+        },
+        "playerId": 8480829,
+        "positionCode": "C",
+        "sweaterNumber": 82,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "cs": "Andrej",
+          "default": "Andrei",
+          "sk": "Andrej"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8480830.png",
+        "lastName": {
+          "cs": "Svečnikov",
+          "default": "Svechnikov",
+          "fi": "Svetshnikov",
+          "sk": "Svečnikov"
+        },
+        "playerId": 8480830,
+        "positionCode": "R",
+        "sweaterNumber": 37,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Samuel"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8481035.png",
+        "lastName": {
+          "default": "Ersson"
+        },
+        "playerId": 8481035,
+        "positionCode": "G",
+        "sweaterNumber": 30,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Dylan"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8481528.png",
+        "lastName": {
+          "default": "Cozens"
+        },
+        "playerId": 8481528,
+        "positionCode": "C",
+        "sweaterNumber": 24,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Philip"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8481577.png",
+        "lastName": {
+          "default": "Tomasino"
+        },
+        "playerId": 8481577,
+        "positionCode": "R",
+        "sweaterNumber": 62,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Shane"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8481596.png",
+        "lastName": {
+          "default": "Pinto"
+        },
+        "playerId": 8481596,
+        "positionCode": "C",
+        "sweaterNumber": 12,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Jordan"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8481606.png",
+        "lastName": {
+          "default": "Spence"
+        },
+        "playerId": 8481606,
+        "positionCode": "D",
+        "sweaterNumber": 10,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "cs": "Pjotr",
+          "default": "Pyotr",
+          "fi": "Pjotr",
+          "sk": "Pjotr"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8481611.png",
+        "lastName": {
+          "default": "Kochetkov",
+          "fi": "Kotshetkov"
+        },
+        "playerId": 8481611,
+        "positionCode": "G",
+        "sweaterNumber": 52,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Ridly"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8482092.png",
+        "lastName": {
+          "default": "Greig"
+        },
+        "playerId": 8482092,
+        "positionCode": "C",
+        "sweaterNumber": 71,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Seth"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8482093.png",
+        "lastName": {
+          "default": "Jarvis"
+        },
+        "playerId": 8482093,
+        "positionCode": "R",
+        "sweaterNumber": 24,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Tyler"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8482095.png",
+        "lastName": {
+          "default": "Kleven"
+        },
+        "playerId": 8482095,
+        "positionCode": "D",
+        "sweaterNumber": 43,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Alexander"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8482100.png",
+        "lastName": {
+          "default": "Nikishin"
+        },
+        "playerId": 8482100,
+        "positionCode": "D",
+        "sweaterNumber": 21,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Jake"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8482105.png",
+        "lastName": {
+          "default": "Sanderson"
+        },
+        "playerId": 8482105,
+        "positionCode": "D",
+        "sweaterNumber": 85,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Tim"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8482116.png",
+        "lastName": {
+          "default": "Stützle"
+        },
+        "playerId": 8482116,
+        "positionCode": "C",
+        "sweaterNumber": 18,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "cs": "Arťom",
+          "default": "Artem",
+          "fi": "Artjom",
+          "sk": "Arťom"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8482245.png",
+        "lastName": {
+          "default": "Zub"
+        },
+        "playerId": 8482245,
+        "positionCode": "D",
+        "sweaterNumber": 2,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Logan"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8482702.png",
+        "lastName": {
+          "default": "Stankoven"
+        },
+        "playerId": 8482702,
+        "positionCode": "C",
+        "sweaterNumber": 22,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Jackson"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8482809.png",
+        "lastName": {
+          "default": "Blake"
+        },
+        "playerId": 8482809,
+        "positionCode": "R",
+        "sweaterNumber": 53,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Brandon"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/CAR/8483548.png",
+        "lastName": {
+          "default": "Bussi"
+        },
+        "playerId": 8483548,
+        "positionCode": "G",
+        "sweaterNumber": 32,
+        "teamId": 12
+      },
+      {
+        "firstName": {
+          "default": "Stephen"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8483676.png",
+        "lastName": {
+          "default": "Halliday"
+        },
+        "playerId": 8483676,
+        "positionCode": "C",
+        "sweaterNumber": 34,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Nikolas"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8484321.png",
+        "lastName": {
+          "default": "Matinpalo"
+        },
+        "playerId": 8484321,
+        "positionCode": "D",
+        "sweaterNumber": 33,
+        "teamId": 9
+      },
+      {
+        "firstName": {
+          "default": "Djibril"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8484534.png",
+        "lastName": {
+          "default": "Toure"
+        },
+        "playerId": 8484534,
+        "positionCode": "D",
+        "sweaterNumber": 76,
+        "teamId": 9
+      }
+    ],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-11-29T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 287,
+        "market": "N",
+        "network": "SNE",
+        "sequenceNumber": 30
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 754,
+        "market": "H",
+        "network": "HHN",
+        "sequenceNumber": 207
+      },
+      {
+        "countryCode": "US",
+        "id": 646,
+        "market": "H",
+        "network": "CARNHL",
+        "sequenceNumber": 434
+      }
+    ],
+    "venue": {
+      "default": "Lenovo Center"
+    },
+    "venueLocation": {
+      "default": "Raleigh"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "967a963dc12b7288bb0e21e977bf8cd8b60e5f18bdb31505e93195df271a808e",
+  "retrieved_at": "2026-11-28T22:34:15.725844+00:00",
+  "snapshot_id": 20,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020421/play-by-play",
+  "validation_status": "VALID"
+}
