@@ -1,0 +1,92 @@
+{
+  "event_id": "2026020421",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "OTT",
+      "commonName": {
+        "default": "Senators",
+        "fr": "Sénateurs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+      "id": 9,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+      "placeName": {
+        "default": "Ottawa"
+      },
+      "placeNameWithPreposition": {
+        "default": "Ottawa",
+        "fr": "d'Ottawa"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-28",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "CAR",
+      "commonName": {
+        "default": "Hurricanes"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+      "id": 12,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+      "placeName": {
+        "default": "Carolina",
+        "fr": "Caroline"
+      },
+      "placeNameWithPreposition": {
+        "default": "Carolina",
+        "fr": "de la Caroline"
+      }
+    },
+    "id": 2026020421,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-11-29T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 287,
+        "market": "N",
+        "network": "SNE",
+        "sequenceNumber": 30
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 754,
+        "market": "H",
+        "network": "HHN",
+        "sequenceNumber": 207
+      },
+      {
+        "countryCode": "US",
+        "id": 646,
+        "market": "H",
+        "network": "CARNHL",
+        "sequenceNumber": 434
+      }
+    ],
+    "venue": {
+      "default": "Lenovo Center"
+    },
+    "venueLocation": {
+      "default": "Raleigh"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "2ad447a22451e3df32de67fd9f48a56f61a05ce2e8d4cf15d76ba25bba8c9813",
+  "retrieved_at": "2026-11-28T05:29:09.993851+00:00",
+  "snapshot_id": 8,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020421/boxscore",
+  "validation_status": "VALID"
+}
