@@ -1,0 +1,111 @@
+{
+  "event_id": "2026020432",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CBJ",
+      "commonName": {
+        "default": "Blue Jackets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+      "id": 29,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+      "placeName": {
+        "default": "Columbus"
+      },
+      "placeNameWithPreposition": {
+        "default": "Columbus",
+        "fr": "de Columbus"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-11-30",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "PIT",
+      "commonName": {
+        "default": "Penguins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+      "id": 5,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "placeName": {
+        "default": "Pittsburgh"
+      },
+      "placeNameWithPreposition": {
+        "default": "Pittsburgh",
+        "fr": "de Pittsburgh"
+      },
+      "score": 0
+    },
+    "id": 2026020432,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-01T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 789,
+        "market": "A",
+        "network": "WWHO",
+        "sequenceNumber": 213
+      },
+      {
+        "countryCode": "US",
+        "id": 755,
+        "market": "A",
+        "network": "CBJHN",
+        "sequenceNumber": 229
+      },
+      {
+        "countryCode": "US",
+        "id": 528,
+        "market": "H",
+        "network": "SN-PIT",
+        "sequenceNumber": 397
+      },
+      {
+        "countryCode": "US",
+        "id": 647,
+        "market": "A",
+        "network": "CBJNHL",
+        "sequenceNumber": 435
+      }
+    ],
+    "venue": {
+      "default": "PPG Paints Arena"
+    },
+    "venueLocation": {
+      "default": "Pittsburgh"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "56069cfcc9dfde9bdd652f6f45db2a5bab13ffdb09a4b0c837ff98806088be7f",
+  "retrieved_at": "2026-11-29T11:17:08.759465+00:00",
+  "snapshot_id": 14,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020432/play-by-play",
+  "validation_status": "VALID"
+}
