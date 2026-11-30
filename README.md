@@ -1315,3 +1315,26 @@ the exact player/game/SOG threshold and be available before the odds observation
 Unsupported lines are not approximated. The report keeps `NO_BET` regardless of
 positive model-edge or expected-value diagnostics; no parlay is generated and no
 market observation is automatically promoted or rewritten.
+
+## Private ticket outcome analytics
+
+The local-only ticket ledger can summarize settled leg outcomes by market and side.
+Run:
+
+```powershell
+$env:PYTHONPATH = "$PWD\\src"
+python -m nhl_research.ticket_tracking --database data/private/ticket_tracking.sqlite3 report
+```
+
+The report is written to `data/private/ticket_tracking_report.json` and printed
+to the terminal. Its `by_market_side` section reports settled, won, lost, push,
+and void legs; hit rate uses only decisive WON/LOST outcomes. When recorded
+model probabilities are available, it also reports their mean and Brier score
+against decisive outcomes. Pushes, voids, pending legs, and legs without a
+recorded probability are excluded from the corresponding denominators.
+
+This is retrospective tracking only. It does not estimate future probabilities,
+calculate parlay probabilities, change model parameters, publish private ticket
+data to GitHub Actions, or authorize wagers. The report always retains
+`betting_status: NO_BET`.
+

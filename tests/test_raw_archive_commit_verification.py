@@ -14,6 +14,7 @@ def _repository(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     _git(repo, "init", "-b", "main")
+    _git(repo, "config", "core.autocrlf", "false")
     _git(repo, "config", "user.name", "Test")
     _git(repo, "config", "user.email", "test@example.com")
     archive = repo / "archive" / "raw" / "2026" / "11" / "21"

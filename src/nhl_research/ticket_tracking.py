@@ -255,6 +255,43 @@ def build_report(connection: sqlite3.Connection) -> dict[str, Any]:
         item["net"] = item["returned"] - item["stake"]
         item["roi"] = item["net"] / item["stake"] if item["stake"] else None
     leg_counts = {result: sum(row["result"] == result for row in legs) for result in sorted(VALID_RESULTS)}
+
+    # Group only final leg outcomes. Pushes and voids are visible but excluded
+    # from hit-rate and Brier-score denominators.
+    market_side: dict[str, dict[str, Any]] = {}
+    for row in legs:
+        result = row["result"]
+        if result not in {"WON", "LOST", "PUSH", "VOID"}:
+            continue
+        key = f'{row["market"]}|{row["side"]}'
+        item = market_side.setdefault(key, {
+            "market": row["market"], "side": row["side"], "settled_legs": 0,
+            "won": 0, "lost": 0, "push": 0, "void": 0,
+            "decisive_legs": 0, "hit_rate": None,
+            "model_probability_count": 0, "mean_model_probability": None,
+            "brier_score": None, "_probability_sum": 0.0, "_brier_sum": 0.0,
+        })
+        item["settled_legs"] += 1
+        item[result.lower()] += 1
+        if result in {"WON", "LOST"}:
+            item["decisive_legs"] += 1
+            if row["model_probability"] is not None:
+                probability = float(row["model_probability"])
+                outcome = 1.0 if result == "WON" else 0.0
+                item["model_probability_count"] += 1
+                item["_probability_sum"] += probability
+                item["_brier_sum"] += (probability - outcome) ** 2
+    for item in market_side.values():
+        decisive = item["decisive_legs"]
+        if decisive:
+            item["hit_rate"] = item["won"] / decisive
+        probability_count = item["model_probability_count"]
+        if probability_count:
+            item["mean_model_probability"] = item["_probability_sum"] / probability_count
+            item["brier_score"] = item["_brier_sum"] / probability_count
+        del item["_probability_sum"]
+        del item["_brier_sum"]
+
     return {
         "status": "TRACKING_ONLY",
         "ticket_count": connection.execute("SELECT COUNT(*) FROM tickets").fetchone()[0],
@@ -264,6 +301,7 @@ def build_report(connection: sqlite3.Connection) -> dict[str, Any]:
         "ticket_results": {result: sum(row["result"] == result for row in tickets)
                            for result in ("WON", "LOST", "PUSH", "VOID")},
         "leg_results": leg_counts,
+        "by_market_side": market_side,
         "stake_with_return_data": total_stake,
         "returned_amount": total_return,
         "net": total_return - total_stake,
