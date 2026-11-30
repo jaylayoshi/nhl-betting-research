@@ -156,3 +156,40 @@ def test_cli_rejects_invalid_ticket_json(tmp_path):
     with pytest.raises(SystemExit):
         main(["--database", str(tmp_path / "tickets.sqlite3"),
               "add-ticket", "--input", str(source)])
+
+
+
+def test_report_groups_settled_leg_performance_by_market_and_side(tmp_path):
+    db = connect(tmp_path / "tickets.sqlite3")
+    outcomes = [
+        (0.6, "WON"),
+        (0.7, "LOST"),
+        (0.9, "PUSH"),
+    ]
+    for index, (probability, result) in enumerate(outcomes):
+        ticket_id = _ticket(db, legs=[_leg(model_probability=probability)])
+        leg_id = db.execute(
+            "SELECT leg_id FROM legs WHERE ticket_id=?", (ticket_id,)
+        ).fetchone()["leg_id"]
+        record_leg_result(
+            db, leg_id=leg_id, result=result,
+            recorded_at_utc=f"2026-11-26T0{index + 1}:00:00Z",
+        )
+
+    # An unsettled leg must not enter the market-performance denominators.
+    _ticket(db, legs=[_leg(model_probability=0.8)])
+
+    report = build_report(db)
+    summary = report["by_market_side"]["player_sog|OVER"]
+
+    assert summary["settled_legs"] == 3
+    assert summary["won"] == 1
+    assert summary["lost"] == 1
+    assert summary["push"] == 1
+    assert summary["void"] == 0
+    assert summary["decisive_legs"] == 2
+    assert summary["hit_rate"] == pytest.approx(0.5)
+    assert summary["model_probability_count"] == 2
+    assert summary["mean_model_probability"] == pytest.approx(0.65)
+    assert summary["brier_score"] == pytest.approx(0.325)
+    assert report["betting_status"] == "NO_BET"
