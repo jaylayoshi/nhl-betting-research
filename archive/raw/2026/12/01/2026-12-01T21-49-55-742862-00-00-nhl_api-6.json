@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020440",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "COL",
+      "commonName": {
+        "default": "Avalanche"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+      "id": 21,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+      "placeName": {
+        "default": "Colorado"
+      },
+      "placeNameWithPreposition": {
+        "default": "Colorado",
+        "fr": "du Colorado"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-01",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "BOS",
+      "commonName": {
+        "default": "Bruins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+      "id": 6,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+      "placeName": {
+        "default": "Boston"
+      },
+      "placeNameWithPreposition": {
+        "default": "Boston",
+        "fr": "de Boston"
+      }
+    },
+    "id": 2026020440,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-02T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 385,
+        "market": "N",
+        "network": "TNT",
+        "sequenceNumber": 11
+      },
+      {
+        "countryCode": "US",
+        "id": 501,
+        "market": "N",
+        "network": "truTV",
+        "sequenceNumber": 14
+      },
+      {
+        "countryCode": "US",
+        "id": 578,
+        "market": "N",
+        "network": "HBO MAX",
+        "sequenceNumber": 19
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 31,
+        "market": "H",
+        "network": "NESN",
+        "sequenceNumber": 418
+      }
+    ],
+    "venue": {
+      "default": "TD Garden"
+    },
+    "venueLocation": {
+      "default": "Boston"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "466b169478f9848624dd0fff17975f0dbd508eff5fac29e9cbac0622bee52e85",
+  "retrieved_at": "2026-12-01T21:49:55.742862+00:00",
+  "snapshot_id": 6,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020440/boxscore",
+  "validation_status": "VALID"
+}
