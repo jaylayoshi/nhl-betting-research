@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020443",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "MIN",
+      "commonName": {
+        "default": "Wild"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+      "id": 30,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "placeName": {
+        "default": "Minnesota"
+      },
+      "placeNameWithPreposition": {
+        "default": "Minnesota",
+        "fr": "du Minnesota"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-01",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "ANA",
+      "commonName": {
+        "default": "Ducks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+      "id": 24,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+      "placeName": {
+        "default": "Anaheim"
+      },
+      "placeNameWithPreposition": {
+        "default": "Anaheim",
+        "fr": "d'Anaheim"
+      }
+    },
+    "id": 2026020443,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-02T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 758,
+        "market": "A",
+        "network": "Wild+",
+        "sequenceNumber": 211
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "H",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 648,
+        "market": "A",
+        "network": "MINNHL",
+        "sequenceNumber": 436
+      }
+    ],
+    "venue": {
+      "default": "Honda Center"
+    },
+    "venueLocation": {
+      "default": "Anaheim"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "4b95fd7b7bd6e242daf302a41a01484163e1b69e856d977b2ff4f3474ebbd7fc",
+  "retrieved_at": "2026-12-01T11:00:11.088400+00:00",
+  "snapshot_id": 9,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020443/boxscore",
+  "validation_status": "VALID"
+}
