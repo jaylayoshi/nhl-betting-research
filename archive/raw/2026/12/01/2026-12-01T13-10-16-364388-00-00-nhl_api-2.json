@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020436",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CGY",
+      "commonName": {
+        "default": "Flames"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+      "id": 20,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "placeName": {
+        "default": "Calgary"
+      },
+      "placeNameWithPreposition": {
+        "default": "Calgary",
+        "fr": "de Calgary"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-01",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "DET",
+      "commonName": {
+        "default": "Red Wings"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+      "id": 17,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+      "placeName": {
+        "default": "Detroit"
+      },
+      "placeNameWithPreposition": {
+        "default": "Detroit",
+        "fr": "de Detroit"
+      }
+    },
+    "id": 2026020436,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-02T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 289,
+        "market": "N",
+        "network": "SNW",
+        "sequenceNumber": 34
+      },
+      {
+        "countryCode": "US",
+        "id": 645,
+        "market": "H",
+        "network": "DSN",
+        "sequenceNumber": 204
+      }
+    ],
+    "venue": {
+      "default": "Little Caesars Arena"
+    },
+    "venueLocation": {
+      "default": "Detroit"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "1c41f1b8a79b60c03be6c47c28d19ae14715815b77c9b244dbf236068a7a704b",
+  "retrieved_at": "2026-12-01T13:10:16.364388+00:00",
+  "snapshot_id": 2,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020436/boxscore",
+  "validation_status": "VALID"
+}
