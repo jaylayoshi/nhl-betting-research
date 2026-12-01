@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020437",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SJS",
+      "commonName": {
+        "default": "Sharks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+      "id": 28,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+      "placeName": {
+        "default": "San Jose"
+      },
+      "placeNameWithPreposition": {
+        "default": "San Jose",
+        "fr": "de San Jose"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-01",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NJD",
+      "commonName": {
+        "default": "Devils"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+      "id": 1,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+      "placeName": {
+        "default": "New Jersey"
+      },
+      "placeNameWithPreposition": {
+        "default": "New Jersey",
+        "fr": "du New Jersey"
+      }
+    },
+    "id": 2026020437,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-02T00:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 329,
+        "market": "N",
+        "network": "ESPN+",
+        "sequenceNumber": 16
+      },
+      {
+        "countryCode": "US",
+        "id": 391,
+        "market": "N",
+        "network": "HULU",
+        "sequenceNumber": 17
+      },
+      {
+        "countryCode": "US",
+        "id": 574,
+        "market": "N",
+        "network": "Disney+",
+        "sequenceNumber": 21
+      },
+      {
+        "countryCode": "CA",
+        "id": 549,
+        "market": "N",
+        "network": "SN+",
+        "sequenceNumber": 117
+      }
+    ],
+    "venue": {
+      "default": "Prudential Center"
+    },
+    "venueLocation": {
+      "default": "Newark"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "3b69ae445530ce253cb2339c8904c0ba926fd0836c0d1018edb1c2d454a9415b",
+  "retrieved_at": "2026-12-01T19:47:07.407243+00:00",
+  "snapshot_id": 5,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020437/boxscore",
+  "validation_status": "VALID"
+}

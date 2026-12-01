@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020446",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "PIT",
+      "commonName": {
+        "default": "Penguins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+      "id": 5,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "placeName": {
+        "default": "Pittsburgh"
+      },
+      "placeNameWithPreposition": {
+        "default": "Pittsburgh",
+        "fr": "de Pittsburgh"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-02",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "STL",
+      "commonName": {
+        "default": "Blues"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+      "id": 19,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "placeName": {
+        "default": "St. Louis"
+      },
+      "placeNameWithPreposition": {
+        "default": "St. Louis",
+        "fr": "de St. Louis"
+      }
+    },
+    "id": 2026020446,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-03T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 650,
+        "market": "H",
+        "network": "BN+",
+        "sequenceNumber": 203
+      },
+      {
+        "countryCode": "US",
+        "id": 528,
+        "market": "A",
+        "network": "SN-PIT",
+        "sequenceNumber": 397
+      },
+      {
+        "countryCode": "US",
+        "id": 649,
+        "market": "H",
+        "network": "STLNHL",
+        "sequenceNumber": 437
+      }
+    ],
+    "venue": {
+      "default": "Enterprise Center"
+    },
+    "venueLocation": {
+      "default": "St. Louis"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "4c839d9dad2b3a66f13d8c5f0454bd8a6e9e11b4abbdd6a5971382c5fe468bc8",
+  "retrieved_at": "2026-12-01T19:47:08.116608+00:00",
+  "snapshot_id": 12,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020446/boxscore",
+  "validation_status": "VALID"
+}
