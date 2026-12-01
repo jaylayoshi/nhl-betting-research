@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020444",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "VGK",
+      "commonName": {
+        "default": "Golden Knights"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+      "id": 54,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+      "placeName": {
+        "default": "Vegas"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vegas",
+        "fr": "de Vegas"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-01",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "LAK",
+      "commonName": {
+        "default": "Kings"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+      "id": 26,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+      "placeName": {
+        "default": "Los Angeles"
+      },
+      "placeNameWithPreposition": {
+        "default": "Los Angeles",
+        "fr": "de Los Angeles"
+      }
+    },
+    "id": 2026020444,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-02T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 21
+      },
+      {
+        "countryCode": "CA",
+        "id": 291,
+        "market": "N",
+        "network": "TVAS2",
+        "sequenceNumber": 121
+      },
+      {
+        "countryCode": "US",
+        "id": 651,
+        "market": "H",
+        "network": "ABTV ",
+        "sequenceNumber": 202
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "A",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Crypto.com Arena"
+    },
+    "venueLocation": {
+      "default": "Los Angeles"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "cf6334c6491d44792a991be44b40eb1226a52401ce67b63898531ca662c6f5c8",
+  "retrieved_at": "2026-12-01T14:27:16.660621+00:00",
+  "snapshot_id": 10,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020444/boxscore",
+  "validation_status": "VALID"
+}
