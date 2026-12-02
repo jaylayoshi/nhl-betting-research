@@ -26,6 +26,31 @@ OUTPUT_FIELDS = (
 
 # Deliberately broad candidate cues; these labels describe wording only.
 PATTERNS = (
+    ("OFFICIAL_GAME_DAY_LINEUP_TEXT", re.compile(
+        r"\bconfirmed (?:game[- ]day )?lineup\b"
+        r"|\bofficial (?:game[- ]day )?lineup\b"
+        r"|\blineup (?:is|has been) (?:confirmed|set)\b"
+        r"|\bwill dress tonight\b"
+        r"|\bwill dress today\b"
+        r"|\bwill be in the lineup tonight\b"
+        r"|\bin tonight's lineup\b",
+        re.I,
+    )),
+
+    ("GAME_DAY_LINEUP_OBSERVATION_TEXT", re.compile(
+        r"\b(?:"
+        r"(?:line rushes|line combinations?)\s+"
+        r"(?:observed|during|at|from)\s+(?:the\s+)?"
+        r"(?:morning skate|pre[- ]game warm[- ]?ups?)"
+        r"|(?:morning skate|pre[- ]game warm[- ]?ups?)"
+	r".{0,100}\b(?:line rushes|line combinations?|lined up|starter'?s net|first goalie off)\b"
+	r"|\blined up\b.{0,60}\b(?:morning skate|pre[- ]game warm[- ]?ups?)\b"
+        r"|(?:line rushes|line combinations?)\s+.{0,60}\bmorning skate\b"
+        r"|(?:starter'?s net|first goalie off)\s+.{0,60}\b(?:morning skate|warm[- ]?ups?)\b"
+        r")",
+        re.I,
+    )),
+
     ("PROJECTED_LINEUP_TEXT", re.compile(r"\bprojected lineup\b|\bprojected lines?\b", re.I)),
     ("SCRATCH_LIST_TEXT", re.compile(r"\bscratched\s*:", re.I)),
     ("INJURY_OR_UNAVAILABLE_TEXT", re.compile(r"\binjur(?:y|ed)\b|\bwill not play\b|\bdid not play\b|\bnot with the team\b|\bwill miss\b|\bout\s+(?:for|because of)\b", re.I)),
