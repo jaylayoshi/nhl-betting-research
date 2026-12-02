@@ -1,0 +1,91 @@
+{
+  "event_id": "2026020445",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "TBL",
+      "commonName": {
+        "default": "Lightning"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+      "id": 14,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+      "placeName": {
+        "default": "Tampa Bay"
+      },
+      "placeNameWithPreposition": {
+        "default": "Tampa Bay",
+        "fr": "de Tampa Bay"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-02",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "MTL",
+      "commonName": {
+        "default": "Canadiens"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+      "id": 8,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+      "placeName": {
+        "default": "Montréal"
+      },
+      "placeNameWithPreposition": {
+        "default": "Montréal",
+        "fr": "de Montréal"
+      }
+    },
+    "id": 2026020445,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-03T00:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 385,
+        "market": "N",
+        "network": "TNT",
+        "sequenceNumber": 11
+      },
+      {
+        "countryCode": "US",
+        "id": 501,
+        "market": "N",
+        "network": "truTV",
+        "sequenceNumber": 14
+      },
+      {
+        "countryCode": "US",
+        "id": 578,
+        "market": "N",
+        "network": "HBO MAX",
+        "sequenceNumber": 19
+      },
+      {
+        "countryCode": "CA",
+        "id": 548,
+        "market": "N",
+        "network": "Prime",
+        "sequenceNumber": 116
+      }
+    ],
+    "venue": {
+      "default": "Centre Bell"
+    },
+    "venueLocation": {
+      "default": "Montreal",
+      "fr": "Montréal"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "e3a7de3f2ffa257480f9dc44c13ba5f41faa145bf031fb84ab5e76b8a060608d",
+  "retrieved_at": "2026-12-02T06:37:29.819533+00:00",
+  "snapshot_id": 2,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020445/boxscore",
+  "validation_status": "VALID"
+}
