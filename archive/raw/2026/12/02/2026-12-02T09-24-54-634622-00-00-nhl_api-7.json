@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020450",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "COL",
+      "commonName": {
+        "default": "Avalanche"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+      "id": 21,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+      "placeName": {
+        "default": "Colorado"
+      },
+      "placeNameWithPreposition": {
+        "default": "Colorado",
+        "fr": "du Colorado"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-03",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "DET",
+      "commonName": {
+        "default": "Red Wings"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+      "id": 17,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+      "placeName": {
+        "default": "Detroit"
+      },
+      "placeNameWithPreposition": {
+        "default": "Detroit",
+        "fr": "de Detroit"
+      }
+    },
+    "id": 2026020450,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-04T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 645,
+        "market": "H",
+        "network": "DSN",
+        "sequenceNumber": 204
+      },
+      {
+        "countryCode": "US",
+        "id": 2,
+        "market": "A",
+        "network": "ALT",
+        "sequenceNumber": 398
+      },
+      {
+        "countryCode": "US",
+        "id": 336,
+        "market": "A",
+        "network": "KTVD",
+        "sequenceNumber": 623
+      }
+    ],
+    "venue": {
+      "default": "Little Caesars Arena"
+    },
+    "venueLocation": {
+      "default": "Detroit"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "c44db420113d0c7bee86d1de8d2a467472bbce32fa40dcd3821c834fbfc81dd9",
+  "retrieved_at": "2026-12-02T09:24:54.634622+00:00",
+  "snapshot_id": 7,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020450/boxscore",
+  "validation_status": "VALID"
+}
