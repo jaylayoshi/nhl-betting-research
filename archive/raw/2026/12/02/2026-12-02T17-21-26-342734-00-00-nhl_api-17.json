@@ -1,0 +1,762 @@
+{
+  "event_id": null,
+  "payload": {
+    "currentDate": "2026-12-02",
+    "gameWeek": [
+      {
+        "date": "2026-11-29",
+        "dayAbbrev": "SUN",
+        "numberOfGames": 2
+      },
+      {
+        "date": "2026-11-30",
+        "dayAbbrev": "MON",
+        "numberOfGames": 6
+      },
+      {
+        "date": "2026-12-01",
+        "dayAbbrev": "TUE",
+        "numberOfGames": 9
+      },
+      {
+        "date": "2026-12-02",
+        "dayAbbrev": "WED",
+        "numberOfGames": 3
+      },
+      {
+        "date": "2026-12-03",
+        "dayAbbrev": "THU",
+        "numberOfGames": 12
+      },
+      {
+        "date": "2026-12-04",
+        "dayAbbrev": "FRI",
+        "numberOfGames": 4
+      },
+      {
+        "date": "2026-12-05",
+        "dayAbbrev": "SAT",
+        "numberOfGames": 12
+      }
+    ],
+    "games": [
+      {
+        "awayTeam": {
+          "abbrev": "TBL",
+          "id": 14,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+          "name": {
+            "default": "Lightning"
+          },
+          "odds": [
+            {
+              "providerId": 3,
+              "value": "2.12"
+            },
+            {
+              "providerId": 6,
+              "value": "1.78"
+            },
+            {
+              "providerId": 8,
+              "value": "+112"
+            },
+            {
+              "providerId": 9,
+              "value": "+114"
+            },
+            {
+              "providerId": 7,
+              "value": "+112"
+            },
+            {
+              "providerId": 10,
+              "value": "2.85"
+            }
+          ],
+          "record": "16-8-2"
+        },
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/tbl-vs-mtl/2026/12/02/2026020445",
+        "gameDate": "2026-12-02",
+        "gameScheduleState": "OK",
+        "gameState": "FUT",
+        "gameType": 2,
+        "homeTeam": {
+          "abbrev": "MTL",
+          "id": 8,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+          "name": {
+            "default": "Canadiens"
+          },
+          "odds": [
+            {
+              "providerId": 3,
+              "value": "1.75"
+            },
+            {
+              "providerId": 6,
+              "value": "2.04"
+            },
+            {
+              "providerId": 8,
+              "value": "-136"
+            },
+            {
+              "providerId": 9,
+              "value": "-135"
+            },
+            {
+              "providerId": 7,
+              "value": "-134"
+            },
+            {
+              "providerId": 10,
+              "value": "2.25"
+            }
+          ],
+          "record": "14-9-5"
+        },
+        "id": 2026020445,
+        "neutralSite": false,
+        "season": 20262027,
+        "startTimeUTC": "2026-12-03T00:30:00Z",
+        "teamLeaders": [
+          {
+            "category": "goals",
+            "firstName": {
+              "default": "Jake"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/TBL/8477404.png",
+            "id": 8477404,
+            "lastName": {
+              "default": "Guentzel"
+            },
+            "position": "C",
+            "sweaterNumber": 59,
+            "teamAbbrev": "TBL",
+            "value": 15
+          },
+          {
+            "category": "goals",
+            "firstName": {
+              "default": "Cole"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8481540.png",
+            "id": 8481540,
+            "lastName": {
+              "default": "Caufield"
+            },
+            "position": "R",
+            "sweaterNumber": 13,
+            "teamAbbrev": "MTL",
+            "value": 12
+          },
+          {
+            "category": "assists",
+            "firstName": {
+              "default": "Nikita"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476453.png",
+            "id": 8476453,
+            "lastName": {
+              "cs": "Kučerov",
+              "default": "Kucherov",
+              "fi": "Kutsherov",
+              "sk": "Kučerov"
+            },
+            "position": "R",
+            "sweaterNumber": 86,
+            "teamAbbrev": "TBL",
+            "value": 23
+          },
+          {
+            "category": "assists",
+            "firstName": {
+              "default": "Lane"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8483457.png",
+            "id": 8483457,
+            "lastName": {
+              "default": "Hutson"
+            },
+            "position": "D",
+            "sweaterNumber": 48,
+            "teamAbbrev": "MTL",
+            "value": 19
+          },
+          {
+            "category": "wins",
+            "firstName": {
+              "cs": "Andrej",
+              "default": "Andrei",
+              "sk": "Andrej"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476883.png",
+            "id": 8476883,
+            "lastName": {
+              "cs": "Vasilevskij",
+              "default": "Vasilevskiy",
+              "fi": "Vasilevski",
+              "sk": "Vasilevskij"
+            },
+            "position": "G",
+            "sweaterNumber": 88,
+            "teamAbbrev": "TBL",
+            "value": 12
+          },
+          {
+            "category": "wins",
+            "firstName": {
+              "default": "Jacob"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8484170.png",
+            "id": 8484170,
+            "lastName": {
+              "default": "Fowler"
+            },
+            "position": "G",
+            "sweaterNumber": 32,
+            "teamAbbrev": "MTL",
+            "value": 10
+          }
+        ],
+        "ticketsLink": "https://www.ticketmaster.ca/event/310064FACADF8789?lang=en-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCORES_PG_GM14&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCORES_PG_GM14",
+        "ticketsLinkFr": "https://www.ticketmaster.ca/event/310064FACADF8789?lang=fr-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCORES_PG_GM14&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCORES_PG_GM14",
+        "tvBroadcasts": [
+          {
+            "countryCode": "US",
+            "id": 385,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/385-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/385-light.svg"
+            },
+            "market": "N",
+            "network": "TNT",
+            "sequenceNumber": 11
+          },
+          {
+            "countryCode": "US",
+            "id": 501,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/501-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/501-light.svg"
+            },
+            "market": "N",
+            "network": "truTV",
+            "sequenceNumber": 14
+          },
+          {
+            "countryCode": "US",
+            "id": 578,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/578-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/578-light.svg"
+            },
+            "market": "N",
+            "network": "HBO MAX",
+            "sequenceNumber": 19
+          },
+          {
+            "countryCode": "CA",
+            "id": 548,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/548-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/548-light.svg"
+            },
+            "market": "N",
+            "network": "Prime",
+            "sequenceNumber": 116
+          }
+        ],
+        "venue": {
+          "default": "Centre Bell"
+        },
+        "venueTimezone": "America/Montreal",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "PIT",
+          "id": 5,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+          "name": {
+            "default": "Penguins"
+          },
+          "odds": [
+            {
+              "providerId": 8,
+              "value": "+114"
+            },
+            {
+              "providerId": 9,
+              "value": "+114"
+            },
+            {
+              "providerId": 7,
+              "value": "+114"
+            },
+            {
+              "providerId": 3,
+              "value": "2.14"
+            },
+            {
+              "providerId": 6,
+              "value": "2.00"
+            },
+            {
+              "providerId": 10,
+              "value": "2.85"
+            }
+          ],
+          "record": "9-16-2"
+        },
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/pit-vs-stl/2026/12/02/2026020446",
+        "gameDate": "2026-12-02",
+        "gameScheduleState": "OK",
+        "gameState": "FUT",
+        "gameType": 2,
+        "homeTeam": {
+          "abbrev": "STL",
+          "id": 19,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+          "name": {
+            "default": "Blues"
+          },
+          "odds": [
+            {
+              "providerId": 8,
+              "value": "-138"
+            },
+            {
+              "providerId": 9,
+              "value": "-135"
+            },
+            {
+              "providerId": 7,
+              "value": "-137"
+            },
+            {
+              "providerId": 3,
+              "value": "1.73"
+            },
+            {
+              "providerId": 6,
+              "value": "1.81"
+            },
+            {
+              "providerId": 10,
+              "value": "2.20"
+            }
+          ],
+          "record": "14-10-3"
+        },
+        "id": 2026020446,
+        "neutralSite": false,
+        "season": 20262027,
+        "startTimeUTC": "2026-12-03T01:00:00Z",
+        "teamLeaders": [
+          {
+            "category": "goals",
+            "firstName": {
+              "default": "Tommy"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/PIT/8478438.png",
+            "id": 8478438,
+            "lastName": {
+              "default": "Novak"
+            },
+            "position": "C",
+            "sweaterNumber": 18,
+            "teamAbbrev": "PIT",
+            "value": 10
+          },
+          {
+            "category": "goals",
+            "firstName": {
+              "default": "Jimmy"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/STL/8483516.png",
+            "id": 8483516,
+            "lastName": {
+              "default": "Snuggerud"
+            },
+            "position": "R",
+            "sweaterNumber": 21,
+            "teamAbbrev": "STL",
+            "value": 14
+          },
+          {
+            "category": "assists",
+            "firstName": {
+              "default": "Erik"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/PIT/8474578.png",
+            "id": 8474578,
+            "lastName": {
+              "default": "Karlsson"
+            },
+            "position": "D",
+            "sweaterNumber": 65,
+            "teamAbbrev": "PIT",
+            "value": 19
+          },
+          {
+            "category": "assists",
+            "firstName": {
+              "default": "Robert"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/STL/8480023.png",
+            "id": 8480023,
+            "lastName": {
+              "default": "Thomas"
+            },
+            "position": "C",
+            "sweaterNumber": 18,
+            "teamAbbrev": "STL",
+            "value": 22
+          },
+          {
+            "category": "wins",
+            "firstName": {
+              "default": "Arturs"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/PIT/8481668.png",
+            "id": 8481668,
+            "lastName": {
+              "cs": "Šilovs",
+              "default": "Silovs",
+              "sk": "Šilovs"
+            },
+            "position": "G",
+            "sweaterNumber": 37,
+            "teamAbbrev": "PIT",
+            "value": 6
+          },
+          {
+            "category": "wins",
+            "firstName": {
+              "default": "Joel"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/STL/8480981.png",
+            "id": 8480981,
+            "lastName": {
+              "default": "Hofer"
+            },
+            "position": "G",
+            "sweaterNumber": 30,
+            "teamAbbrev": "STL",
+            "value": 11
+          }
+        ],
+        "ticketsLink": "https://www.ticketmaster.com/event/060064EECE341BA3?brand=nhl&wt.mc_id=NHL_LEAGUE_STL_SCORES_PG_GM15&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_STL&utm_content=SCORES_PG_GM15",
+        "ticketsLinkFr": "https://www.ticketmaster.com/event/060064EECE341BA3?brand=nhl&wt.mc_id=NHL_LEAGUE_STL_SCORES_PG_GM15&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_STL&utm_content=SCORES_PG_GM15",
+        "tvBroadcasts": [
+          {
+            "countryCode": "US",
+            "id": 650,
+            "market": "H",
+            "network": "BN+",
+            "sequenceNumber": 203
+          },
+          {
+            "countryCode": "US",
+            "id": 528,
+            "market": "A",
+            "network": "SN-PIT",
+            "sequenceNumber": 397
+          },
+          {
+            "countryCode": "US",
+            "id": 649,
+            "market": "H",
+            "network": "STLNHL",
+            "sequenceNumber": 437
+          }
+        ],
+        "venue": {
+          "default": "Enterprise Center"
+        },
+        "venueTimezone": "US/Central",
+        "venueUTCOffset": "-06:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "WPG",
+          "id": 52,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+          "name": {
+            "default": "Jets"
+          },
+          "odds": [
+            {
+              "providerId": 6,
+              "value": "2.00"
+            },
+            {
+              "providerId": 3,
+              "value": "2.08"
+            },
+            {
+              "providerId": 7,
+              "value": "+114"
+            },
+            {
+              "providerId": 9,
+              "value": "+110"
+            },
+            {
+              "providerId": 8,
+              "value": "+111"
+            }
+          ],
+          "record": "14-11-4"
+        },
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/wpg-vs-uta/2026/12/02/2026020447",
+        "gameDate": "2026-12-02",
+        "gameScheduleState": "OK",
+        "gameState": "FUT",
+        "gameType": 2,
+        "homeTeam": {
+          "abbrev": "UTA",
+          "id": 68,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+          "name": {
+            "default": "Mammoth"
+          },
+          "odds": [
+            {
+              "providerId": 6,
+              "value": "1.80"
+            },
+            {
+              "providerId": 3,
+              "value": "1.78"
+            },
+            {
+              "providerId": 7,
+              "value": "-137"
+            },
+            {
+              "providerId": 9,
+              "value": "-130"
+            },
+            {
+              "providerId": 8,
+              "value": "-134"
+            }
+          ],
+          "record": "15-11-3"
+        },
+        "id": 2026020447,
+        "neutralSite": false,
+        "season": 20262027,
+        "startTimeUTC": "2026-12-03T02:30:00Z",
+        "teamLeaders": [
+          {
+            "category": "goals",
+            "firstName": {
+              "default": "Kyle"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8478398.png",
+            "id": 8478398,
+            "lastName": {
+              "default": "Connor"
+            },
+            "position": "L",
+            "sweaterNumber": 81,
+            "teamAbbrev": "WPG",
+            "value": 22
+          },
+          {
+            "category": "goals",
+            "firstName": {
+              "default": "Logan"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8483431.png",
+            "id": 8483431,
+            "lastName": {
+              "default": "Cooley"
+            },
+            "position": "C",
+            "sweaterNumber": 92,
+            "teamAbbrev": "UTA",
+            "value": 15
+          },
+          {
+            "category": "assists",
+            "firstName": {
+              "default": "Mark"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8476460.png",
+            "id": 8476460,
+            "lastName": {
+              "default": "Scheifele"
+            },
+            "position": "C",
+            "sweaterNumber": 55,
+            "teamAbbrev": "WPG",
+            "value": 26
+          },
+          {
+            "category": "assists",
+            "firstName": {
+              "default": "Clayton"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8479343.png",
+            "id": 8479343,
+            "lastName": {
+              "default": "Keller"
+            },
+            "position": "R",
+            "sweaterNumber": 9,
+            "teamAbbrev": "UTA",
+            "value": 25
+          },
+          {
+            "category": "wins",
+            "firstName": {
+              "default": "Stuart"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8479973.png",
+            "id": 8479973,
+            "lastName": {
+              "default": "Skinner"
+            },
+            "position": "G",
+            "sweaterNumber": 74,
+            "teamAbbrev": "WPG",
+            "value": 9
+          },
+          {
+            "category": "wins",
+            "firstName": {
+              "default": "Karel"
+            },
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8478872.png",
+            "id": 8478872,
+            "lastName": {
+              "default": "Vejmelka"
+            },
+            "position": "G",
+            "sweaterNumber": 70,
+            "teamAbbrev": "UTA",
+            "value": 9
+          }
+        ],
+        "ticketsLink": "https://seatgeek.com/utah-mammoth-tickets/7-21-2026-salt-lake-city-utah-delta-center-1/nhl/18242292?wid=league-web-score",
+        "ticketsLinkFr": "https://seatgeek.com/utah-mammoth-tickets/7-21-2026-salt-lake-city-utah-delta-center-1/nhl/18242292?wid=league-web-score",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 292,
+            "market": "A",
+            "network": "TSN3",
+            "sequenceNumber": 134
+          },
+          {
+            "countryCode": "US",
+            "id": 783,
+            "market": "H",
+            "network": "Mammoth+",
+            "sequenceNumber": 210
+          },
+          {
+            "countryCode": "US",
+            "id": 558,
+            "market": "H",
+            "network": "Utah16",
+            "sequenceNumber": 394
+          }
+        ],
+        "venue": {
+          "default": "Delta Center"
+        },
+        "venueTimezone": "America/Denver",
+        "venueUTCOffset": "-07:00"
+      }
+    ],
+    "nextDate": "2026-12-03",
+    "oddsPartners": [
+      {
+        "accentColor": "#3AAA35",
+        "bgColor": "#14805E",
+        "country": "SE",
+        "imageUrl": "https://assets.nhle.com/betting_partner/unibet.svg",
+        "name": "Unibet",
+        "partnerId": 2,
+        "siteUrl": "https://www.unibet.se/betting/sports/filter/ice_hockey/nhl/all/matches",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#2497F2",
+        "country": "CZ",
+        "imageUrl": "https://assets.nhle.com/betting_partner/tipsport.svg",
+        "name": "Tipsport",
+        "partnerId": 3,
+        "siteUrl": "https://www.tipsport.cz/PartnerRedirectAction.do?pid=16961&sid=20360&bid=34954&tid=11268",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#0025F5",
+        "country": "FI",
+        "imageUrl": "https://assets.nhle.com/betting_partner/veikkaus.svg",
+        "name": "Veikkaus",
+        "partnerId": 6,
+        "siteUrl": "https://www.veikkaus.fi/fi/vedonlyonti/pitkaveto?t=3-2-1_NHL",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#0078ff",
+        "country": "CA",
+        "imageUrl": "https://assets.nhle.com/betting_partner/fanduel.svg",
+        "name": "FanDuel",
+        "partnerId": 7,
+        "siteUrl": "https://fanduel.com",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#E6E6E6",
+        "bgColor": "#000000",
+        "country": "DE",
+        "imageUrl": "https://assets.nhle.com/betting_partner/sportsradar.svg",
+        "name": "Sportradar",
+        "partnerId": 8,
+        "siteUrl": "https://sportradar.com",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#000000",
+        "country": "US",
+        "imageUrl": "https://assets.nhle.com/betting_partner/draftkings.svg",
+        "name": "DraftKings",
+        "partnerId": 9,
+        "siteUrl": "https://dksb.sng.link/As9kz/3i4d?_dl=https%3A%2F%2Fsportsbook.draftkings.com%2Fgateway%3Fs%3D333653091&pcid=427326&psn=1320&pcn=NHL&pscn=OddsWidget&pcrn=NoOffer&pscid=SP&wpcid=427326&wpsrc=1320&wpcn=NHL&wpscn=OddsWidget&wpcrn=NoOffer&wpscid=SP&_forward_params=1",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#ffffff",
+        "bgColor": "#f30d31",
+        "country": "SK",
+        "imageUrl": "https://assets.nhle.com/betting_partner/doxxbet.svg",
+        "name": "Doxxbet",
+        "partnerId": 10,
+        "siteUrl": "https://www.doxxbet.sk/sk/sportove-tipovanie-online/kurzy/ladovy-hokej/usa/nhl/?msID=21&mbID=27",
+        "textColor": "#202020"
+      }
+    ],
+    "prevDate": "2026-12-01"
+  },
+  "payload_sha256": "5137dcabd24f85f3d746c13f9be478d31080100737fa7d2c4844d7ae829fb976",
+  "retrieved_at": "2026-12-02T17:21:26.342734+00:00",
+  "snapshot_id": 17,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/score/now",
+  "validation_status": "VALID"
+}
