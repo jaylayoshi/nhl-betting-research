@@ -1,0 +1,98 @@
+{
+  "event_id": "2026020449",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "NJD",
+      "commonName": {
+        "default": "Devils"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+      "id": 1,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+      "placeName": {
+        "default": "New Jersey"
+      },
+      "placeNameWithPreposition": {
+        "default": "New Jersey",
+        "fr": "du New Jersey"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-03",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "OTT",
+      "commonName": {
+        "default": "Senators",
+        "fr": "Sénateurs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+      "id": 9,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+      "placeName": {
+        "default": "Ottawa"
+      },
+      "placeNameWithPreposition": {
+        "default": "Ottawa",
+        "fr": "d'Ottawa"
+      },
+      "score": 0
+    },
+    "id": 2026020449,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-04T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 294,
+        "market": "H",
+        "network": "TSN5",
+        "sequenceNumber": 135
+      },
+      {
+        "countryCode": "CA",
+        "id": 33,
+        "market": "H",
+        "network": "RDS",
+        "sequenceNumber": 145
+      },
+      {
+        "countryCode": "US",
+        "id": 409,
+        "market": "A",
+        "network": "MSGSN",
+        "sequenceNumber": 424
+      }
+    ],
+    "venue": {
+      "default": "Canadian Tire Centre"
+    },
+    "venueLocation": {
+      "default": "Ottawa"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "b6b00d554e80cb6e8dc6e978b080e219633b68257a46fbc20722461faa4546e1",
+  "retrieved_at": "2026-12-02T13:49:47.663881+00:00",
+  "snapshot_id": 21,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020449/play-by-play",
+  "validation_status": "VALID"
+}
