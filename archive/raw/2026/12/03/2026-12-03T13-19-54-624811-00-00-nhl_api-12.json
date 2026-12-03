@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020458",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "UTA",
+      "commonName": {
+        "default": "Mammoth"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+      "id": 68,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+      "placeName": {
+        "default": "Utah"
+      },
+      "placeNameWithPreposition": {
+        "default": "Utah",
+        "fr": "de l'Utah"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-03",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "VGK",
+      "commonName": {
+        "default": "Golden Knights"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+      "id": 54,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+      "placeName": {
+        "default": "Vegas"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vegas",
+        "fr": "de Vegas"
+      }
+    },
+    "id": 2026020458,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-04T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 283,
+        "market": "N",
+        "network": "SN360",
+        "sequenceNumber": 114
+      },
+      {
+        "countryCode": "US",
+        "id": 783,
+        "market": "A",
+        "network": "Mammoth+",
+        "sequenceNumber": 210
+      },
+      {
+        "countryCode": "US",
+        "id": 558,
+        "market": "A",
+        "network": "Utah16",
+        "sequenceNumber": 394
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "H",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "T-Mobile Arena"
+    },
+    "venueLocation": {
+      "default": "Paradise"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "b026ebd4eecacae841d6321b259e54aba7b3abffe5e16ec80e534c4720d0f664",
+  "retrieved_at": "2026-12-03T13:19:54.624811+00:00",
+  "snapshot_id": 12,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020458/boxscore",
+  "validation_status": "VALID"
+}
