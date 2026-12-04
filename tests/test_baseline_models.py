@@ -20,8 +20,16 @@ def test_baseline_models_use_chronological_holdout_and_lagged_features(tmp_path)
     label_fields = [
         "game_id", "game_date", "season", "game_type", "player_id", "player_name",
         "position_group", "team_abbrev", "opponent_abbrev", "venue", "target_family",
-        "target_observed", "label_sog_2plus", "label_sog_3plus", "label_sog_4plus",
+        "target_observed",
+        "label_goals_1plus", "label_goals_2plus",
+        "label_assists_1plus", "label_assists_2plus",
+        "label_points_1plus", "label_points_2plus",
+        "label_sog_2plus", "label_sog_3plus", "label_sog_4plus",
+        "label_hits_2plus", "label_hits_3plus", "label_hits_4plus",
+        "label_blocked_shots_1plus", "label_blocked_shots_2plus",
+        "label_blocked_shots_3plus",
         "label_saves_25plus", "label_saves_28plus", "label_saves_30plus",
+    
     ]
     features, targets = [], []
     start = date(2025, 1, 1)
@@ -46,6 +54,12 @@ def test_baseline_models_use_chronological_holdout_and_lagged_features(tmp_path)
                 "game_type": "2", "player_id": player_id, "player_name": f"Skater {index}",
                 "position_group": "forwards", "team_abbrev": "AAA", "opponent_abbrev": "BBB",
                 "venue": "home", "target_family": "skaters", "target_observed": str(shots),
+                "label_goals_1plus": "", "label_goals_2plus": "",
+                "label_assists_1plus": "", "label_assists_2plus": "",
+                "label_points_1plus": "", "label_points_2plus": "",
+                "label_hits_2plus": "", "label_hits_3plus": "", "label_hits_4plus": "",
+                "label_blocked_shots_1plus": "", "label_blocked_shots_2plus": "",
+                "label_blocked_shots_3plus": "",
                 "label_sog_2plus": str(int(shots >= 2)), "label_sog_3plus": str(int(shots >= 3)),
                 "label_sog_4plus": str(int(shots >= 4)), "label_saves_25plus": "",
                 "label_saves_28plus": "", "label_saves_30plus": "",
@@ -69,6 +83,12 @@ def test_baseline_models_use_chronological_holdout_and_lagged_features(tmp_path)
                 "game_type": "2", "player_id": player_id, "player_name": f"Goalie {index}",
                 "position_group": "goalies", "team_abbrev": "CCC", "opponent_abbrev": "DDD",
                 "venue": "away", "target_family": "goalies", "target_observed": str(saves),
+                "label_goals_1plus": "", "label_goals_2plus": "",
+                "label_assists_1plus": "", "label_assists_2plus": "",
+                "label_points_1plus": "", "label_points_2plus": "",
+                "label_hits_2plus": "", "label_hits_3plus": "", "label_hits_4plus": "",
+                "label_blocked_shots_1plus": "", "label_blocked_shots_2plus": "",
+                "label_blocked_shots_3plus": "",
                 "label_sog_2plus": "", "label_sog_3plus": "", "label_sog_4plus": "",
                 "label_saves_25plus": str(int(saves >= 25)),
                 "label_saves_28plus": str(int(saves >= 28)),
@@ -92,7 +112,7 @@ def test_baseline_models_use_chronological_holdout_and_lagged_features(tmp_path)
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["date_split"]["training_last_date"] < report["date_split"]["holdout_first_date"]
     assert report["date_split"]["same_date_games_stay_in_same_partition"] is True
-    assert all(item["status"] == "EVALUATED" for item in report["targets"].values())
+    assert sum(item["status"] == "EVALUATED" for item in report["targets"].values()) == 6
     assert all(not name.startswith(("target_", "label_")) for name in report["feature_columns"])
 
     with predictions_path.open("r", newline="", encoding="utf-8") as handle:
