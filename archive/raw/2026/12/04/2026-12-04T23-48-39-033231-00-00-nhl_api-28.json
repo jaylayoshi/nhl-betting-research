@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020470",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "COL",
+      "commonName": {
+        "default": "Avalanche"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+      "id": 21,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+      "placeName": {
+        "default": "Colorado"
+      },
+      "placeNameWithPreposition": {
+        "default": "Colorado",
+        "fr": "du Colorado"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-05",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NYR",
+      "commonName": {
+        "default": "Rangers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+      "id": 3,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+      "placeName": {
+        "default": "New York"
+      },
+      "placeNameWithPreposition": {
+        "default": "New York",
+        "fr": "de New York"
+      },
+      "score": 0
+    },
+    "id": 2026020470,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-06T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 2,
+        "market": "A",
+        "network": "ALT",
+        "sequenceNumber": 398
+      },
+      {
+        "countryCode": "US",
+        "id": 27,
+        "market": "H",
+        "network": "MSG",
+        "sequenceNumber": 430
+      }
+    ],
+    "venue": {
+      "default": "Madison Square Garden"
+    },
+    "venueLocation": {
+      "default": "New York"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "abf055d09a122f409998eb0ebc4e84aaccba8112743e8b7c3ce45007bcd44052",
+  "retrieved_at": "2026-12-04T23:48:39.033231+00:00",
+  "snapshot_id": 28,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020470/play-by-play",
+  "validation_status": "VALID"
+}
