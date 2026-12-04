@@ -1,0 +1,105 @@
+{
+  "event_id": "2026020471",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "TOR",
+      "commonName": {
+        "default": "Maple Leafs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+      "id": 10,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+      "placeName": {
+        "default": "Toronto"
+      },
+      "placeNameWithPreposition": {
+        "default": "Toronto",
+        "fr": "de Toronto"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-05",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "CAR",
+      "commonName": {
+        "default": "Hurricanes"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+      "id": 12,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+      "placeName": {
+        "default": "Carolina",
+        "fr": "Caroline"
+      },
+      "placeNameWithPreposition": {
+        "default": "Carolina",
+        "fr": "de la Caroline"
+      },
+      "score": 0
+    },
+    "id": 2026020471,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-06T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 21
+      },
+      {
+        "countryCode": "US",
+        "id": 754,
+        "market": "H",
+        "network": "HHN",
+        "sequenceNumber": 207
+      },
+      {
+        "countryCode": "US",
+        "id": 784,
+        "market": "H",
+        "network": "WRAL",
+        "sequenceNumber": 212
+      },
+      {
+        "countryCode": "US",
+        "id": 646,
+        "market": "H",
+        "network": "CARNHL",
+        "sequenceNumber": 434
+      }
+    ],
+    "venue": {
+      "default": "Lenovo Center"
+    },
+    "venueLocation": {
+      "default": "Raleigh"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "94949ae268d7d20f78930514c0ac633369bbf951c418cec07b31185974e411b1",
+  "retrieved_at": "2026-12-04T17:52:44.592821+00:00",
+  "snapshot_id": 29,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
+  "validation_status": "VALID"
+}
