@@ -1,0 +1,104 @@
+{
+  "event_id": "2026020463",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SEA",
+      "commonName": {
+        "default": "Kraken"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+      "id": 55,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+      "placeName": {
+        "default": "Seattle"
+      },
+      "placeNameWithPreposition": {
+        "default": "Seattle",
+        "fr": "de Seattle"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-04",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "ANA",
+      "commonName": {
+        "default": "Ducks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+      "id": 24,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+      "placeName": {
+        "default": "Anaheim"
+      },
+      "placeNameWithPreposition": {
+        "default": "Anaheim",
+        "fr": "d'Anaheim"
+      },
+      "score": 0
+    },
+    "id": 2026020463,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-05T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "A",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "H",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 387,
+        "market": "A",
+        "network": "KING",
+        "sequenceNumber": 615
+      },
+      {
+        "countryCode": "US",
+        "id": 388,
+        "market": "A",
+        "network": "KONG",
+        "sequenceNumber": 654
+      }
+    ],
+    "venue": {
+      "default": "Honda Center"
+    },
+    "venueLocation": {
+      "default": "Anaheim"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "83a08ccba699e537ad3233025fa4a5734174817d3992c9430b7a37a06bd100d2",
+  "retrieved_at": "2026-12-04T12:31:35.249925+00:00",
+  "snapshot_id": 21,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020463/play-by-play",
+  "validation_status": "VALID"
+}
