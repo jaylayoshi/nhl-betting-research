@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020480",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "WPG",
+      "commonName": {
+        "default": "Jets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+      "id": 52,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+      "placeName": {
+        "default": "Winnipeg"
+      },
+      "placeNameWithPreposition": {
+        "default": "Winnipeg",
+        "fr": "de Winnipeg"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-06",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "ANA",
+      "commonName": {
+        "default": "Ducks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+      "id": 24,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+      "placeName": {
+        "default": "Anaheim"
+      },
+      "placeNameWithPreposition": {
+        "default": "Anaheim",
+        "fr": "d'Anaheim"
+      }
+    },
+    "id": 2026020480,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-07T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 292,
+        "market": "A",
+        "network": "TSN3",
+        "sequenceNumber": 134
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "H",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      }
+    ],
+    "venue": {
+      "default": "Honda Center"
+    },
+    "venueLocation": {
+      "default": "Anaheim"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "020d4076da9fd2b9241ea1d489919db85f1906697908baf3aee3c0fcf23428c6",
+  "retrieved_at": "2026-12-05T11:22:13.088823+00:00",
+  "snapshot_id": 18,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020480/boxscore",
+  "validation_status": "VALID"
+}
