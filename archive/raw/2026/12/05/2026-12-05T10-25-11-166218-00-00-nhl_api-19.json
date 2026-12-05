@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020481",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "BUF",
+      "commonName": {
+        "default": "Sabres"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+      "id": 7,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+      "placeName": {
+        "default": "Buffalo"
+      },
+      "placeNameWithPreposition": {
+        "default": "Buffalo",
+        "fr": "de Buffalo"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-06",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "SEA",
+      "commonName": {
+        "default": "Kraken"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+      "id": 55,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+      "placeName": {
+        "default": "Seattle"
+      },
+      "placeNameWithPreposition": {
+        "default": "Seattle",
+        "fr": "de Seattle"
+      }
+    },
+    "id": 2026020481,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-07T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 324,
+        "market": "N",
+        "network": "NHLN",
+        "sequenceNumber": 35
+      },
+      {
+        "countryCode": "CA",
+        "id": 549,
+        "market": "N",
+        "network": "SN+",
+        "sequenceNumber": 117
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "H",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 28,
+        "market": "A",
+        "network": "MSG-B",
+        "sequenceNumber": 405
+      },
+      {
+        "countryCode": "US",
+        "id": 388,
+        "market": "H",
+        "network": "KONG",
+        "sequenceNumber": 654
+      }
+    ],
+    "venue": {
+      "default": "Climate Pledge Arena"
+    },
+    "venueLocation": {
+      "default": "Seattle"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "9701df02f29f046d55bcc484d60c04cde72535e89f66dadcb9b18d015d645b15",
+  "retrieved_at": "2026-12-05T10:25:11.166218+00:00",
+  "snapshot_id": 19,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020481/boxscore",
+  "validation_status": "VALID"
+}
