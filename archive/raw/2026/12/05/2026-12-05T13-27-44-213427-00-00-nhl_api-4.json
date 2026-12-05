@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020466",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CBJ",
+      "commonName": {
+        "default": "Blue Jackets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+      "id": 29,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+      "placeName": {
+        "default": "Columbus"
+      },
+      "placeNameWithPreposition": {
+        "default": "Columbus",
+        "fr": "de Columbus"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-05",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NSH",
+      "commonName": {
+        "default": "Predators"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+      "id": 18,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "placeName": {
+        "default": "Nashville"
+      },
+      "placeNameWithPreposition": {
+        "default": "Nashville",
+        "fr": "de Nashville"
+      }
+    },
+    "id": 2026020466,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-05T19:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 755,
+        "market": "A",
+        "network": "CBJHN",
+        "sequenceNumber": 229
+      },
+      {
+        "countryCode": "US",
+        "id": 647,
+        "market": "A",
+        "network": "CBJNHL",
+        "sequenceNumber": 435
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "H",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Bridgestone Arena"
+    },
+    "venueLocation": {
+      "default": "Nashville"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "5b4ffa03e6e3ba7d61d9cc8902e60c3bcd3fdcab6179839f680e48fd5e7b0245",
+  "retrieved_at": "2026-12-05T13:27:44.213427+00:00",
+  "snapshot_id": 4,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020466/boxscore",
+  "validation_status": "VALID"
+}
