@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020479",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "EDM",
+      "commonName": {
+        "default": "Oilers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+      "id": 22,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+      "placeName": {
+        "default": "Edmonton"
+      },
+      "placeNameWithPreposition": {
+        "default": "Edmonton",
+        "fr": "d'Edmonton"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-06",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "CHI",
+      "commonName": {
+        "default": "Blackhawks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+      "id": 16,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+      "placeName": {
+        "default": "Chicago"
+      },
+      "placeNameWithPreposition": {
+        "default": "Chicago",
+        "fr": "de Chicago"
+      },
+      "score": 0
+    },
+    "id": 2026020479,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-07T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      },
+      {
+        "countryCode": "US",
+        "id": 551,
+        "market": "H",
+        "network": "CHSN",
+        "sequenceNumber": 267
+      }
+    ],
+    "venue": {
+      "default": "United Center"
+    },
+    "venueLocation": {
+      "default": "Chicago"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "e2f702fd13038836e69bcc6381619aec9165dea89591fd6ce2c587892a6aff38",
+  "retrieved_at": "2026-12-05T00:59:06.095759+00:00",
+  "snapshot_id": 37,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020479/play-by-play",
+  "validation_status": "VALID"
+}
