@@ -1,0 +1,111 @@
+{
+  "event_id": "2026020476",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SJS",
+      "commonName": {
+        "default": "Sharks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+      "id": 28,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+      "placeName": {
+        "default": "San Jose"
+      },
+      "placeNameWithPreposition": {
+        "default": "San Jose",
+        "fr": "de San Jose"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-06",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "PIT",
+      "commonName": {
+        "default": "Penguins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+      "id": 5,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "placeName": {
+        "default": "Pittsburgh"
+      },
+      "placeNameWithPreposition": {
+        "default": "Pittsburgh",
+        "fr": "de Pittsburgh"
+      },
+      "score": 0
+    },
+    "id": 2026020476,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-06T20:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 324,
+        "market": "N",
+        "network": "NHLN",
+        "sequenceNumber": 35
+      },
+      {
+        "countryCode": "CA",
+        "id": 284,
+        "market": "N",
+        "network": "SN1",
+        "sequenceNumber": 113
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 528,
+        "market": "H",
+        "network": "SN-PIT",
+        "sequenceNumber": 397
+      },
+      {
+        "countryCode": "US",
+        "id": 314,
+        "market": "A",
+        "network": "NBCSCA",
+        "sequenceNumber": 406
+      }
+    ],
+    "venue": {
+      "default": "PPG Paints Arena"
+    },
+    "venueLocation": {
+      "default": "Pittsburgh"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "6115a62e544716962551b547dbe268b4be7180cb68e11bb17d56c8be42a6dec6",
+  "retrieved_at": "2026-12-05T22:38:36.316849+00:00",
+  "snapshot_id": 23,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020476/play-by-play",
+  "validation_status": "VALID"
+}
