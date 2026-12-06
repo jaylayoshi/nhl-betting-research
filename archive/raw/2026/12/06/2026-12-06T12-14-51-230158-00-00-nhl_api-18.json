@@ -1,0 +1,104 @@
+{
+  "event_id": "2026020482",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "COL",
+      "commonName": {
+        "default": "Avalanche"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+      "id": 21,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+      "placeName": {
+        "default": "Colorado"
+      },
+      "placeNameWithPreposition": {
+        "default": "Colorado",
+        "fr": "du Colorado"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-07",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NYI",
+      "commonName": {
+        "default": "Islanders"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+      "id": 2,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+      "placeName": {
+        "default": "New York"
+      },
+      "placeNameWithPreposition": {
+        "default": "New York",
+        "fr": "de New York"
+      },
+      "score": 0
+    },
+    "id": 2026020482,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-07T18:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 324,
+        "market": "N",
+        "network": "NHLN",
+        "sequenceNumber": 35
+      },
+      {
+        "countryCode": "CA",
+        "id": 549,
+        "market": "N",
+        "network": "SN+",
+        "sequenceNumber": 117
+      },
+      {
+        "countryCode": "US",
+        "id": 2,
+        "market": "A",
+        "network": "ALT",
+        "sequenceNumber": 398
+      },
+      {
+        "countryCode": "US",
+        "id": 409,
+        "market": "H",
+        "network": "MSGSN",
+        "sequenceNumber": 424
+      }
+    ],
+    "venue": {
+      "default": "UBS Arena"
+    },
+    "venueLocation": {
+      "default": "Elmont"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "cab63fc710df83f57715ce66cd46601db0371f6f47e86b25e5495ae6532ec2cf",
+  "retrieved_at": "2026-12-06T12:14:51.230158+00:00",
+  "snapshot_id": 18,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020482/play-by-play",
+  "validation_status": "VALID"
+}
