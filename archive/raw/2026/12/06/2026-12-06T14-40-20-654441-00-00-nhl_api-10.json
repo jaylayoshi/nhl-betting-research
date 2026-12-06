@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020484",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "NJD",
+      "commonName": {
+        "default": "Devils"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+      "id": 1,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+      "placeName": {
+        "default": "New Jersey"
+      },
+      "placeNameWithPreposition": {
+        "default": "New Jersey",
+        "fr": "du New Jersey"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-07",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NYR",
+      "commonName": {
+        "default": "Rangers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+      "id": 3,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+      "placeName": {
+        "default": "New York"
+      },
+      "placeNameWithPreposition": {
+        "default": "New York",
+        "fr": "de New York"
+      }
+    },
+    "id": 2026020484,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-08T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 324,
+        "market": "N",
+        "network": "NHLN",
+        "sequenceNumber": 35
+      },
+      {
+        "countryCode": "US",
+        "id": 409,
+        "market": "A",
+        "network": "MSGSN",
+        "sequenceNumber": 424
+      },
+      {
+        "countryCode": "US",
+        "id": 27,
+        "market": "H",
+        "network": "MSG",
+        "sequenceNumber": 430
+      }
+    ],
+    "venue": {
+      "default": "Madison Square Garden"
+    },
+    "venueLocation": {
+      "default": "New York"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "106ed699801229fe826c86789b5fb35e0642fbb38f89059dac8e44fd4d603047",
+  "retrieved_at": "2026-12-06T14:40:20.654441+00:00",
+  "snapshot_id": 10,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020484/boxscore",
+  "validation_status": "VALID"
+}
