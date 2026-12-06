@@ -1,0 +1,104 @@
+{
+  "event_id": "2026020477",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "NSH",
+      "commonName": {
+        "default": "Predators"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+      "id": 18,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "placeName": {
+        "default": "Nashville"
+      },
+      "placeNameWithPreposition": {
+        "default": "Nashville",
+        "fr": "de Nashville"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-06",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "STL",
+      "commonName": {
+        "default": "Blues"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+      "id": 19,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "placeName": {
+        "default": "St. Louis"
+      },
+      "placeNameWithPreposition": {
+        "default": "St. Louis",
+        "fr": "de St. Louis"
+      },
+      "score": 0
+    },
+    "id": 2026020477,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-06T22:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 549,
+        "market": "N",
+        "network": "SN+",
+        "sequenceNumber": 117
+      },
+      {
+        "countryCode": "US",
+        "id": 650,
+        "market": "H",
+        "network": "BN+",
+        "sequenceNumber": 203
+      },
+      {
+        "countryCode": "US",
+        "id": 649,
+        "market": "H",
+        "network": "STLNHL",
+        "sequenceNumber": 437
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "A",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Enterprise Center"
+    },
+    "venueLocation": {
+      "default": "St. Louis"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "a96cef56d8e8b8b17a8f0219acbab27e2c64f72f976ae9526cb8649dc1485616",
+  "retrieved_at": "2026-12-06T05:50:47.221987+00:00",
+  "snapshot_id": 13,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020477/play-by-play",
+  "validation_status": "VALID"
+}
