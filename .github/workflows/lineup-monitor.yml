@@ -276,11 +276,13 @@ jobs:
             fi
           fi
 
-      - name: Upload lineup monitoring artifacts
+      - name: Upload essential lineup research artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nhl-lineup-monitoring-${{ github.run_id }}
+          # Keep only the daily-decision outputs; intermediate audit files remain
+          # reproducible from the permanent raw archive and repository code.
           path: |
             data/processed/monitor_schedule.csv
             data/processed/monitor_schedule_report.json
@@ -292,54 +294,17 @@ jobs:
             data/processed/nhl_projected_lineup_identity_report.json
             data/processed/nhl_official_lineup_news.csv
             data/processed/nhl_official_lineup_news_report.json
-            data/processed/nhl_official_lineup_article_blocks.csv
-            data/processed/nhl_official_lineup_article_blocks_report.json
-            data/processed/nhl_article_publication_time_audit.csv
-            data/processed/nhl_article_publication_time_audit_report.json
-            data/processed/nhl_official_lineup_review_candidates.csv
-            data/processed/nhl_official_lineup_review_candidates_report.json
-            data/processed/nhl_article_player_mention_candidates.csv
-            data/processed/nhl_article_player_mention_report.json
             data/processed/nhl_article_player_mention_review_worksheet.csv
             data/processed/nhl_article_player_mention_review_worksheet_report.json
-            data/processed/nhl_article_player_review_audit.csv
-            data/processed/nhl_article_player_review_audit_report.json
-            data/processed/nhl_article_player_schedule_context.csv
-            data/processed/nhl_article_player_schedule_context_report.json
-            data/processed/monitor_capture.csv
-            data/processed/monitor_capture_report.json
-            data/processed/roster_spot_capture.csv
-            data/processed/roster_spot_players.csv
-            data/processed/roster_spot_capture_report.json
-            data/processed/roster_spot_history.csv
-            data/processed/roster_spot_history_summary.csv
-            data/processed/roster_spot_history_report.json
-            data/processed/roster_player_observations.csv
-            data/processed/roster_player_observations_report.json
-            data/processed/roster_player_observations_quality_report.json
             data/processed/roster_source_coverage.csv
             data/processed/roster_source_coverage_report.json
-            data/processed/player_evidence_submission_validated.csv
-            data/processed/player_evidence_submission_validation_report.json
-            data/processed/player_evidence_submission_source_approved.csv
-            data/processed/player_evidence_submission_source_report.json
-            data/processed/player_evidence_promotion_review.csv
-            data/processed/player_evidence_promotion_review_report.json
-            data/processed/pregame_player_slate_source_approved.csv
-            data/processed/player_evidence_ledger_report.json
-            data/processed/player_source_evidence_report.json
             data/processed/player_evidence_freshness.csv
             data/processed/player_evidence_freshness_report.json
             data/processed/player_slate_eligibility.csv
             data/processed/player_slate_eligibility_report.json
             data/processed/game_day_review_queue.csv
             data/processed/game_day_review_queue_report.json
-            data/processed/game_day_evidence_update_worksheet.csv
-            data/processed/game_day_evidence_update_worksheet_report.json
-            data/processed/roster_evidence_reconciliation.csv
-            data/processed/roster_evidence_reconciliation_report.json
-            data/processed/lineup_monitoring_history.csv
             data/processed/lineup_monitoring_summary.csv
             data/processed/lineup_monitoring_report.json
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3
