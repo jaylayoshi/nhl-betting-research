@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020498",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SJS",
+      "commonName": {
+        "default": "Sharks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+      "id": 28,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+      "placeName": {
+        "default": "San Jose"
+      },
+      "placeNameWithPreposition": {
+        "default": "San Jose",
+        "fr": "de San Jose"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-09",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "LAK",
+      "commonName": {
+        "default": "Kings"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+      "id": 26,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+      "placeName": {
+        "default": "Los Angeles"
+      },
+      "placeNameWithPreposition": {
+        "default": "Los Angeles",
+        "fr": "de Los Angeles"
+      }
+    },
+    "id": 2026020498,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-10T02:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 385,
+        "market": "N",
+        "network": "TNT",
+        "sequenceNumber": 11
+      },
+      {
+        "countryCode": "US",
+        "id": 501,
+        "market": "N",
+        "network": "truTV",
+        "sequenceNumber": 14
+      },
+      {
+        "countryCode": "US",
+        "id": 578,
+        "market": "N",
+        "network": "HBO MAX",
+        "sequenceNumber": 19
+      }
+    ],
+    "venue": {
+      "default": "Crypto.com Arena"
+    },
+    "venueLocation": {
+      "default": "Los Angeles"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "4fbdc2061016b4496569f25160c11bb95f7f1fbd8beb215ee2a19502d1266fb5",
+  "retrieved_at": "2026-12-08T09:59:20.951937+00:00",
+  "snapshot_id": 14,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020498/boxscore",
+  "validation_status": "VALID"
+}
