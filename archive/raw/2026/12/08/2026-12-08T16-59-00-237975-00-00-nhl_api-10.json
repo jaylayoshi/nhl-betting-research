@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020494",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "EDM",
+      "commonName": {
+        "default": "Oilers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+      "id": 22,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+      "placeName": {
+        "default": "Edmonton"
+      },
+      "placeNameWithPreposition": {
+        "default": "Edmonton",
+        "fr": "d'Edmonton"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-08",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "MIN",
+      "commonName": {
+        "default": "Wild"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+      "id": 30,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "placeName": {
+        "default": "Minnesota"
+      },
+      "placeNameWithPreposition": {
+        "default": "Minnesota",
+        "fr": "du Minnesota"
+      }
+    },
+    "id": 2026020494,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-09T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 385,
+        "market": "N",
+        "network": "TNT",
+        "sequenceNumber": 11
+      },
+      {
+        "countryCode": "US",
+        "id": 578,
+        "market": "N",
+        "network": "HBO MAX",
+        "sequenceNumber": 19
+      },
+      {
+        "countryCode": "CA",
+        "id": 284,
+        "market": "N",
+        "network": "SN1",
+        "sequenceNumber": 113
+      }
+    ],
+    "venue": {
+      "default": "Grand Casino Arena"
+    },
+    "venueLocation": {
+      "default": "St. Paul"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "0bbfc26ebe960f2679c7c411d0cba652de3899cf2f3c966d4dbf497ca5c8fa9a",
+  "retrieved_at": "2026-12-08T16:59:00.237975+00:00",
+  "snapshot_id": 10,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020494/boxscore",
+  "validation_status": "VALID"
+}
