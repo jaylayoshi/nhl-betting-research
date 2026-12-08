@@ -1,0 +1,84 @@
+name: Clean old temporary Actions artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_cleanup:
+        description: "Set to true to permanently delete eligible temporary artifacts; false only previews."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preview or delete old temporary artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFIRM_CLEANUP: ${{ inputs.confirm_cleanup }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cutoff_epoch="$(date -u -d '3 days ago' +%s)"
+          echo "Keeping artifacts created within the last 3 days."
+          echo "Only these temporary artifact families are eligible:"
+          echo "- prop-line-market-snapshot-*"
+          echo "- nhl-lineup-monitoring-*"
+          echo "- nhl-prospective-schedule-*"
+          echo "- nhl-daily-capture-*"
+          echo
+          if [[ "$CONFIRM_CLEANUP" == "true" ]]; then
+            echo "Cleanup mode: DELETE"
+          else
+            echo "Cleanup mode: PREVIEW ONLY (no files will be deleted)"
+          fi
+
+          artifact_rows="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --jq '.artifacts[] | [.id, .name, .created_at] | @tsv')"
+          eligible=0
+          deleted=0
+
+          while IFS=$'\t' read -r artifact_id artifact_name created_at; do
+            [[ -n "$artifact_id" ]] || continue
+            case "$artifact_name" in
+              prop-line-market-snapshot-*|nhl-lineup-monitoring-*|nhl-prospective-schedule-*|nhl-daily-capture-*) ;;
+              *) continue ;;
+            esac
+
+            created_epoch="$(date -u -d "$created_at" +%s)"
+            if (( created_epoch >= cutoff_epoch )); then
+              continue
+            fi
+
+            eligible=$((eligible + 1))
+            echo "Eligible: $artifact_name (ID $artifact_id; created $created_at)"
+
+            if [[ "$CONFIRM_CLEANUP" == "true" ]]; then
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/$artifact_id"
+              deleted=$((deleted + 1))
+              echo "Deleted: $artifact_name"
+            fi
+          done <<< "$artifact_rows"
+
+          {
+            echo "### Temporary Actions artifact cleanup"
+            echo "- Retention window: 3 days"
+            echo "- Eligible artifacts: $eligible"
+            if [[ "$CONFIRM_CLEANUP" == "true" ]]; then
+              echo "- Deleted artifacts: $deleted"
+            else
+              echo "- Preview only; nothing was deleted. Run again with `confirm_cleanup=true` to delete."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo
+          echo "Eligible artifacts: $eligible"
+          if [[ "$CONFIRM_CLEANUP" == "true" ]]; then
+            echo "Deleted artifacts: $deleted"
+          else
+            echo "Preview complete. No artifacts were deleted."
+          fi
