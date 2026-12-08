@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020493",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "NSH",
+      "commonName": {
+        "default": "Predators"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+      "id": 18,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "placeName": {
+        "default": "Nashville"
+      },
+      "placeNameWithPreposition": {
+        "default": "Nashville",
+        "fr": "de Nashville"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-08",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "CGY",
+      "commonName": {
+        "default": "Flames"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+      "id": 20,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "placeName": {
+        "default": "Calgary"
+      },
+      "placeNameWithPreposition": {
+        "default": "Calgary",
+        "fr": "de Calgary"
+      }
+    },
+    "id": 2026020493,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-09T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 289,
+        "market": "H",
+        "network": "SNW",
+        "sequenceNumber": 34
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "A",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Scotiabank Saddledome"
+    },
+    "venueLocation": {
+      "default": "Calgary"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "371794040880314d92c06e873989d917bcaa3384f82c43a20acbc862fd79673a",
+  "retrieved_at": "2026-12-08T23:50:48.780436+00:00",
+  "snapshot_id": 4,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020493/boxscore",
+  "validation_status": "VALID"
+}
