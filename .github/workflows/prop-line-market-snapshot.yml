@@ -122,4 +122,4 @@ jobs:
             data/processed/prop_line_market_movement_report.json
             data/processed/prop_line_market_archive_commit_verification_report.json
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3

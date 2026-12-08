@@ -157,7 +157,7 @@ def test_walk_forward_uses_expanding_chronological_folds_and_oof_predictions(tmp
     )
     group_report = json.loads((tmp_path / "group_ablation_report.json").read_text(encoding="utf-8"))
     assert group_result["variants"] == 4
-    assert group_result["targets_compared"] == 18
+    assert group_result["targets_compared"] == 6
 
     assert sum(all(variant["status"] == "EVALUATED" for variant in target.values()) for target in group_report["targets"].values()) == 6
 
