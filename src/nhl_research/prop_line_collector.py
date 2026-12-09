@@ -136,6 +136,7 @@ def collect_observations(payload: Any, schedule_rows: list[dict[str, str]],
         "missing_quote_timestamp_rows": 0, "invalid_price_rows": 0,
         "invalid_line_rows": 0, "invalid_side_rows": 0,
         "quotes_at_or_after_event_start": 0,
+        "identical_duplicate_quote_rows": 0,
     }
     observations: list[dict[str, Any]] = []
     seen_snapshots: set[tuple[str, ...]] = set()
@@ -206,10 +207,7 @@ def collect_observations(payload: Any, schedule_rows: list[dict[str, str]],
                     seen_record_ids.add(source_id)
                     snapshot_key = (observed, book_key, game["game_id"], player_id,
                                     MARKETS[market_key], str(line), side)
-                    if snapshot_key in seen_snapshots:
-                        raise ValueError("Duplicate sportsbook market-side quote in one capture.")
-                    seen_snapshots.add(snapshot_key)
-                    observations.append({
+                    observation = {
                         "observed_at_utc": observed,
                         "event_start_utc": game["event_start_utc"],
                         "sportsbook": book_key,
@@ -228,7 +226,24 @@ def collect_observations(payload: Any, schedule_rows: list[dict[str, str]],
                         "provider_market_key": market_key,
                         "provider_outcome_id": outcome.get("outcome_id") or "",
                         "book_outcome_id": outcome.get("book_outcome_id") or "",
-                    })
+                    }
+                    if snapshot_key in seen_snapshots:
+                        existing = next(
+                            row for row in observations
+                            if (
+                                row["observed_at_utc"], row["sportsbook"], row["game_id"],
+                                row["player_id"], row["market_type"], str(row["line"]), row["side"],
+                            ) == snapshot_key
+                        )
+                        comparable_fields = ("player_name", "american_odds", "event_start_utc")
+                        if any(existing[field] != observation[field] for field in comparable_fields):
+                            raise ValueError(
+                                "Conflicting duplicate sportsbook market-side quote in one capture."
+                            )
+                        counts["identical_duplicate_quote_rows"] += 1
+                        continue
+                    seen_snapshots.add(snapshot_key)
+                    observations.append(observation)
                     counts["eligible_book_quote_rows"] += 1
 
     counts["books_seen"] = len(books_seen)
