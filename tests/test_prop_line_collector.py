@@ -138,14 +138,32 @@ def test_rejects_event_that_cannot_be_reconciled_to_schedule():
         collect_observations(payload, SCHEDULE, captured_at="2026-11-21T18:05:00Z")
 
 
-def test_rejects_duplicate_market_side_quote_in_same_capture():
+def test_deduplicates_identical_market_side_quotes_in_same_capture():
     payload = _payload()
     payload[0]["bookmakers"][0]["markets"][0]["outcomes"] = [
         _outcome("Over", "over-1"),
         _outcome("Over", "over-2"),
     ]
 
-    with pytest.raises(ValueError, match="Duplicate sportsbook market-side quote"):
+    rows, report = collect_observations(
+        payload, SCHEDULE, captured_at="2026-11-21T18:05:00Z"
+    )
+
+    assert len(rows) == 1
+    assert rows[0]["american_odds"] == -110
+    assert rows[0]["provider_outcome_id"] == "over-1"
+    assert report["identical_duplicate_quote_rows"] == 1
+    assert report["eligible_book_quote_rows"] == 1
+
+
+def test_rejects_conflicting_duplicate_market_side_quotes_in_same_capture():
+    payload = _payload()
+    payload[0]["bookmakers"][0]["markets"][0]["outcomes"] = [
+        _outcome("Over", "over-1"),
+        _outcome("Over", "over-2", price=-105),
+    ]
+
+    with pytest.raises(ValueError, match="Conflicting duplicate sportsbook market-side quote"):
         collect_observations(payload, SCHEDULE, captured_at="2026-11-21T18:05:00Z")
 
 
