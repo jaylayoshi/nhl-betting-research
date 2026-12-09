@@ -1,0 +1,90 @@
+name: One-time targeted Actions artifact cleanup
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_delete:
+        description: "Set to true only after reviewing the preview"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preview or delete old large research artifacts
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            if (owner !== "jaylayoshi" || repo !== "nhl-betting-research") {
+              core.setFailed("Safety stop: unexpected repository.");
+              return;
+            }
+            if (context.ref !== "refs/heads/main") {
+              core.setFailed("Safety stop: run this workflow from the main branch only.");
+              return;
+            }
+
+            const prefixes = [
+              "nhl-prospective-schedule-",
+              "nhl-player-performance-"
+            ];
+
+            const artifacts = await github.paginate(
+              github.rest.actions.listArtifactsForRepo,
+              { owner, repo, per_page: 100 }
+            );
+
+            const groups = Object.fromEntries(prefixes.map(prefix => [
+              prefix,
+              artifacts.filter(a => a.name.startsWith(prefix))
+                .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+            ]));
+
+            const keep = [];
+            const remove = [];
+            for (const prefix of prefixes) {
+              const group = groups[prefix];
+              if (group.length === 0) {
+                core.info(prefix + ": no matching artifacts");
+                continue;
+              }
+              keep.push(group[0]);
+              remove.push(...group.slice(1));
+              core.info(prefix + ": found " + group.length + "; keeping newest " + group[0].name + " (" + group[0].size_in_bytes + " bytes)");
+            }
+
+            const bytes = remove.reduce((sum, a) => sum + a.size_in_bytes, 0);
+            core.info("TOTAL: " + artifacts.length + " repository artifacts scanned.");
+            core.info("KEEP: " + keep.length + " newest artifacts.");
+            core.info("CANDIDATES: " + remove.length + " older artifacts; " + (bytes / 1024 / 1024).toFixed(1) + " MiB.");
+            for (const a of remove) {
+              core.info("CANDIDATE id=" + a.id + " name=" + a.name + " bytes=" + a.size_in_bytes + " created=" + a.created_at);
+            }
+
+            const confirmDelete = core.getInput("confirm_delete") === "true";
+            if (!confirmDelete) {
+              core.notice("PREVIEW ONLY. No artifacts were deleted. Review the candidate list, then rerun with confirm_delete=true to delete.");
+              return;
+            }
+
+            let deleted = 0;
+            for (const a of remove) {
+              await github.rest.actions.deleteArtifact({
+                owner,
+                repo,
+                artifact_id: a.id
+              });
+              deleted += 1;
+              core.info("DELETED id=" + a.id + " name=" + a.name);
+            }
+
+            core.notice("Cleanup complete: deleted " + deleted + " old artifacts (" + (bytes / 1024 / 1024).toFixed(1) + " MiB). Kept the newest artifact in each category. No other artifact categories were changed.");
