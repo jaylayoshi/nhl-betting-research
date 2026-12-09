@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020507",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "STL",
+      "commonName": {
+        "default": "Blues"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+      "id": 19,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "placeName": {
+        "default": "St. Louis"
+      },
+      "placeNameWithPreposition": {
+        "default": "St. Louis",
+        "fr": "de St. Louis"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-10",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "UTA",
+      "commonName": {
+        "default": "Mammoth"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+      "id": 68,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+      "placeName": {
+        "default": "Utah"
+      },
+      "placeNameWithPreposition": {
+        "default": "Utah",
+        "fr": "de l'Utah"
+      }
+    },
+    "id": 2026020507,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-11T02:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 650,
+        "market": "A",
+        "network": "BN+",
+        "sequenceNumber": 203
+      },
+      {
+        "countryCode": "US",
+        "id": 783,
+        "market": "H",
+        "network": "Mammoth+",
+        "sequenceNumber": 210
+      },
+      {
+        "countryCode": "US",
+        "id": 558,
+        "market": "H",
+        "network": "Utah16",
+        "sequenceNumber": 394
+      },
+      {
+        "countryCode": "US",
+        "id": 649,
+        "market": "A",
+        "network": "STLNHL",
+        "sequenceNumber": 437
+      }
+    ],
+    "venue": {
+      "default": "Delta Center"
+    },
+    "venueLocation": {
+      "default": "Salt Lake City"
+    },
+    "venueUTCOffset": "-07:00"
+  },
+  "payload_sha256": "aa88779bdbd4848d7193b4f26bee99283e981a6c0dc4020ba4bc3125b3b22b42",
+  "retrieved_at": "2026-12-09T07:08:32.085735+00:00",
+  "snapshot_id": 13,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020507/boxscore",
+  "validation_status": "VALID"
+}
