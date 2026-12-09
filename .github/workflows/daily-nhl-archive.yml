@@ -333,7 +333,7 @@ jobs:
             data/processed/market_model_comparison_report.json
             data/processed/prospective_models/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3
 
       - name: Upload daily database artifact
         if: always()
@@ -342,4 +342,4 @@ jobs:
           name: nhl-daily-capture-${{ github.run_id }}
           path: data/database/nhl_research.sqlite3
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3
