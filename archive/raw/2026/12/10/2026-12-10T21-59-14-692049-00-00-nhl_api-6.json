@@ -1,0 +1,77 @@
+{
+  "event_id": "2026020503",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "PIT",
+      "commonName": {
+        "default": "Penguins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+      "id": 5,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "placeName": {
+        "default": "Pittsburgh"
+      },
+      "placeNameWithPreposition": {
+        "default": "Pittsburgh",
+        "fr": "de Pittsburgh"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-10",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "FLA",
+      "commonName": {
+        "default": "Panthers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+      "id": 13,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "placeName": {
+        "default": "Florida",
+        "fr": "Floride"
+      },
+      "placeNameWithPreposition": {
+        "default": "Florida",
+        "fr": "de la Floride"
+      }
+    },
+    "id": 2026020503,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-11T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 309,
+        "market": "N",
+        "network": "ESPN",
+        "sequenceNumber": 10
+      },
+      {
+        "countryCode": "CA",
+        "id": 549,
+        "market": "N",
+        "network": "SN+",
+        "sequenceNumber": 117
+      }
+    ],
+    "venue": {
+      "default": "Amerant Bank Arena"
+    },
+    "venueLocation": {
+      "default": "Sunrise"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "62c4060180caba0b5ff609f0996a1cc84fd23994cd8723035a2d0586c424baec",
+  "retrieved_at": "2026-12-10T21:59:14.692049+00:00",
+  "snapshot_id": 6,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020503/boxscore",
+  "validation_status": "VALID"
+}
