@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020504",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CGY",
+      "commonName": {
+        "default": "Flames"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+      "id": 20,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "placeName": {
+        "default": "Calgary"
+      },
+      "placeNameWithPreposition": {
+        "default": "Calgary",
+        "fr": "de Calgary"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-10",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NYI",
+      "commonName": {
+        "default": "Islanders"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+      "id": 2,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+      "placeName": {
+        "default": "New York"
+      },
+      "placeNameWithPreposition": {
+        "default": "New York",
+        "fr": "de New York"
+      },
+      "score": 0
+    },
+    "id": 2026020504,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-11T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 284,
+        "market": "N",
+        "network": "SN1",
+        "sequenceNumber": 113
+      },
+      {
+        "countryCode": "US",
+        "id": 409,
+        "market": "H",
+        "network": "MSGSN",
+        "sequenceNumber": 424
+      }
+    ],
+    "venue": {
+      "default": "UBS Arena"
+    },
+    "venueLocation": {
+      "default": "Elmont"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "1299f0c06ef47e529a33ec0e3342a1307d477c88014603bf67c61b80bb1394ce",
+  "retrieved_at": "2026-12-10T11:32:44.623108+00:00",
+  "snapshot_id": 22,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020504/play-by-play",
+  "validation_status": "VALID"
+}
