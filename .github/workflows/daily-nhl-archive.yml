@@ -173,6 +173,12 @@ jobs:
         run: |
           python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
 
+      - name: Build research-only former-team first-meeting context
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.former_team_context --trades data/market/player_trade_events.csv --slate data/processed/player_slate_reconciliation.csv --history data/processed/player_games.csv --output data/processed/former_team_context.csv --report data/processed/former_team_context_report.json
+
       - name: Build historical leakage-safe pregame features
         env:
           PYTHONPATH: src
@@ -308,6 +314,8 @@ jobs:
             data/processed/player_slate_eligibility.csv
             data/processed/player_slate_eligibility_report.json
             data/processed/player_games_quality.json
+            data/processed/former_team_context.csv
+            data/processed/former_team_context_report.json
             data/processed/pregame_features.csv
             data/processed/pregame_features_report.json
             data/processed/pregame_features_quality.json
