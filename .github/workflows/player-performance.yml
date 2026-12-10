@@ -33,6 +33,8 @@ jobs:
         run: python -m nhl_research.dataset_quality --input data/processed/player_games.csv --report data/processed/player_games_quality.json
       - name: Build player performance reports
         run: python -m nhl_research.player_performance --input data/processed/player_games.csv --output-dir data/processed/performance --game-type 2
+      - name: Build descriptive point-streak research report
+        run: python -m nhl_research.point_streaks --input data/processed/player_games.csv --output-dir data/processed/point_streaks --game-type 2
       - name: Build leakage-safe pregame features
         run: python -m nhl_research.pregame_features --input data/processed/player_games.csv --output data/processed/pregame_features.csv --metadata data/processed/pregame_features_report.json --game-type 2
       - name: Audit pregame feature dataset
@@ -64,6 +66,8 @@ jobs:
             data/processed/performance/opponent_splits.csv
             data/processed/performance/player_consistency.csv
             data/processed/performance/performance_report.json
+            data/processed/point_streaks/point_streaks.csv
+            data/processed/point_streaks/point_streak_report.json
             data/processed/player_games_quality.json
             data/processed/pregame_features.csv
             data/processed/pregame_features_report.json
@@ -87,4 +91,4 @@ jobs:
             data/processed/market_model_comparisons.csv
             data/processed/market_model_comparison_report.json
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 3
