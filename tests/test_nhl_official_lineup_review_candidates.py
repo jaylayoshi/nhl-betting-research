@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,6 +56,7 @@ class OfficialLineupReviewCandidateTests(unittest.TestCase):
                 })
             report = build_review_candidates(source, root / "review.csv", root / "report.json")
             self.assertEqual(report["source_blocks"], 3)
+            self.assertEqual(json.loads((root / "report.json").read_text(encoding="utf-8")), report)
             self.assertEqual(report["review_candidate_rows"], 2)
             self.assertEqual(report["player_names_extracted"], 0)
             self.assertEqual(report["game_ids_assigned"], 0)
