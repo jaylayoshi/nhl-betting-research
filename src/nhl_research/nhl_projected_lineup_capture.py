@@ -241,7 +241,7 @@ def capture_projected_lineups(
         "unique_game_player_team_keys": len(seen),
         "confirmed_rows": 0, "permanent_ledger_modified": False,
         "status": ("CAPTURED" if output else
-                   "STALE_SOURCE_DATE" if team_lines and not source_date_matches_schedule else
+                   "STALE_SOURCE_DATE" if team_lines and future_games and not source_date_matches_schedule else
                    "NO_MATCHED_PROJECTED_PLAYERS" if team_lines else "NO_PROJECTIONS_PARSED"),
         "betting_status": "NO_BET",
         "limitations": [
