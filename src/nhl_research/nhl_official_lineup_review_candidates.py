@@ -119,7 +119,7 @@ def build_review_candidates(input_csv: str | Path, output_csv: str | Path,
     }
     report_path = Path(report_json)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return report
 
 
