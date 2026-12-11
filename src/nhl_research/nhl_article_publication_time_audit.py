@@ -82,7 +82,7 @@ def audit_publication_times(input_csv, output_csv, report_json):
         ],
     }
     Path(report_json).parent.mkdir(parents=True, exist_ok=True)
-    Path(report_json).write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    Path(report_json).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return report
 
 def main():
