@@ -1,4 +1,5 @@
 import csv
+import json
 from pathlib import Path
 import pytest
 from nhl_research.nhl_official_lineup_article_capture import extract_article_metadata
@@ -40,3 +41,4 @@ def test_publication_age_buckets_never_use_capture_as_publication(tmp_path, publ
     assert report["claim_currentness_established"] is False
     assert report["evidence_ledger_modified"] is False
     assert report["betting_status"]=="NO_BET"
+    assert json.loads((tmp_path/"report.json").read_text(encoding="utf-8")) == report
