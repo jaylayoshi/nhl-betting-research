@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020517",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "WPG",
+      "commonName": {
+        "default": "Jets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+      "id": 52,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+      "placeName": {
+        "default": "Winnipeg"
+      },
+      "placeNameWithPreposition": {
+        "default": "Winnipeg",
+        "fr": "de Winnipeg"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-12",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "MIN",
+      "commonName": {
+        "default": "Wild"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+      "id": 30,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "placeName": {
+        "default": "Minnesota"
+      },
+      "placeNameWithPreposition": {
+        "default": "Minnesota",
+        "fr": "du Minnesota"
+      },
+      "score": 0
+    },
+    "id": 2026020517,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-12T20:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      },
+      {
+        "countryCode": "US",
+        "id": 758,
+        "market": "H",
+        "network": "Wild+",
+        "sequenceNumber": 211
+      },
+      {
+        "countryCode": "US",
+        "id": 648,
+        "market": "H",
+        "network": "MINNHL",
+        "sequenceNumber": 436
+      }
+    ],
+    "venue": {
+      "default": "Grand Casino Arena"
+    },
+    "venueLocation": {
+      "default": "St. Paul"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "f160a0b790723e63f4b852dc40c44067b2af79c6f3656fbb886b21a0cc82c08c",
+  "retrieved_at": "2026-12-11T23:59:33.118919+00:00",
+  "snapshot_id": 22,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020517/play-by-play",
+  "validation_status": "VALID"
+}
