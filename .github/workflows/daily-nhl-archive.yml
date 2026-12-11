@@ -47,6 +47,13 @@ jobs:
         run: |
           python -m nhl_research.lineup_source_capture --schedule data/processed/upcoming_schedule.csv --database data/database/nhl_research.sqlite3 --output data/processed/lineup_source_capture.csv --report data/processed/lineup_source_capture_report.json --window-hours 36 --max-games 20
 
+      - name: Capture NHL.com projected lineups for manual review (staging only)
+        continue-on-error: true
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nhl_research.nhl_projected_lineup_capture --schedule data/processed/upcoming_schedule.csv --output data/processed/nhl_projected_lineup_candidates.csv --report data/processed/nhl_projected_lineup_report.json
+
       - name: Review prospective player-source evidence
         env:
           PYTHONPATH: src
@@ -305,6 +312,8 @@ jobs:
             data/processed/lineup_coverage_report.json
             data/processed/lineup_source_capture.csv
             data/processed/lineup_source_capture_report.json
+            data/processed/nhl_projected_lineup_candidates.csv
+            data/processed/nhl_projected_lineup_report.json
             data/processed/pregame_player_slate_audited.csv
             data/processed/pregame_player_slate_report.json
             data/processed/player_slate_reconciliation.csv
