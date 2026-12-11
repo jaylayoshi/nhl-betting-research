@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020518",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "ANA",
+      "commonName": {
+        "default": "Ducks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+      "id": 24,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+      "placeName": {
+        "default": "Anaheim"
+      },
+      "placeNameWithPreposition": {
+        "default": "Anaheim",
+        "fr": "d'Anaheim"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-12",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "BUF",
+      "commonName": {
+        "default": "Sabres"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+      "id": 7,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+      "placeName": {
+        "default": "Buffalo"
+      },
+      "placeNameWithPreposition": {
+        "default": "Buffalo",
+        "fr": "de Buffalo"
+      },
+      "score": 0
+    },
+    "id": 2026020518,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-13T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 786,
+        "market": "A",
+        "network": "FOXLA+",
+        "sequenceNumber": 206
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "A",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 28,
+        "market": "H",
+        "network": "MSG-B",
+        "sequenceNumber": 405
+      }
+    ],
+    "venue": {
+      "default": "KeyBank Center"
+    },
+    "venueLocation": {
+      "default": "Buffalo"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "6872176a280fd1263c81f2666ecefaea3912f689921915ec925362102b3baa93",
+  "retrieved_at": "2026-12-11T21:57:23.999588+00:00",
+  "snapshot_id": 28,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020518/play-by-play",
+  "validation_status": "VALID"
+}
