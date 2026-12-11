@@ -147,6 +147,14 @@ def capture_projected_lineups(
         if _utc(row["event_start_utc"]) > captured_dt.astimezone(timezone.utc):
             future_games.append(row)
 
+    # Never attach editorial projection text to a different game date, including rematches.
+    source_date = datetime.strptime(published_date, "%B %d, %Y").date() if published_date else None
+    date_matched_games = [
+        game for game in future_games
+        if source_date is not None and game["game_date"] == source_date.isoformat()
+    ]
+    source_date_matches_schedule = bool(date_matched_games)
+
     matchup_re = re.compile(r"^(.+?)\s+\([^)]+\)\s+at\s+(.+?)\s+\([^)]+\)$", re.I)
     lineup_re = re.compile(r"^(.+?)\s+projected lineup$", re.I)
     current_pair: tuple[str, str] | None = None
@@ -175,7 +183,7 @@ def capture_projected_lineups(
     matched_games: dict[tuple[str, str], dict[str, str]] = {}
     unmatched_pairs: list[str] = []
     for pair in {entry[0] for entry in team_lines}:
-        matches = [g for g in future_games if
+        matches = [g for g in date_matched_games if
                    {g["home_team_abbrev"], g["away_team_abbrev"]} == set(pair)]
         if len(matches) == 1:
             matched_games[pair] = matches[0]
@@ -224,6 +232,8 @@ def capture_projected_lineups(
         "source_url": SOURCE_URL, "source_publisher": "NHL.com",
         "article_published_date": published_date, "captured_at_utc": captured,
         "future_schedule_games_considered": len(future_games),
+        "source_date_matches_schedule": source_date_matches_schedule,
+        "date_matched_future_games": len(date_matched_games),
         "team_lineup_text_rows": len(team_lines),
         "matched_games": len(matched_games),
         "unmatched_matchups": sorted(set(unmatched_matchups + unmatched_pairs)),
@@ -231,6 +241,7 @@ def capture_projected_lineups(
         "unique_game_player_team_keys": len(seen),
         "confirmed_rows": 0, "permanent_ledger_modified": False,
         "status": ("CAPTURED" if output else
+                   "STALE_SOURCE_DATE" if team_lines and not source_date_matches_schedule else
                    "NO_MATCHED_PROJECTED_PLAYERS" if team_lines else "NO_PROJECTIONS_PARSED"),
         "betting_status": "NO_BET",
         "limitations": [
@@ -240,6 +251,7 @@ def capture_projected_lineups(
             "Scratched/injured text is not converted into confirmed OUT or scratched evidence.",
             "This output is staging-only and is never appended to the permanent player evidence ledger.",
             "The NHL.com article is editorial content and its format may change; unparsed or unmatched sections remain visible.",
+            "Article publication date must match the scheduled game date; stale or undated projections are never matched to future rematches.",
         ],
     }
     Path(report_json).parent.mkdir(parents=True, exist_ok=True)
