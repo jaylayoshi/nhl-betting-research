@@ -1,0 +1,4170 @@
+{
+  "event_id": null,
+  "payload": {
+    "currentDate": "2026-12-10",
+    "gameWeek": [
+      {
+        "date": "2026-12-07",
+        "dayAbbrev": "MON",
+        "numberOfGames": 4
+      },
+      {
+        "date": "2026-12-08",
+        "dayAbbrev": "TUE",
+        "numberOfGames": 10
+      },
+      {
+        "date": "2026-12-09",
+        "dayAbbrev": "WED",
+        "numberOfGames": 3
+      },
+      {
+        "date": "2026-12-10",
+        "dayAbbrev": "THU",
+        "numberOfGames": 11
+      },
+      {
+        "date": "2026-12-11",
+        "dayAbbrev": "FRI",
+        "numberOfGames": 4
+      },
+      {
+        "date": "2026-12-12",
+        "dayAbbrev": "SAT",
+        "numberOfGames": 13
+      },
+      {
+        "date": "2026-12-13",
+        "dayAbbrev": "SUN",
+        "numberOfGames": 4
+      }
+    ],
+    "games": [
+      {
+        "awayTeam": {
+          "abbrev": "EDM",
+          "id": 22,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+          "name": {
+            "default": "Oilers"
+          },
+          "score": 3,
+          "sog": 29
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/edm-at-buf-condensed-game-6409547092112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/edm-vs-buf/2026/12/10/2026020499",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [],
+            "awayScore": 1,
+            "discreteClip": 6409537072112,
+            "discreteClipFr": 6409536094112,
+            "firstName": {
+              "default": "Connor"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 20,
+            "highlightClip": 6409534939112,
+            "highlightClipFr": 6409536095112,
+            "highlightClipSharingUrl": "https://nhl.com/video/edm-buf-mcdavid-scores-goal-against-colten-ellis-6409534939112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/edm-buf-mcdavid-marque-un-but-contre-colten-ellis-6409536095112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "McDavid"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/EDM/8478402.png",
+            "name": {
+              "default": "C. McDavid"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8478402,
+            "strength": "ev",
+            "teamAbbrev": "EDM",
+            "timeInPeriod": "00:23"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 30,
+                "name": {
+                  "default": "L. Draisaitl"
+                },
+                "playerId": 8477934
+              },
+              {
+                "assistsToDate": 37,
+                "name": {
+                  "default": "E. Bouchard"
+                },
+                "playerId": 8480803
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409542053112,
+            "discreteClipFr": 6409541173112,
+            "firstName": {
+              "default": "Connor"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 21,
+            "highlightClip": 6409541185112,
+            "highlightClipFr": 6409541272112,
+            "highlightClipSharingUrl": "https://nhl.com/video/edm-buf-mcdavid-scores-ppg-against-colten-ellis-6409541185112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/edm-buf-mcdavid-marque-un-but-en-a-n-contre-colten-ellis-6409541272112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "McDavid"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/EDM/8478402.png",
+            "name": {
+              "default": "C. McDavid"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478402,
+            "strength": "pp",
+            "teamAbbrev": "EDM",
+            "timeInPeriod": "18:34"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "R. Nugent-Hopkins"
+                },
+                "playerId": 8476454
+              },
+              {
+                "assistsToDate": 52,
+                "name": {
+                  "default": "C. McDavid"
+                },
+                "playerId": 8478402
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409542481112,
+            "discreteClipFr": 6409543076112,
+            "firstName": {
+              "default": "Leon"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 29,
+            "highlightClip": 6409542486112,
+            "highlightClipFr": 6409541999112,
+            "highlightClipSharingUrl": "https://nhl.com/video/edm-buf-draisaitl-scores-ppg-against-colten-ellis-6409542486112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/edm-buf-draisaitl-marque-un-but-en-a-n-contre-colten-ellis-6409541999112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Draisaitl"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/EDM/8477934.png",
+            "name": {
+              "default": "L. Draisaitl"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8477934,
+            "strength": "pp",
+            "teamAbbrev": "EDM",
+            "timeInPeriod": "07:27"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 15,
+                "name": {
+                  "default": "R. Dahlin"
+                },
+                "playerId": 8480839
+              },
+              {
+                "assistsToDate": 21,
+                "name": {
+                  "default": "Z. Benson"
+                },
+                "playerId": 8484145
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409542402112,
+            "discreteClipFr": 6409544236112,
+            "firstName": {
+              "default": "Tage"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 18,
+            "highlightClip": 6409543961112,
+            "highlightClipFr": 6409543960112,
+            "highlightClipSharingUrl": "https://nhl.com/video/tage-thompson-with-a-goal-vs-edmonton-oilers-6409543961112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/tage-thompson-with-a-but-vs-le-oilers-d-edmonton-6409543960112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Thompson"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/BUF/8479420.png",
+            "name": {
+              "default": "T. Thompson"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8479420,
+            "strength": "ev",
+            "teamAbbrev": "BUF",
+            "timeInPeriod": "07:52"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "BUF",
+          "id": 7,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+          "name": {
+            "default": "Sabres"
+          },
+          "score": 1,
+          "sog": 26
+        },
+        "id": 2026020499,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/edm-at-buf-recap-6409546521112",
+        "threeMinRecapFr": "/fr/video/edm-vs-buf-10-12-2026-resume-6409547797112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 289,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/289-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/289-light.svg"
+            },
+            "market": "N",
+            "network": "SNW",
+            "parentId": 282,
+            "sequenceNumber": 34
+          },
+          {
+            "countryCode": "US",
+            "id": 28,
+            "market": "H",
+            "network": "MSG-B",
+            "sequenceNumber": 405
+          }
+        ],
+        "venue": {
+          "default": "KeyBank Center"
+        },
+        "venueTimezone": "America/New_York",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "ANA",
+          "id": 24,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+          "name": {
+            "default": "Ducks"
+          },
+          "score": 4,
+          "sog": 24
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 134,
+          "timeRemaining": "02:14"
+        },
+        "condensedGame": "/video/ana-at-mtl-condensed-game-6409546538112",
+        "condensedGameFr": "/fr/video/match-condense-ducks-canadiens-10-12-2026-6409546893112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/ana-vs-mtl/2026/12/10/2026020500",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "OT",
+          "otPeriods": 1
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "S. Solberg"
+                },
+                "playerId": 8484859
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409535933112,
+            "discreteClipFr": 6409535929112,
+            "firstName": {
+              "default": "Beckett"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 16,
+            "highlightClip": 6409537308112,
+            "highlightClipFr": 6409538276112,
+            "highlightClipSharingUrl": "https://nhl.com/video/ana-mtl-sennecke-scores-goal-against-jacob-fowler-6409537308112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/ana-mtl-sennecke-marque-un-but-contre-jacob-fowler-6409538276112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Sennecke"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/ANA/8484762.png",
+            "name": {
+              "default": "B. Sennecke"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8484762,
+            "strength": "ev",
+            "teamAbbrev": "ANA",
+            "timeInPeriod": "08:35"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "default": "O. Beck"
+                },
+                "playerId": 8483424
+              },
+              {
+                "assistsToDate": 22,
+                "name": {
+                  "default": "L. Hutson"
+                },
+                "playerId": 8483457
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409537524112,
+            "discreteClipFr": 6409537904112,
+            "firstName": {
+              "default": "Oliver"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 5,
+            "highlightClip": 6409538997112,
+            "highlightClipFr": 6409536547112,
+            "highlightClipSharingUrl": "https://nhl.com/video/ana-mtl-kapanen-scores-goal-against-ville-husso-6409538997112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/ana-mtl-kapanen-marque-un-but-contre-ville-husso-6409536547112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Kapanen"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8482775.png",
+            "name": {
+              "default": "O. Kapanen"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8482775,
+            "strength": "ev",
+            "teamAbbrev": "MTL",
+            "timeInPeriod": "14:30"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 15,
+                "name": {
+                  "default": "N. Suzuki"
+                },
+                "playerId": 8480018
+              },
+              {
+                "assistsToDate": 16,
+                "name": {
+                  "default": "J. Slafkovský"
+                },
+                "playerId": 8483515
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409541517112,
+            "discreteClipFr": 6409541617112,
+            "firstName": {
+              "default": "Dylan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 4,
+            "highlightClip": 6409539982112,
+            "highlightClipFr": 6409541364112,
+            "highlightClipSharingUrl": "https://nhl.com/video/ana-mtl-larkin-scores-ppg-against-ville-husso-6409539982112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/ana-mtl-larkin-marque-un-but-en-a-n-contre-ville-husso-6409541364112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Larkin"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8477946.png",
+            "name": {
+              "default": "D. Larkin"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8477946,
+            "strength": "pp",
+            "teamAbbrev": "MTL",
+            "timeInPeriod": "12:46"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 28,
+                "name": {
+                  "default": "M. Granlund"
+                },
+                "playerId": 8475798
+              },
+              {
+                "assistsToDate": 31,
+                "name": {
+                  "default": "J. LaCombe"
+                },
+                "playerId": 8481605
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409543356112,
+            "discreteClipFr": 6409543739112,
+            "firstName": {
+              "default": "Alex"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 6,
+            "highlightClip": 6409543634112,
+            "highlightClipFr": 6409543746112,
+            "highlightClipSharingUrl": "https://nhl.com/video/ana-mtl-killorn-scores-goal-against-jacob-fowler-6409543634112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/ana-mtl-killorn-marque-un-but-contre-jacob-fowler-6409543746112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Killorn"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/ANA/8473986.png",
+            "name": {
+              "default": "A. Killorn"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8473986,
+            "strength": "ev",
+            "teamAbbrev": "ANA",
+            "timeInPeriod": "02:51"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 23,
+                "name": {
+                  "default": "L. Hutson"
+                },
+                "playerId": 8483457
+              },
+              {
+                "assistsToDate": 16,
+                "name": {
+                  "default": "N. Suzuki"
+                },
+                "playerId": 8480018
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409545943112,
+            "firstName": {
+              "default": "Juraj"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 5,
+            "highlightClip": 6409545923112,
+            "highlightClipFr": 6409545733112,
+            "highlightClipSharingUrl": "https://nhl.com/video/ana-mtl-slafkovsky-scores-ppg-against-ville-husso-6409545923112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/ana-mtl-slafkovsky-marque-un-but-en-a-n-contre-ville-husso-6409545733112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Slafkovský"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/MTL/8483515.png",
+            "name": {
+              "default": "J. Slafkovský"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8483515,
+            "strength": "pp",
+            "teamAbbrev": "MTL",
+            "timeInPeriod": "13:43"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 32,
+                "name": {
+                  "default": "J. LaCombe"
+                },
+                "playerId": 8481605
+              },
+              {
+                "assistsToDate": 19,
+                "name": {
+                  "default": "B. Sennecke"
+                },
+                "playerId": 8484762
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409544875112,
+            "discreteClipFr": 6409543989112,
+            "firstName": {
+              "default": "Cutter"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 26,
+            "highlightClip": 6409544022112,
+            "highlightClipFr": 6409545662112,
+            "highlightClipSharingUrl": "https://nhl.com/video/ana-mtl-gauthier-scores-goal-against-jacob-fowler-6409544022112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/cutter-gauthier-with-a-but-vs-les-canadiens-de-montreal-6409545662112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Gauthier"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/ANA/8483445.png",
+            "name": {
+              "default": "C. Gauthier"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8483445,
+            "strength": "ev",
+            "teamAbbrev": "ANA",
+            "timeInPeriod": "14:07"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 2,
+                "name": {
+                  "default": "R. Poehling"
+                },
+                "playerId": 8480068
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6409547273112,
+            "discreteClipFr": 6409547074112,
+            "firstName": {
+              "default": "Beckett"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 17,
+            "highlightClip": 6409546977112,
+            "highlightClipFr": 6409547477112,
+            "highlightClipSharingUrl": "https://nhl.com/video/ana-mtl-sennecke-scores-goal-against-jacob-fowler-6409546977112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/ana-mtl-sennecke-marque-un-but-contre-jacob-fowler-6409547477112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Sennecke"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/ANA/8484762.png",
+            "name": {
+              "default": "B. Sennecke"
+            },
+            "period": 4,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 4,
+              "periodType": "OT"
+            },
+            "playerId": 8484762,
+            "strength": "ev",
+            "teamAbbrev": "ANA",
+            "timeInPeriod": "02:46"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "MTL",
+          "id": 8,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+          "name": {
+            "default": "Canadiens"
+          },
+          "score": 3,
+          "sog": 23
+        },
+        "id": 2026020500,
+        "neutralSite": false,
+        "period": 4,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 4,
+          "periodType": "OT"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/ana-at-mtl-recap-6409546992112",
+        "threeMinRecapFr": "/fr/video/ana-vs-mtl-10-12-2026-resume-6409547293112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 131,
+            "market": "H",
+            "network": "TSN2",
+            "sequenceNumber": 112
+          },
+          {
+            "countryCode": "CA",
+            "id": 33,
+            "market": "H",
+            "network": "RDS",
+            "sequenceNumber": 145
+          },
+          {
+            "countryCode": "US",
+            "id": 786,
+            "market": "A",
+            "network": "FOXLA+",
+            "sequenceNumber": 206
+          },
+          {
+            "countryCode": "US",
+            "id": 652,
+            "market": "A",
+            "network": "Prime Video",
+            "sequenceNumber": 331
+          }
+        ],
+        "venue": {
+          "default": "Centre Bell"
+        },
+        "venueTimezone": "America/Montreal",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "VGK",
+          "id": 54,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+          "name": {
+            "default": "Golden Knights"
+          },
+          "score": 2,
+          "sog": 17
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/vgk-at-ott-condensed-game-6409546877112",
+        "condensedGameFr": "/fr/video/match-condense-golden-knights-senators-10-12-2026-6409546607112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/vgk-vs-ott/2026/12/10/2026020501",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 15,
+                "name": {
+                  "default": "M. Stone"
+                },
+                "playerId": 8475913
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409538036112,
+            "discreteClipFr": 6409538614112,
+            "firstName": {
+              "default": "Ivan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 7,
+            "highlightClip": 6409537856112,
+            "highlightClipFr": 6409536757112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-ott-barbashev-scores-goal-against-linus-ullmark-6409537856112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-ott-barbashev-marque-un-but-contre-linus-ullmark-6409536757112",
+            "homeScore": 0,
+            "lastName": {
+              "cs": "Barbašev",
+              "default": "Barbashev",
+              "fi": "Barbashov",
+              "sk": "Barbašev"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8477964.png",
+            "name": {
+              "cs": "I. Barbašev",
+              "default": "I. Barbashev",
+              "fi": "I. Barbashov",
+              "sk": "I. Barbašev"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8477964,
+            "strength": "ev",
+            "teamAbbrev": "VGK",
+            "timeInPeriod": "18:20"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 11,
+                "name": {
+                  "default": "S. Pinto"
+                },
+                "playerId": 8481596
+              },
+              {
+                "assistsToDate": 12,
+                "name": {
+                  "default": "D. Batherson"
+                },
+                "playerId": 8480208
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409536958112,
+            "discreteClipFr": 6409539210112,
+            "firstName": {
+              "default": "Fabian"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 3,
+            "highlightClip": 6409538245112,
+            "highlightClipFr": 6409538634112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-ott-zetterlund-scores-goal-against-carter-hart-6409538245112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-ott-zetterlund-marque-un-but-contre-carter-hart-6409538634112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Zetterlund"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8480188.png",
+            "name": {
+              "default": "F. Zetterlund"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8480188,
+            "strength": "ev",
+            "teamAbbrev": "OTT",
+            "timeInPeriod": "18:49"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 3,
+                "name": {
+                  "default": "J. Lauzon"
+                },
+                "playerId": 8478468
+              },
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "B. Howden"
+                },
+                "playerId": 8479353
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409538870112,
+            "discreteClipFr": 6409540599112,
+            "firstName": {
+              "default": "Noah"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 3,
+            "highlightClip": 6409539833112,
+            "highlightClipFr": 6409539148112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-ott-hanifin-scores-goal-against-linus-ullmark-6409539833112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-ott-hanifin-marque-un-but-contre-linus-ullmark-6409539148112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Hanifin"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8478396.png",
+            "name": {
+              "default": "N. Hanifin"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478396,
+            "strength": "ev",
+            "teamAbbrev": "VGK",
+            "timeInPeriod": "01:43"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 12,
+                "name": {
+                  "default": "C. Giroux"
+                },
+                "playerId": 8473512
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409540808112,
+            "discreteClipFr": 6409540345112,
+            "firstName": {
+              "default": "Michael"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 12,
+            "highlightClip": 6409540914112,
+            "highlightClipFr": 6409539842112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-ott-amadio-scores-goal-against-carter-hart-6409540914112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-ott-amadio-marque-un-but-contre-carter-hart-6409539842112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Amadio"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8478020.png",
+            "name": {
+              "default": "M. Amadio"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478020,
+            "strength": "ev",
+            "teamAbbrev": "OTT",
+            "timeInPeriod": "05:02"
+          },
+          {
+            "assists": [],
+            "awayScore": 2,
+            "discreteClip": 6409539845112,
+            "discreteClipFr": 6409540249112,
+            "firstName": {
+              "cs": "André",
+              "default": "Andre",
+              "sk": "André",
+              "sv": "André"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 1,
+            "highlightClip": 6409540454112,
+            "highlightClipFr": 6409540539112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-ott-burakovsky-scores-goal-against-carter-hart-6409540454112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-ott-burakovsky-marque-un-but-contre-carter-hart-6409540539112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Burakovsky"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8477444.png",
+            "name": {
+              "default": "A. Burakovsky"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8477444,
+            "strength": "ev",
+            "teamAbbrev": "OTT",
+            "timeInPeriod": "06:04"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "T. Kleven"
+                },
+                "playerId": 8482095
+              },
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "default": "N. Matinpalo"
+                },
+                "playerId": 8484321
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409542898112,
+            "discreteClipFr": 6409543556112,
+            "firstName": {
+              "default": "Dylan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 11,
+            "highlightClip": 6409543854112,
+            "highlightClipFr": 6409542908112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-ott-cozens-scores-goal-against-carter-hart-6409543854112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-ott-cozens-marque-un-but-contre-carter-hart-6409542908112",
+            "homeScore": 4,
+            "lastName": {
+              "default": "Cozens"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8481528.png",
+            "name": {
+              "default": "D. Cozens"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8481528,
+            "strength": "ev",
+            "teamAbbrev": "OTT",
+            "timeInPeriod": "09:44"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "M. Amadio"
+                },
+                "playerId": 8478020
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409544788112,
+            "discreteClipFr": 6409544216112,
+            "firstName": {
+              "default": "Shane"
+            },
+            "goalModifier": "empty-net",
+            "goalsToDate": 14,
+            "highlightClip": 6409544106112,
+            "highlightClipFr": 6409544497112,
+            "highlightClipSharingUrl": "https://nhl.com/video/vgk-ott-pinto-scores-empty-net-goal-6409544106112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/vgk-ott-pinto-ott-marque-un-but-dans-un-filet-desert-6409544497112",
+            "homeScore": 5,
+            "lastName": {
+              "default": "Pinto"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/OTT/8481596.png",
+            "name": {
+              "default": "S. Pinto"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8481596,
+            "strength": "ev",
+            "teamAbbrev": "OTT",
+            "timeInPeriod": "17:33"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "OTT",
+          "id": 9,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+          "name": {
+            "default": "Senators",
+            "fr": "Sénateurs"
+          },
+          "score": 5,
+          "sog": 17
+        },
+        "id": 2026020501,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/vgk-at-ott-recap-6409544925112",
+        "threeMinRecapFr": "/fr/video/vgk-vs-ott-10-12-2026-resume-6409546762112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 294,
+            "market": "H",
+            "network": "TSN5",
+            "sequenceNumber": 135
+          },
+          {
+            "countryCode": "CA",
+            "id": 230,
+            "market": "H",
+            "network": "RDS2",
+            "sequenceNumber": 146
+          },
+          {
+            "countryCode": "US",
+            "id": 521,
+            "market": "A",
+            "network": "SCRIPPS",
+            "sequenceNumber": 657
+          }
+        ],
+        "venue": {
+          "default": "Canadian Tire Centre"
+        },
+        "venueTimezone": "US/Eastern",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "BOS",
+          "id": 6,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+          "name": {
+            "default": "Bruins"
+          },
+          "score": 5,
+          "sog": 30
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/bos-at-tbl-condensed-game-6409548192112",
+        "condensedGameFr": "/fr/video/match-condense-bruins-lightning-10-12-2026-6409548577112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/bos-vs-tbl/2026/12/10/2026020502",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 3,
+                "name": {
+                  "default": "C. Clifton"
+                },
+                "playerId": 8477365
+              },
+              {
+                "assistsToDate": 15,
+                "name": {
+                  "default": "J. Peterka"
+                },
+                "playerId": 8482175
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409536318112,
+            "discreteClipFr": 6409536430112,
+            "firstName": {
+              "default": "Fraser"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 11,
+            "highlightClip": 6409537583112,
+            "highlightClipFr": 6409536328112,
+            "highlightClipSharingUrl": "https://nhl.com/video/bos-tbl-minten-scores-goal-against-andrei-vasilevskiy-6409537583112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/bos-tbl-minten-marque-un-but-contre-andrei-vasilevskiy-6409536328112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Minten"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/BOS/8483489.png",
+            "name": {
+              "default": "F. Minten"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8483489,
+            "strength": "ev",
+            "teamAbbrev": "BOS",
+            "timeInPeriod": "04:44"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 5,
+                "name": {
+                  "default": "F. Brunet"
+                },
+                "playerId": 8483017
+              },
+              {
+                "assistsToDate": 9,
+                "name": {
+                  "default": "F. Minten"
+                },
+                "playerId": 8483489
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409536555112,
+            "discreteClipFr": 6409537651112,
+            "firstName": {
+              "default": "Matthew"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 6,
+            "highlightClip": 6409537918112,
+            "highlightClipFr": 6409538613112,
+            "highlightClipSharingUrl": "https://nhl.com/video/bos-tbl-poitras-scores-goal-against-andrei-vasilevskiy-6409537918112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/bos-tbl-poitras-marque-un-but-contre-andrei-vasilevskiy-6409538613112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Poitras"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/BOS/8483505.png",
+            "name": {
+              "default": "M. Poitras"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8483505,
+            "strength": "ev",
+            "teamAbbrev": "BOS",
+            "timeInPeriod": "13:31"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "cs": "I. Michejev",
+                  "default": "I. Mikheyev",
+                  "fi": "I. Mihejev",
+                  "sk": "I. Michejev"
+                },
+                "playerId": 8481624
+              },
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "default": "Z. Girgensons"
+                },
+                "playerId": 8476878
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409539021112,
+            "discreteClipFr": 6409538070112,
+            "firstName": {
+              "default": "Yanni"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 2,
+            "highlightClip": 6409540296112,
+            "highlightClipFr": 6409539315112,
+            "highlightClipSharingUrl": "https://nhl.com/video/bos-tbl-gourde-scores-goal-against-michael-dipietro-6409540296112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/bos-tbl-gourde-marque-un-but-contre-michael-dipietro-6409539315112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Gourde"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476826.png",
+            "name": {
+              "default": "Y. Gourde"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8476826,
+            "strength": "ev",
+            "teamAbbrev": "TBL",
+            "timeInPeriod": "16:28"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 19,
+                "name": {
+                  "default": "M. Geekie"
+                },
+                "playerId": 8479987
+              },
+              {
+                "assistsToDate": 15,
+                "name": {
+                  "default": "C. McAvoy"
+                },
+                "playerId": 8479325
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409542421112,
+            "discreteClipFr": 6409540673112,
+            "firstName": {
+              "default": "JJ"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 9,
+            "highlightClip": 6409541937112,
+            "highlightClipFr": 6409540869112,
+            "highlightClipSharingUrl": "https://nhl.com/video/bos-tbl-peterka-scores-ppg-against-andrei-vasilevskiy-6409541937112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/bos-tbl-peterka-marque-un-but-en-a-n-contre-andrei-vasilevskiy-6409540869112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Peterka"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/BOS/8482175.png",
+            "name": {
+              "default": "J. Peterka"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8482175,
+            "strength": "pp",
+            "teamAbbrev": "BOS",
+            "timeInPeriod": "09:43"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 15,
+                "name": {
+                  "default": "P. Zacha"
+                },
+                "playerId": 8478401
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6409545602112,
+            "discreteClipFr": 6409544423112,
+            "firstName": {
+              "default": "Marat"
+            },
+            "goalModifier": "awarded-empty-net",
+            "goalsToDate": 4,
+            "highlightClip": 6409545342112,
+            "highlightClipFr": 6409546761112,
+            "highlightClipSharingUrl": "https://nhl.com/video/bos-tbl-khusnutdinov-scores-ppg-against-andrei-vasilevskiy-6409545342112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/bos-tbl-khusnutdinov-marque-un-but-en-a-n-contre-andrei-vasilevskiy-6409546761112",
+            "homeScore": 1,
+            "lastName": {
+              "cs": "Chusnutdinov",
+              "default": "Khusnutdinov",
+              "fi": "Husnutdinov",
+              "sk": "Chusnutdinov"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/BOS/8482177.png",
+            "name": {
+              "cs": "M. Chusnutdinov",
+              "default": "M. Khusnutdinov",
+              "fi": "M. Husnutdinov",
+              "sk": "M. Chusnutdinov"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8482177,
+            "strength": "ev",
+            "teamAbbrev": "BOS",
+            "timeInPeriod": "13:12"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 6,
+                "name": {
+                  "default": "F. Brunet"
+                },
+                "playerId": 8483017
+              }
+            ],
+            "awayScore": 5,
+            "discreteClip": 6409547069112,
+            "discreteClipFr": 6409547679112,
+            "firstName": {
+              "default": "Morgan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 10,
+            "highlightClip": 6409545724112,
+            "highlightClipFr": 6409546409112,
+            "highlightClipSharingUrl": "https://nhl.com/video/bos-tbl-geekie-scores-goal-against-andrei-vasilevskiy-6409545724112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/bos-tbl-geekie-marque-un-but-contre-andrei-vasilevskiy-6409546409112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Geekie"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/BOS/8479987.png",
+            "name": {
+              "default": "M. Geekie"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8479987,
+            "strength": "ev",
+            "teamAbbrev": "BOS",
+            "timeInPeriod": "14:35"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "TBL",
+          "id": 14,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+          "name": {
+            "default": "Lightning"
+          },
+          "score": 1,
+          "sog": 35
+        },
+        "id": 2026020502,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/bos-at-tbl-recap-6409546453112",
+        "threeMinRecapFr": "/fr/video/bos-vs-tbl-10-12-2026-resume-6409547897112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 281,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/281-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/281-light.svg"
+            },
+            "market": "N",
+            "network": "TVAS",
+            "sequenceNumber": 120
+          },
+          {
+            "countryCode": "US",
+            "id": 581,
+            "market": "H",
+            "network": "The Spot",
+            "sequenceNumber": 223
+          },
+          {
+            "countryCode": "US",
+            "id": 31,
+            "market": "A",
+            "network": "NESN",
+            "sequenceNumber": 418
+          }
+        ],
+        "venue": {
+          "default": "Benchmark International Arena"
+        },
+        "venueTimezone": "US/Eastern",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "PIT",
+          "id": 5,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+          "name": {
+            "default": "Penguins"
+          },
+          "score": 0,
+          "sog": 25
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/pit-at-fla-condensed-game-6409548085112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/pit-vs-fla/2026/12/10/2026020503",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 5,
+                "name": {
+                  "default": "A. Barkov"
+                },
+                "playerId": 8477493
+              },
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "default": "D. Kulikov"
+                },
+                "playerId": 8475179
+              }
+            ],
+            "awayScore": 0,
+            "discreteClip": 6409545805112,
+            "discreteClipFr": 6409545588112,
+            "firstName": {
+              "default": "Carter"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 13,
+            "highlightClip": 6409546386112,
+            "highlightClipFr": 6409546385112,
+            "highlightClipSharingUrl": "https://nhl.com/video/pit-fla-verhaeghe-scores-goal-against-arturs-silovs-6409546386112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/pit-fla-verhaeghe-marque-un-but-contre-arturs-silovs-6409546385112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Verhaeghe"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/FLA/8477409.png",
+            "name": {
+              "default": "C. Verhaeghe"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8477409,
+            "strength": "ev",
+            "teamAbbrev": "FLA",
+            "timeInPeriod": "15:15"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 14,
+                "name": {
+                  "default": "C. Verhaeghe"
+                },
+                "playerId": 8477409
+              },
+              {
+                "assistsToDate": 27,
+                "name": {
+                  "default": "S. Jones"
+                },
+                "playerId": 8477495
+              }
+            ],
+            "awayScore": 0,
+            "discreteClip": 6409545040112,
+            "discreteClipFr": 6409546495112,
+            "firstName": {
+              "default": "Aleksander"
+            },
+            "goalModifier": "empty-net",
+            "goalsToDate": 3,
+            "highlightClip": 6409546598112,
+            "highlightClipFr": 6409547677112,
+            "highlightClipSharingUrl": "https://nhl.com/video/pit-fla-barkov-scores-empty-net-goal-6409546598112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/pit-fla-barkov-fla-marque-un-but-dans-un-filet-desert-6409547677112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Barkov"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/FLA/8477493.png",
+            "name": {
+              "default": "A. Barkov"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8477493,
+            "strength": "ev",
+            "teamAbbrev": "FLA",
+            "timeInPeriod": "17:36"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "FLA",
+          "id": 13,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+          "name": {
+            "default": "Panthers"
+          },
+          "score": 2,
+          "sog": 28
+        },
+        "id": 2026020503,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/pit-at-fla-recap-6409546241112",
+        "threeMinRecapFr": "/fr/video/pit-vs-fla-10-12-2026-resume-6409546985112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "US",
+            "id": 309,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/309-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/309-light.svg"
+            },
+            "market": "N",
+            "network": "ESPN",
+            "sequenceNumber": 10
+          },
+          {
+            "countryCode": "CA",
+            "id": 549,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/549-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/549-light.svg"
+            },
+            "market": "N",
+            "network": "SN+",
+            "sequenceNumber": 117
+          }
+        ],
+        "venue": {
+          "default": "Amerant Bank Arena"
+        },
+        "venueTimezone": "US/Eastern",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "CGY",
+          "id": 20,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+          "name": {
+            "default": "Flames"
+          },
+          "score": 3,
+          "sog": 24
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/cgy-at-nyi-condensed-game-6409547817112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/cgy-vs-nyi/2026/12/10/2026020504",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 6,
+                "name": {
+                  "default": "Y. Kuznetsov"
+                },
+                "playerId": 8482165
+              },
+              {
+                "assistsToDate": 11,
+                "name": {
+                  "default": "Z. Parekh"
+                },
+                "playerId": 8484768
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409538897112,
+            "discreteClipFr": 6409537525112,
+            "firstName": {
+              "default": "Morgan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 6,
+            "highlightClip": 6409537034112,
+            "highlightClipFr": 6409538028112,
+            "highlightClipSharingUrl": "https://nhl.com/video/cgy-nyi-frost-scores-goal-against-ilya-sorokin-6409537034112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/cgy-nyi-frost-marque-un-but-contre-ilya-sorokin-6409538028112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Frost"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CGY/8480028.png",
+            "name": {
+              "default": "M. Frost"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8480028,
+            "strength": "ev",
+            "teamAbbrev": "CGY",
+            "timeInPeriod": "16:56"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 5,
+                "name": {
+                  "default": "J. Middleton"
+                },
+                "playerId": 8478136
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409539378112,
+            "discreteClipFr": 6409539774112,
+            "firstName": {
+              "default": "Martin"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 6,
+            "highlightClip": 6409541731112,
+            "highlightClipFr": 6409540065112,
+            "highlightClipSharingUrl": "https://nhl.com/video/cgy-nyi-pospisil-scores-shg-against-ilya-sorokin-6409541731112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/cgy-nyi-pospisil-marque-un-but-en-i-n-contre-ilya-sorokin-6409540065112",
+            "homeScore": 0,
+            "lastName": {
+              "cs": "Pospíšil",
+              "default": "Pospisil",
+              "sk": "Pospíšil"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CGY/8481028.png",
+            "name": {
+              "cs": "M. Pospíšil",
+              "default": "M. Pospisil",
+              "sk": "M. Pospíšil"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8481028,
+            "strength": "sh",
+            "teamAbbrev": "CGY",
+            "timeInPeriod": "10:02"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 9,
+                "name": {
+                  "default": "E. Heineman"
+                },
+                "playerId": 8482476
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409544470112,
+            "discreteClipFr": 6409544182112,
+            "firstName": {
+              "default": "Bo"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 10,
+            "highlightClip": 6409544086112,
+            "highlightClipFr": 6409544970112,
+            "highlightClipSharingUrl": "https://nhl.com/video/cgy-nyi-horvat-scores-shg-against-dustin-wolf-6409544086112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/cgy-nyi-horvat-marque-un-but-en-i-n-contre-dustin-wolf-6409544970112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Horvat"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/NYI/8477500.png",
+            "name": {
+              "default": "B. Horvat"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8477500,
+            "strength": "sh",
+            "teamAbbrev": "NYI",
+            "timeInPeriod": "10:35"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 13,
+                "name": {
+                  "default": "M. Coronato"
+                },
+                "playerId": 8482679
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409545017112,
+            "discreteClipFr": 6409545301112,
+            "firstName": {
+              "default": "Joel"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 11,
+            "highlightClip": 6409546093112,
+            "highlightClipFr": 6409546665112,
+            "highlightClipSharingUrl": "https://nhl.com/video/cgy-nyi-farabee-scores-goal-against-ilya-sorokin-6409546093112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/cgy-nyi-farabee-marque-un-but-contre-ilya-sorokin-6409546665112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Farabee"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CGY/8480797.png",
+            "name": {
+              "default": "J. Farabee"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8480797,
+            "strength": "ev",
+            "teamAbbrev": "CGY",
+            "timeInPeriod": "16:01"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 16,
+                "name": {
+                  "default": "B. Horvat"
+                },
+                "playerId": 8477500
+              },
+              {
+                "assistsToDate": 6,
+                "name": {
+                  "default": "M. Barzal"
+                },
+                "playerId": 8478445
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409546593112,
+            "discreteClipFr": 6409545623112,
+            "firstName": {
+              "default": "Victor"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 9,
+            "highlightClip": 6409547475112,
+            "highlightClipFr": 6409547476112,
+            "highlightClipSharingUrl": "https://nhl.com/video/cgy-nyi-eklund-scores-goal-against-dustin-wolf-6409547475112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/cgy-nyi-eklund-marque-un-but-contre-dustin-wolf-6409547476112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Eklund"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/NYI/8485388.png",
+            "name": {
+              "default": "V. Eklund"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8485388,
+            "strength": "ev",
+            "teamAbbrev": "NYI",
+            "timeInPeriod": "19:01"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "NYI",
+          "id": 2,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+          "name": {
+            "default": "Islanders"
+          },
+          "score": 2,
+          "sog": 41
+        },
+        "id": 2026020504,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/cgy-at-nyi-recap-6409546527112",
+        "threeMinRecapFr": "/fr/video/cgy-vs-nyi-10-12-2026-resume-6409548178112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 284,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/284-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/284-light.svg"
+            },
+            "market": "N",
+            "network": "SN1",
+            "sequenceNumber": 113
+          },
+          {
+            "countryCode": "US",
+            "id": 409,
+            "market": "H",
+            "network": "MSGSN",
+            "sequenceNumber": 424
+          }
+        ],
+        "venue": {
+          "default": "UBS Arena"
+        },
+        "venueTimezone": "America/New_York",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "MIN",
+          "id": 30,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+          "name": {
+            "default": "Wild"
+          },
+          "score": 4,
+          "sog": 36
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/min-at-cbj-condensed-game-6409547388112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/min-vs-cbj/2026/12/10/2026020505",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 11,
+                "name": {
+                  "cs": "V. Ničuškin",
+                  "default": "V. Nichushkin",
+                  "fi": "V. Nitshushkin",
+                  "sk": "V. Ničuškin"
+                },
+                "playerId": 8477501
+              },
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "D. Severson"
+                },
+                "playerId": 8476923
+              }
+            ],
+            "awayScore": 0,
+            "discreteClip": 6409538087112,
+            "discreteClipFr": 6409537987112,
+            "firstName": {
+              "default": "Charlie"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 8,
+            "highlightClip": 6409535846112,
+            "highlightClipFr": 6409536048112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-coyle-scores-goal-against-filip-gustavsson-6409535846112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-coyle-marque-un-but-contre-filip-gustavsson-6409536048112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Coyle"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8475745.png",
+            "name": {
+              "default": "C. Coyle"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8475745,
+            "strength": "ev",
+            "teamAbbrev": "CBJ",
+            "timeInPeriod": "08:30"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 2,
+                "name": {
+                  "default": "C. Garland"
+                },
+                "playerId": 8478856
+              },
+              {
+                "assistsToDate": 20,
+                "name": {
+                  "default": "Z. Werenski"
+                },
+                "playerId": 8478460
+              }
+            ],
+            "awayScore": 0,
+            "discreteClip": 6409537897112,
+            "discreteClipFr": 6409538009112,
+            "firstName": {
+              "default": "Adam"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 8,
+            "highlightClip": 6409536730112,
+            "highlightClipFr": 6409537155112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-fantilli-scores-goal-against-filip-gustavsson-6409536730112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-fantilli-marque-un-but-contre-filip-gustavsson-6409537155112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Fantilli"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8484166.png",
+            "name": {
+              "default": "A. Fantilli"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8484166,
+            "strength": "ev",
+            "teamAbbrev": "CBJ",
+            "timeInPeriod": "12:08"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 9,
+                "name": {
+                  "default": "J. Spurgeon"
+                },
+                "playerId": 8474716
+              },
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "R. Hartman"
+                },
+                "playerId": 8477451
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409538792112,
+            "discreteClipFr": 6409538893112,
+            "firstName": {
+              "default": "Blake"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 13,
+            "highlightClip": 6409537725112,
+            "highlightClipFr": 6409538596112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-coleman-scores-goal-against-jet-greaves-6409537725112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-coleman-marque-un-but-contre-jet-greaves-6409538596112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Coleman"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/MIN/8476399.png",
+            "name": {
+              "default": "B. Coleman"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8476399,
+            "strength": "ev",
+            "teamAbbrev": "MIN",
+            "timeInPeriod": "13:50"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 12,
+                "name": {
+                  "default": "C. Coyle"
+                },
+                "playerId": 8475745
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409537567112,
+            "discreteClipFr": 6409538327112,
+            "firstName": {
+              "default": "Zach"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 8,
+            "highlightClip": 6409539702112,
+            "highlightClipFr": 6409539802112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-werenski-scores-ppg-against-filip-gustavsson-6409539702112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-werenski-marque-un-but-en-a-n-contre-filip-gustavsson-6409539802112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Werenski"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8478460.png",
+            "name": {
+              "default": "Z. Werenski"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8478460,
+            "strength": "pp",
+            "teamAbbrev": "CBJ",
+            "timeInPeriod": "18:14"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 2,
+                "name": {
+                  "default": "I. Provorov"
+                },
+                "playerId": 8478500
+              },
+              {
+                "assistsToDate": 8,
+                "name": {
+                  "default": "S. Monahan"
+                },
+                "playerId": 8477497
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409539713112,
+            "discreteClipFr": 6409539903112,
+            "firstName": {
+              "default": "Adam"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 9,
+            "highlightClip": 6409538258112,
+            "highlightClipFr": 6409539715112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-fantilli-scores-ppg-against-filip-gustavsson-6409538258112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-fantilli-marque-un-but-en-a-n-contre-filip-gustavsson-6409539715112",
+            "homeScore": 4,
+            "lastName": {
+              "default": "Fantilli"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8484166.png",
+            "name": {
+              "default": "A. Fantilli"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8484166,
+            "strength": "pp",
+            "teamAbbrev": "CBJ",
+            "timeInPeriod": "19:40"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 2,
+                "name": {
+                  "default": "M. Foligno"
+                },
+                "playerId": 8475220
+              },
+              {
+                "assistsToDate": 11,
+                "name": {
+                  "default": "B. Brink"
+                },
+                "playerId": 8481553
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409540717112,
+            "discreteClipFr": 6409541015112,
+            "firstName": {
+              "default": "Michael"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 6,
+            "highlightClip": 6409540379112,
+            "highlightClipFr": 6409539943112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-mccarron-scores-goal-against-jet-greaves-6409540379112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-mccarron-marque-un-but-contre-jet-greaves-6409539943112",
+            "homeScore": 4,
+            "lastName": {
+              "default": "McCarron"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/MIN/8477446.png",
+            "name": {
+              "default": "M. McCarron"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8477446,
+            "strength": "ev",
+            "teamAbbrev": "MIN",
+            "timeInPeriod": "02:09"
+          },
+          {
+            "assists": [],
+            "awayScore": 2,
+            "discreteClip": 6409540546112,
+            "discreteClipFr": 6409540053112,
+            "firstName": {
+              "default": "Charlie"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 9,
+            "highlightClip": 6409541412112,
+            "highlightClipFr": 6409539853112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-coyle-scores-goal-against-jesper-wallstedt-6409541412112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-coyle-marque-un-but-contre-jesper-wallstedt-6409539853112",
+            "homeScore": 5,
+            "lastName": {
+              "default": "Coyle"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8475745.png",
+            "name": {
+              "default": "C. Coyle"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8475745,
+            "strength": "ev",
+            "teamAbbrev": "CBJ",
+            "timeInPeriod": "04:34"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 22,
+                "name": {
+                  "default": "M. Boldy"
+                },
+                "playerId": 8481557
+              },
+              {
+                "assistsToDate": 17,
+                "name": {
+                  "default": "J. Eriksson Ek"
+                },
+                "playerId": 8478493
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409541347112,
+            "discreteClipFr": 6409540268112,
+            "firstName": {
+              "default": "Kirill"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 21,
+            "highlightClip": 6409540948112,
+            "highlightClipFr": 6409541039112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-kaprizov-scores-goal-against-jet-greaves-6409540948112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-kaprizov-marque-un-but-contre-jet-greaves-6409541039112",
+            "homeScore": 5,
+            "lastName": {
+              "default": "Kaprizov"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/MIN/8478864.png",
+            "name": {
+              "default": "K. Kaprizov"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478864,
+            "strength": "ev",
+            "teamAbbrev": "MIN",
+            "timeInPeriod": "07:38"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 3,
+                "name": {
+                  "default": "M. Foligno"
+                },
+                "playerId": 8475220
+              },
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "J. Spurgeon"
+                },
+                "playerId": 8474716
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6409541162112,
+            "discreteClipFr": 6409542134112,
+            "firstName": {
+              "default": "Bobby"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 7,
+            "highlightClip": 6409540874112,
+            "highlightClipFr": 6409542338112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-brink-scores-goal-against-jet-greaves-6409540874112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-brink-marque-un-but-contre-jet-greaves-6409542338112",
+            "homeScore": 5,
+            "lastName": {
+              "default": "Brink"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/MIN/8481553.png",
+            "name": {
+              "default": "B. Brink"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8481553,
+            "strength": "ev",
+            "teamAbbrev": "MIN",
+            "timeInPeriod": "13:36"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 3,
+                "name": {
+                  "default": "J. Williams"
+                },
+                "playerId": 8485469
+              },
+              {
+                "assistsToDate": 1,
+                "name": {
+                  "cs": "M. Pyyhtiä",
+                  "default": "M. Pyyhtia",
+                  "fi": "M. Pyyhtiä",
+                  "sk": "M. Pyyhtiä",
+                  "sv": "M. Pyyhtiä"
+                },
+                "playerId": 8482451
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6409544901112,
+            "discreteClipFr": 6409544602112,
+            "firstName": {
+              "default": "Isac"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 1,
+            "highlightClip": 6409545872112,
+            "highlightClipFr": 6409544601112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-lundestrom-scores-goal-against-jesper-wallstedt-6409545872112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-lundestrom-marque-un-but-contre-jesper-wallstedt-6409544601112",
+            "homeScore": 6,
+            "lastName": {
+              "default": "Lundeström"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8480806.png",
+            "name": {
+              "cs": "I. Lundeström",
+              "default": "I. Lundestrom",
+              "fi": "I. Lundeström",
+              "sk": "I. Lundeström",
+              "sv": "I. Lundeström"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8480806,
+            "strength": "ev",
+            "teamAbbrev": "CBJ",
+            "timeInPeriod": "14:10"
+          },
+          {
+            "assists": [],
+            "awayScore": 4,
+            "discreteClip": 6409545595112,
+            "discreteClipFr": 6409544730112,
+            "firstName": {
+              "default": "Conor"
+            },
+            "goalModifier": "empty-net",
+            "goalsToDate": 1,
+            "highlightClip": 6409545599112,
+            "highlightClipFr": 6409545898112,
+            "highlightClipSharingUrl": "https://nhl.com/video/min-cbj-garland-scores-empty-net-goal-6409545599112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/min-cbj-garland-cbj-marque-un-but-dans-un-filet-desert-6409545898112",
+            "homeScore": 7,
+            "lastName": {
+              "default": "Garland"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CBJ/8478856.png",
+            "name": {
+              "default": "C. Garland"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8478856,
+            "strength": "ev",
+            "teamAbbrev": "CBJ",
+            "timeInPeriod": "17:33"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "CBJ",
+          "id": 29,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+          "name": {
+            "default": "Blue Jackets"
+          },
+          "score": 7,
+          "sog": 22
+        },
+        "id": 2026020505,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/min-at-cbj-recap-6409546420112",
+        "threeMinRecapFr": "/fr/video/min-vs-cbj-10-12-2026-resume-6409546250112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "US",
+            "id": 758,
+            "market": "A",
+            "network": "Wild+",
+            "sequenceNumber": 211
+          },
+          {
+            "countryCode": "US",
+            "id": 755,
+            "market": "H",
+            "network": "CBJHN",
+            "sequenceNumber": 229
+          },
+          {
+            "countryCode": "US",
+            "id": 647,
+            "market": "H",
+            "network": "CBJNHL",
+            "sequenceNumber": 435
+          },
+          {
+            "countryCode": "US",
+            "id": 648,
+            "market": "A",
+            "network": "MINNHL",
+            "sequenceNumber": 436
+          }
+        ],
+        "venue": {
+          "default": "Nationwide Arena"
+        },
+        "venueTimezone": "US/Eastern",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "CHI",
+          "id": 16,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+          "name": {
+            "default": "Blackhawks"
+          },
+          "score": 2,
+          "sog": 28
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/chi-at-wpg-condensed-game-6409545533112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/chi-vs-wpg/2026/12/10/2026020506",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 1,
+                "name": {
+                  "default": "D. Boucher"
+                },
+                "playerId": 8485554
+              },
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "W. Kaiser"
+                },
+                "playerId": 8482176
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409536842112,
+            "discreteClipFr": 6409535749112,
+            "firstName": {
+              "default": "Ryan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 3,
+            "highlightClip": 6409537511112,
+            "highlightClipFr": 6409535946112,
+            "highlightClipSharingUrl": "https://nhl.com/video/chi-wpg-greene-scores-goal-against-nicolas-daws-6409537511112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/chi-wpg-greene-marque-un-but-contre-nicolas-daws-6409535946112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Greene"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CHI/8483450.png",
+            "name": {
+              "default": "R. Greene"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8483450,
+            "strength": "ev",
+            "teamAbbrev": "CHI",
+            "timeInPeriod": "10:25"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 8,
+                "name": {
+                  "default": "V. Björck"
+                },
+                "playerId": 8486025
+              },
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "default": "E. Salomonsson"
+                },
+                "playerId": 8483510
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409539558112,
+            "discreteClipFr": 6409540455112,
+            "firstName": {
+              "default": "Kyle"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 24,
+            "highlightClip": 6409541123112,
+            "highlightClipFr": 6409540625112,
+            "highlightClipSharingUrl": "https://nhl.com/video/chi-wpg-connor-scores-goal-against-drew-commesso-6409541123112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/chi-wpg-connor-marque-un-but-contre-drew-commesso-6409540625112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Connor"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8478398.png",
+            "name": {
+              "default": "K. Connor"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478398,
+            "strength": "ev",
+            "teamAbbrev": "WPG",
+            "timeInPeriod": "08:10"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 16,
+                "name": {
+                  "default": "C. Perfetti"
+                },
+                "playerId": 8482149
+              },
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "J. Morrissey"
+                },
+                "playerId": 8477504
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409541918112,
+            "discreteClipFr": 6409539789112,
+            "firstName": {
+              "default": "Morgan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 9,
+            "highlightClip": 6409540272112,
+            "highlightClipFr": 6409541142112,
+            "highlightClipSharingUrl": "https://nhl.com/video/chi-wpg-barron-scores-goal-against-drew-commesso-6409540272112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/chi-wpg-barron-marque-un-but-contre-drew-commesso-6409541142112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Barron"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8480289.png",
+            "name": {
+              "default": "M. Barron"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8480289,
+            "strength": "ev",
+            "teamAbbrev": "WPG",
+            "timeInPeriod": "12:01"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 8,
+                "name": {
+                  "default": "A. Vlasic"
+                },
+                "playerId": 8481568
+              },
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "R. Kantserov"
+                },
+                "playerId": 8484390
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409541942112,
+            "discreteClipFr": 6409541270112,
+            "firstName": {
+              "default": "Anton"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 7,
+            "highlightClip": 6409542739112,
+            "highlightClipFr": 6409543026112,
+            "highlightClipSharingUrl": "https://nhl.com/video/chi-wpg-frondell-scores-goal-against-nicolas-daws-6409542739112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/chi-wpg-frondell-marque-un-but-contre-nicolas-daws-6409543026112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Frondell"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/CHI/8485391.png",
+            "name": {
+              "default": "A. Frondell"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8485391,
+            "strength": "ev",
+            "teamAbbrev": "CHI",
+            "timeInPeriod": "19:58"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 18,
+                "name": {
+                  "default": "K. Connor"
+                },
+                "playerId": 8478398
+              },
+              {
+                "assistsToDate": 13,
+                "name": {
+                  "cs": "N.Pionk",
+                  "de": "N.Pionk",
+                  "default": "N. Pionk",
+                  "fi": "N.Pionk",
+                  "sk": "N.Pionk",
+                  "sv": "N.Pionk"
+                },
+                "playerId": 8480145
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409543169112,
+            "discreteClipFr": 6409543069112,
+            "firstName": {
+              "default": "Mark"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 12,
+            "highlightClip": 6409543273112,
+            "highlightClipFr": 6409544036112,
+            "highlightClipSharingUrl": "https://nhl.com/video/chi-wpg-scheifele-scores-goal-against-drew-commesso-6409543273112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/chi-wpg-scheifele-marque-un-but-contre-drew-commesso-6409544036112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Scheifele"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8476460.png",
+            "name": {
+              "default": "M. Scheifele"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8476460,
+            "strength": "ev",
+            "teamAbbrev": "WPG",
+            "timeInPeriod": "10:25"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 11,
+                "name": {
+                  "default": "J. Morrissey"
+                },
+                "playerId": 8477504
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409544355112,
+            "discreteClipFr": 6409544354112,
+            "firstName": {
+              "default": "Kyle"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 25,
+            "highlightClip": 6409543803112,
+            "highlightClipFr": 6409543695112,
+            "highlightClipSharingUrl": "https://nhl.com/video/chi-wpg-connor-scores-goal-against-drew-commesso-6409543803112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/chi-wpg-connor-marque-un-but-contre-drew-commesso-6409543695112",
+            "homeScore": 4,
+            "lastName": {
+              "default": "Connor"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8478398.png",
+            "name": {
+              "default": "K. Connor"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8478398,
+            "strength": "ev",
+            "teamAbbrev": "WPG",
+            "timeInPeriod": "16:03"
+          },
+          {
+            "assists": [],
+            "awayScore": 2,
+            "discreteClip": 6409544796112,
+            "discreteClipFr": 6409545973112,
+            "firstName": {
+              "default": "Adam"
+            },
+            "goalModifier": "empty-net",
+            "goalsToDate": 7,
+            "highlightClip": 6409544120112,
+            "highlightClipFr": 6409544294112,
+            "highlightClipSharingUrl": "https://nhl.com/video/chi-wpg-lowry-scores-empty-net-goal-6409544120112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/chi-wpg-lowry-wpg-marque-un-but-dans-un-filet-desert-6409544294112",
+            "homeScore": 5,
+            "lastName": {
+              "default": "Lowry"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WPG/8476392.png",
+            "name": {
+              "default": "A. Lowry"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8476392,
+            "strength": "sh",
+            "teamAbbrev": "WPG",
+            "timeInPeriod": "19:40"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "WPG",
+          "id": 52,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+          "name": {
+            "default": "Jets"
+          },
+          "score": 5,
+          "sog": 33
+        },
+        "id": 2026020506,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T00:00:00Z",
+        "threeMinRecap": "/video/chi-at-wpg-recap-6409545542112",
+        "threeMinRecapFr": "/fr/video/chi-vs-wpg-10-12-2026-resume-6409545903112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 292,
+            "market": "H",
+            "network": "TSN3",
+            "sequenceNumber": 134
+          },
+          {
+            "countryCode": "US",
+            "id": 551,
+            "market": "A",
+            "network": "CHSN",
+            "sequenceNumber": 267
+          }
+        ],
+        "venue": {
+          "default": "Canada Life Centre"
+        },
+        "venueTimezone": "America/Winnipeg",
+        "venueUTCOffset": "-05:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "STL",
+          "id": 19,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+          "name": {
+            "default": "Blues"
+          },
+          "score": 1,
+          "sog": 26
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/stl-at-uta-condensed-game-6409552512112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/stl-vs-uta/2026/12/10/2026020507",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 9,
+                "name": {
+                  "cs": "P. Bučněvič",
+                  "default": "P. Buchnevich",
+                  "fi": "P. Butshnevitsh",
+                  "sk": "P. Bučněvič"
+                },
+                "playerId": 8477402
+              },
+              {
+                "assistsToDate": 8,
+                "name": {
+                  "default": "J. Berggren"
+                },
+                "playerId": 8481013
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409543518112,
+            "discreteClipFr": 6409543003112,
+            "firstName": {
+              "default": "Justin"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 6,
+            "highlightClip": 6409544756112,
+            "highlightClipFr": 6409544459112,
+            "highlightClipSharingUrl": "https://nhl.com/video/stl-uta-barron-scores-ppg-against-karel-vejmelka-6409544756112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/stl-uta-barron-marque-un-but-en-a-n-contre-karel-vejmelka-6409544459112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Barron"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/STL/8482111.png",
+            "name": {
+              "default": "J. Barron"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8482111,
+            "strength": "pp",
+            "teamAbbrev": "STL",
+            "timeInPeriod": "05:53"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 17,
+                "name": {
+                  "default": "L. Cooley"
+                },
+                "playerId": 8483431
+              },
+              {
+                "assistsToDate": 12,
+                "name": {
+                  "default": "A. Lee"
+                },
+                "playerId": 8475314
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409545485112,
+            "discreteClipFr": 6409545965112,
+            "firstName": {
+              "default": "Dylan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 8,
+            "highlightClip": 6409544397112,
+            "highlightClipFr": 6409544215112,
+            "highlightClipSharingUrl": "https://nhl.com/video/stl-uta-guenther-scores-goal-against-joel-hofer-6409544397112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/stl-uta-guenther-marque-un-but-contre-joel-hofer-6409544215112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Guenther"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8482699.png",
+            "name": {
+              "default": "D. Guenther"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8482699,
+            "strength": "ev",
+            "teamAbbrev": "UTA",
+            "timeInPeriod": "10:18"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 18,
+                "name": {
+                  "default": "L. Cooley"
+                },
+                "playerId": 8483431
+              },
+              {
+                "assistsToDate": 26,
+                "name": {
+                  "default": "C. Keller"
+                },
+                "playerId": 8479343
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409545036112,
+            "discreteClipFr": 6409545990112,
+            "firstName": {
+              "default": "Nick"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 10,
+            "highlightClip": 6409546488112,
+            "highlightClipFr": 6409545827112,
+            "highlightClipSharingUrl": "https://nhl.com/video/stl-uta-schmaltz-scores-ppg-against-joel-hofer-6409546488112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/stl-uta-schmaltz-marque-un-but-en-a-n-contre-joel-hofer-6409545827112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Schmaltz"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8477951.png",
+            "name": {
+              "default": "N. Schmaltz"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8477951,
+            "strength": "pp",
+            "teamAbbrev": "UTA",
+            "timeInPeriod": "12:14"
+          },
+          {
+            "assists": [],
+            "awayScore": 1,
+            "discreteClip": 6409553674112,
+            "discreteClipFr": 6409553673112,
+            "firstName": {
+              "default": "Logan"
+            },
+            "goalModifier": "empty-net",
+            "goalsToDate": 17,
+            "highlightClip": 6409553367112,
+            "highlightClipFr": 6409554638112,
+            "highlightClipSharingUrl": "https://nhl.com/video/stl-uta-cooley-scores-empty-net-goal-6409553367112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/stl-uta-cooley-uta-marque-un-but-dans-un-filet-desert-6409554638112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Cooley"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8483431.png",
+            "name": {
+              "default": "L. Cooley"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8483431,
+            "strength": "ev",
+            "teamAbbrev": "UTA",
+            "timeInPeriod": "19:59"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "UTA",
+          "id": 68,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+          "name": {
+            "default": "Mammoth"
+          },
+          "score": 3,
+          "sog": 24
+        },
+        "id": 2026020507,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T02:00:00Z",
+        "threeMinRecap": "/video/stl-at-uta-recap-6409552200112",
+        "threeMinRecapFr": "/fr/video/stl-vs-uta-10-12-2026-resume-6409554156112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "US",
+            "id": 650,
+            "market": "A",
+            "network": "BN+",
+            "sequenceNumber": 203
+          },
+          {
+            "countryCode": "US",
+            "id": 783,
+            "market": "H",
+            "network": "Mammoth+",
+            "sequenceNumber": 210
+          },
+          {
+            "countryCode": "US",
+            "id": 558,
+            "market": "H",
+            "network": "Utah16",
+            "sequenceNumber": 394
+          },
+          {
+            "countryCode": "US",
+            "id": 649,
+            "market": "A",
+            "network": "STLNHL",
+            "sequenceNumber": 437
+          }
+        ],
+        "venue": {
+          "default": "Delta Center"
+        },
+        "venueTimezone": "America/Denver",
+        "venueUTCOffset": "-07:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "NSH",
+          "id": 18,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+          "name": {
+            "default": "Predators"
+          },
+          "score": 5,
+          "sog": 26
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/nsh-at-van-condensed-game-6409553643112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/nsh-vs-van/2026/12/10/2026020508",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 16,
+                "name": {
+                  "default": "S. Stamkos"
+                },
+                "playerId": 8474564
+              },
+              {
+                "assistsToDate": 10,
+                "name": {
+                  "default": "M. Bourque"
+                },
+                "playerId": 8482145
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409541989112,
+            "discreteClipFr": 6409542178112,
+            "firstName": {
+              "default": "Ryan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 10,
+            "highlightClip": 6409541996112,
+            "highlightClipFr": 6409542093112,
+            "highlightClipSharingUrl": "https://nhl.com/video/nsh-van-o-reilly-scores-goal-against-leevi-merilainen-6409541996112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/nsh-van-o-reilly-marque-un-but-contre-leevi-merilainen-6409542093112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "O'Reilly"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/NSH/8475158.png",
+            "name": {
+              "default": "R. O'Reilly"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8475158,
+            "strength": "ev",
+            "teamAbbrev": "NSH",
+            "timeInPeriod": "01:09"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 11,
+                "name": {
+                  "default": "A. Wilsby"
+                },
+                "playerId": 8482482
+              },
+              {
+                "assistsToDate": 3,
+                "name": {
+                  "default": "R. Schaefer"
+                },
+                "playerId": 8483513
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409542997112,
+            "discreteClipFr": 6409543789112,
+            "firstName": {
+              "default": "Jonathan"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 9,
+            "highlightClip": 6409544852112,
+            "highlightClipFr": 6409544347112,
+            "highlightClipSharingUrl": "https://nhl.com/video/nsh-van-marchessault-scores-goal-against-leevi-merilainen-6409544852112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/nsh-van-marchessault-marque-un-but-contre-leevi-merilainen-6409544347112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Marchessault"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/NSH/8476539.png",
+            "name": {
+              "default": "J. Marchessault"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8476539,
+            "strength": "ev",
+            "teamAbbrev": "NSH",
+            "timeInPeriod": "06:09"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 11,
+                "name": {
+                  "default": "M. Bourque"
+                },
+                "playerId": 8482145
+              },
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "A. Kerfoot"
+                },
+                "playerId": 8477021
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409545852112,
+            "discreteClipFr": 6409543819112,
+            "firstName": {
+              "default": "Roman"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 7,
+            "highlightClip": 6409545670112,
+            "highlightClipFr": 6409544280112,
+            "highlightClipSharingUrl": "https://nhl.com/video/nsh-van-josi-scores-goal-against-leevi-merilainen-6409545670112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/nsh-van-josi-marque-un-but-contre-leevi-merilainen-6409544280112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Josi"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/NSH/8474600.png",
+            "name": {
+              "default": "R. Josi"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8474600,
+            "strength": "ev",
+            "teamAbbrev": "NSH",
+            "timeInPeriod": "11:36"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 12,
+                "name": {
+                  "default": "M. Bourque"
+                },
+                "playerId": 8482145
+              },
+              {
+                "assistsToDate": 17,
+                "name": {
+                  "default": "S. Stamkos"
+                },
+                "playerId": 8474564
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6409546216112,
+            "discreteClipFr": 6409546412112,
+            "firstName": {
+              "default": "Ryan"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 11,
+            "highlightClip": 6409546308112,
+            "highlightClipFr": 6409546972112,
+            "highlightClipSharingUrl": "https://nhl.com/video/nsh-van-o-reilly-scores-goal-against-leevi-merilainen-6409546308112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/nsh-van-o-reilly-marque-un-but-contre-leevi-merilainen-6409546972112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "O'Reilly"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/NSH/8475158.png",
+            "name": {
+              "default": "R. O'Reilly"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8475158,
+            "strength": "ev",
+            "teamAbbrev": "NSH",
+            "timeInPeriod": "19:03"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 18,
+                "name": {
+                  "default": "S. Stamkos"
+                },
+                "playerId": 8474564
+              },
+              {
+                "assistsToDate": 22,
+                "name": {
+                  "default": "R. O'Reilly"
+                },
+                "playerId": 8475158
+              }
+            ],
+            "awayScore": 5,
+            "discreteClip": 6409550039112,
+            "discreteClipFr": 6409549734112,
+            "firstName": {
+              "default": "Roman"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 8,
+            "highlightClip": 6409549535112,
+            "highlightClipFr": 6409551110112,
+            "highlightClipSharingUrl": "https://nhl.com/video/nsh-van-josi-scores-ppg-against-kevin-lankinen-6409549535112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/nsh-van-josi-marque-un-but-en-a-n-contre-kevin-lankinen-6409551110112",
+            "homeScore": 0,
+            "lastName": {
+              "default": "Josi"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/NSH/8474600.png",
+            "name": {
+              "default": "R. Josi"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8474600,
+            "strength": "pp",
+            "teamAbbrev": "NSH",
+            "timeInPeriod": "14:28"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 2,
+                "name": {
+                  "default": "T. Mueller"
+                },
+                "playerId": 8484406
+              },
+              {
+                "assistsToDate": 21,
+                "name": {
+                  "default": "F. Hronek"
+                },
+                "playerId": 8479425
+              }
+            ],
+            "awayScore": 5,
+            "discreteClip": 6409550393112,
+            "discreteClipFr": 6409550690112,
+            "firstName": {
+              "default": "Drew"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 4,
+            "highlightClip": 6409551565112,
+            "highlightClipFr": 6409552136112,
+            "highlightClipSharingUrl": "https://nhl.com/video/nsh-van-o-connor-scores-goal-against-juuse-saros-6409551565112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/nsh-van-o-connor-marque-un-but-contre-juuse-saros-6409552136112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "O'Connor"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/VAN/8482055.png",
+            "name": {
+              "default": "D. O'Connor"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8482055,
+            "strength": "ev",
+            "teamAbbrev": "VAN",
+            "timeInPeriod": "14:50"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "VAN",
+          "id": 23,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+          "name": {
+            "default": "Canucks"
+          },
+          "score": 1,
+          "sog": 28
+        },
+        "id": 2026020508,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T02:00:00Z",
+        "threeMinRecap": "/video/nsh-at-van-recap-6409552389112",
+        "threeMinRecapFr": "/fr/video/nsh-vs-van-10-12-2026-resume-6409552390112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "CA",
+            "id": 290,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/290-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/290-light.svg"
+            },
+            "market": "N",
+            "network": "SNP",
+            "parentId": 282,
+            "sequenceNumber": 33
+          },
+          {
+            "countryCode": "US",
+            "id": 521,
+            "market": "A",
+            "network": "SCRIPPS",
+            "sequenceNumber": 657
+          }
+        ],
+        "venue": {
+          "default": "Rogers Arena"
+        },
+        "venueTimezone": "America/Vancouver",
+        "venueUTCOffset": "-07:00"
+      },
+      {
+        "awayTeam": {
+          "abbrev": "WSH",
+          "id": 15,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+          "name": {
+            "default": "Capitals"
+          },
+          "score": 6,
+          "sog": 37
+        },
+        "clock": {
+          "inIntermission": false,
+          "running": false,
+          "secondsRemaining": 0,
+          "timeRemaining": "00:00"
+        },
+        "condensedGame": "/video/wsh-at-sea-condensed-game-6409560326112",
+        "condensedGameFr": "/fr/video/match-condense-capitals-kraken-10-12-2026-6409554576112",
+        "easternUTCOffset": "-05:00",
+        "gameCenterLink": "/gamecenter/wsh-vs-sea/2026/12/10/2026020509",
+        "gameDate": "2026-12-10",
+        "gameOutcome": {
+          "lastPeriodType": "REG"
+        },
+        "gameScheduleState": "OK",
+        "gameState": "OFF",
+        "gameType": 2,
+        "goals": [
+          {
+            "assists": [
+              {
+                "assistsToDate": 9,
+                "name": {
+                  "default": "B. Meyers"
+                },
+                "playerId": 8483570
+              },
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "default": "J. Mahura"
+                },
+                "playerId": 8479372
+              }
+            ],
+            "awayScore": 0,
+            "discreteClip": 6409546546112,
+            "discreteClipFr": 6409546540112,
+            "firstName": {
+              "default": "Jacob"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 2,
+            "highlightClip": 6409546996112,
+            "highlightClipFr": 6409546139112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-meyers-scores-goal-against-logan-thompson-6409546996112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-meyers-marque-un-but-contre-logan-thompson-6409546139112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Melanson"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/SEA/8482874.png",
+            "name": {
+              "default": "J. Melanson"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8482874,
+            "strength": "ev",
+            "teamAbbrev": "SEA",
+            "timeInPeriod": "02:17"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 5,
+                "name": {
+                  "default": "B. Jenner"
+                },
+                "playerId": 8476432
+              },
+              {
+                "assistsToDate": 6,
+                "name": {
+                  "default": "J. Sourdif"
+                },
+                "playerId": 8482088
+              }
+            ],
+            "awayScore": 1,
+            "discreteClip": 6409548441112,
+            "discreteClipFr": 6409549448112,
+            "firstName": {
+              "default": "Cole"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 12,
+            "highlightClip": 6409550709112,
+            "highlightClipFr": 6409550226112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-hutson-scores-goal-against-joey-daccord-6409550709112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-hutson-marque-un-but-contre-joey-daccord-6409550226112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Hutson"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8484873.png",
+            "name": {
+              "default": "C. Hutson"
+            },
+            "period": 1,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "playerId": 8484873,
+            "strength": "ev",
+            "teamAbbrev": "WSH",
+            "timeInPeriod": "15:20"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 17,
+                "name": {
+                  "default": "D. Strome"
+                },
+                "playerId": 8478440
+              },
+              {
+                "assistsToDate": 8,
+                "name": {
+                  "cs": "A. Ovečkin",
+                  "default": "A. Ovechkin",
+                  "fi": "A. Ovetshkin",
+                  "sk": "A. Ovečkin"
+                },
+                "playerId": 8471214
+              }
+            ],
+            "awayScore": 2,
+            "discreteClip": 6409551809112,
+            "discreteClipFr": 6409549682112,
+            "firstName": {
+              "default": "Cole"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 13,
+            "highlightClip": 6409549685112,
+            "highlightClipFr": 6409551619112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-hutson-scores-goal-against-joey-daccord-6409549685112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-hutson-marque-un-but-contre-joey-daccord-6409551619112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Hutson"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8484873.png",
+            "name": {
+              "default": "C. Hutson"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8484873,
+            "strength": "ev",
+            "teamAbbrev": "WSH",
+            "timeInPeriod": "07:15"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 8,
+                "name": {
+                  "default": "T. Wilson"
+                },
+                "playerId": 8476880
+              },
+              {
+                "assistsToDate": 16,
+                "name": {
+                  "default": "R. Leonard"
+                },
+                "playerId": 8484186
+              }
+            ],
+            "awayScore": 3,
+            "discreteClip": 6409552013112,
+            "discreteClipFr": 6409551250112,
+            "firstName": {
+              "default": "Matt"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 3,
+            "highlightClip": 6409551537112,
+            "highlightClipFr": 6409551627112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-roy-scores-goal-against-joey-daccord-6409551537112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-roy-marque-un-but-contre-joey-daccord-6409551627112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Roy"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8478911.png",
+            "name": {
+              "default": "M. Roy"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478911,
+            "strength": "ev",
+            "teamAbbrev": "WSH",
+            "timeInPeriod": "08:25"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 6,
+                "name": {
+                  "default": "A. Beauvillier"
+                },
+                "playerId": 8478463
+              },
+              {
+                "assistsToDate": 13,
+                "name": {
+                  "default": "A. Protas"
+                },
+                "playerId": 8481656
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6409550174112,
+            "discreteClipFr": 6409551356112,
+            "firstName": {
+              "default": "Boone"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 14,
+            "highlightClip": 6409551448112,
+            "highlightClipFr": 6409549575112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-jenner-scores-goal-against-joey-daccord-6409551448112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-jenner-marque-un-but-contre-joey-daccord-6409549575112",
+            "homeScore": 1,
+            "lastName": {
+              "default": "Jenner"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8476432.png",
+            "name": {
+              "default": "B. Jenner"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8476432,
+            "strength": "ev",
+            "teamAbbrev": "WSH",
+            "timeInPeriod": "14:48"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 3,
+                "name": {
+                  "default": "J. Melanson"
+                },
+                "playerId": 8482874
+              },
+              {
+                "assistsToDate": 4,
+                "name": {
+                  "default": "A. Larsson"
+                },
+                "playerId": 8476457
+              }
+            ],
+            "awayScore": 4,
+            "discreteClip": 6409549982112,
+            "discreteClipFr": 6409551738112,
+            "firstName": {
+              "default": "Vince"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 7,
+            "highlightClip": 6409550187112,
+            "highlightClipFr": 6409552518112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-dunn-scores-goal-against-logan-thompson-6409550187112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-dunn-marque-un-but-contre-logan-thompson-6409552518112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Dunn"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/SEA/8478407.png",
+            "name": {
+              "default": "V. Dunn"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8478407,
+            "strength": "ev",
+            "teamAbbrev": "SEA",
+            "timeInPeriod": "15:59"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 1,
+                "name": {
+                  "default": "E. Frank"
+                },
+                "playerId": 8483573
+              },
+              {
+                "assistsToDate": 7,
+                "name": {
+                  "default": "M. Fehérváry"
+                },
+                "playerId": 8480796
+              }
+            ],
+            "awayScore": 5,
+            "discreteClip": 6409552920112,
+            "discreteClipFr": 6409552240112,
+            "firstName": {
+              "default": "Boone"
+            },
+            "goalInGame": 2,
+            "goalModifier": "none",
+            "goalsToDate": 15,
+            "highlightClip": 6409551748112,
+            "highlightClipFr": 6409551670112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-jenner-scores-goal-against-joey-daccord-6409551748112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-jenner-marque-un-but-contre-joey-daccord-6409551670112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Jenner"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8476432.png",
+            "name": {
+              "default": "B. Jenner"
+            },
+            "period": 2,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 2,
+              "periodType": "REG"
+            },
+            "playerId": 8476432,
+            "strength": "ev",
+            "teamAbbrev": "WSH",
+            "timeInPeriod": "17:16"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 8,
+                "name": {
+                  "default": "M. Fehérváry"
+                },
+                "playerId": 8480796
+              },
+              {
+                "assistsToDate": 5,
+                "name": {
+                  "default": "V. Desharnais"
+                },
+                "playerId": 8479576
+              }
+            ],
+            "awayScore": 6,
+            "discreteClip": 6409553075112,
+            "discreteClipFr": 6409552300112,
+            "firstName": {
+              "default": "Ethen"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 2,
+            "highlightClip": 6409553961112,
+            "highlightClipFr": 6409554451112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-frank-scores-goal-against-niklas-kokko-6409553961112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-frank-marque-un-but-contre-niklas-kokko-6409554451112",
+            "homeScore": 2,
+            "lastName": {
+              "default": "Frank"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8483573.png",
+            "name": {
+              "default": "E. Frank"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8483573,
+            "strength": "ev",
+            "teamAbbrev": "WSH",
+            "timeInPeriod": "03:42"
+          },
+          {
+            "assists": [
+              {
+                "assistsToDate": 13,
+                "name": {
+                  "default": "K. Kakko"
+                },
+                "playerId": 8481554
+              }
+            ],
+            "awayScore": 6,
+            "discreteClip": 6409553516112,
+            "discreteClipFr": 6409553517112,
+            "firstName": {
+              "default": "Jagger"
+            },
+            "goalModifier": "none",
+            "goalsToDate": 1,
+            "highlightClip": 6409554290112,
+            "highlightClipFr": 6409554562112,
+            "highlightClipSharingUrl": "https://nhl.com/video/wsh-sea-firkus-scores-ppg-against-logan-thompson-6409554290112",
+            "highlightClipSharingUrlFr": "https://nhl.com/fr/video/wsh-sea-firkus-marque-un-but-en-a-n-contre-logan-thompson-6409554562112",
+            "homeScore": 3,
+            "lastName": {
+              "default": "Firkus"
+            },
+            "mugshot": "https://assets.nhle.com/mugs/nhl/20262027/SEA/8483442.png",
+            "name": {
+              "default": "J. Firkus"
+            },
+            "period": 3,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 3,
+              "periodType": "REG"
+            },
+            "playerId": 8483442,
+            "strength": "pp",
+            "teamAbbrev": "SEA",
+            "timeInPeriod": "17:23"
+          }
+        ],
+        "homeTeam": {
+          "abbrev": "SEA",
+          "id": 55,
+          "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+          "name": {
+            "default": "Kraken"
+          },
+          "score": 3,
+          "sog": 12
+        },
+        "id": 2026020509,
+        "neutralSite": false,
+        "period": 3,
+        "periodDescriptor": {
+          "maxRegulationPeriods": 3,
+          "number": 3,
+          "periodType": "REG"
+        },
+        "season": 20262027,
+        "startTimeUTC": "2026-12-11T02:30:00Z",
+        "threeMinRecap": "/video/wsh-at-sea-recap-6409558759112",
+        "threeMinRecapFr": "/fr/video/wsh-vs-sea-10-12-2026-resume-6409553901112",
+        "tvBroadcasts": [
+          {
+            "countryCode": "US",
+            "id": 309,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/309-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/309-light.svg"
+            },
+            "market": "N",
+            "network": "ESPN",
+            "sequenceNumber": 10
+          },
+          {
+            "countryCode": "CA",
+            "id": 549,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/549-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/549-light.svg"
+            },
+            "market": "N",
+            "network": "SN+",
+            "sequenceNumber": 117
+          },
+          {
+            "countryCode": "CA",
+            "id": 281,
+            "logoUrls": {
+              "dark": "https://assets.nhle.com/logos/broadcast/281-dark.svg",
+              "light": "https://assets.nhle.com/logos/broadcast/281-light.svg"
+            },
+            "market": "N",
+            "network": "TVAS",
+            "sequenceNumber": 120
+          }
+        ],
+        "venue": {
+          "default": "Climate Pledge Arena"
+        },
+        "venueTimezone": "US/Pacific",
+        "venueUTCOffset": "-08:00"
+      }
+    ],
+    "nextDate": "2026-12-11",
+    "oddsPartners": [
+      {
+        "accentColor": "#3AAA35",
+        "bgColor": "#14805E",
+        "country": "SE",
+        "imageUrl": "https://assets.nhle.com/betting_partner/unibet.svg",
+        "name": "Unibet",
+        "partnerId": 2,
+        "siteUrl": "https://www.unibet.se/betting/sports/filter/ice_hockey/nhl/all/matches",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#2497F2",
+        "country": "CZ",
+        "imageUrl": "https://assets.nhle.com/betting_partner/tipsport.svg",
+        "name": "Tipsport",
+        "partnerId": 3,
+        "siteUrl": "https://www.tipsport.cz/PartnerRedirectAction.do?pid=16961&sid=20360&bid=34954&tid=11268",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#0025F5",
+        "country": "FI",
+        "imageUrl": "https://assets.nhle.com/betting_partner/veikkaus.svg",
+        "name": "Veikkaus",
+        "partnerId": 6,
+        "siteUrl": "https://www.veikkaus.fi/fi/vedonlyonti/pitkaveto?t=3-2-1_NHL",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#0078ff",
+        "country": "CA",
+        "imageUrl": "https://assets.nhle.com/betting_partner/fanduel.svg",
+        "name": "FanDuel",
+        "partnerId": 7,
+        "siteUrl": "https://fanduel.com",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#E6E6E6",
+        "bgColor": "#000000",
+        "country": "DE",
+        "imageUrl": "https://assets.nhle.com/betting_partner/sportsradar.svg",
+        "name": "Sportradar",
+        "partnerId": 8,
+        "siteUrl": "https://sportradar.com",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#FFFFFF",
+        "bgColor": "#000000",
+        "country": "US",
+        "imageUrl": "https://assets.nhle.com/betting_partner/draftkings.svg",
+        "name": "DraftKings",
+        "partnerId": 9,
+        "siteUrl": "https://dksb.sng.link/As9kz/3i4d?_dl=https%3A%2F%2Fsportsbook.draftkings.com%2Fgateway%3Fs%3D333653091&pcid=427326&psn=1320&pcn=NHL&pscn=OddsWidget&pcrn=NoOffer&pscid=SP&wpcid=427326&wpsrc=1320&wpcn=NHL&wpscn=OddsWidget&wpcrn=NoOffer&wpscid=SP&_forward_params=1",
+        "textColor": "#FFFFFF"
+      },
+      {
+        "accentColor": "#ffffff",
+        "bgColor": "#f30d31",
+        "country": "SK",
+        "imageUrl": "https://assets.nhle.com/betting_partner/doxxbet.svg",
+        "name": "Doxxbet",
+        "partnerId": 10,
+        "siteUrl": "https://www.doxxbet.sk/sk/sportove-tipovanie-online/kurzy/ladovy-hokej/usa/nhl/?msID=21&mbID=27",
+        "textColor": "#202020"
+      }
+    ],
+    "prevDate": "2026-12-09"
+  },
+  "payload_sha256": "c5fc467dc5fda7068629ef5db64ca1a4de3c5dd622a5c34887d5f7791d2a6315",
+  "retrieved_at": "2026-12-11T14:01:11.269741+00:00",
+  "snapshot_id": 17,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/score/now",
+  "validation_status": "VALID"
+}
