@@ -4,7 +4,7 @@ import json
 from nhl_research.nhl_projected_lineup_capture import capture_projected_lineups
 
 
-def _schedule(path, *, start="2026-11-21T20:00:00Z", state="FUT", away="EDM"):
+def _schedule(path, *, start="2026-11-21T20:00:00Z", state="FUT", away="EDM", game_date="2026-11-21"):
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=[
             "event_start_utc", "game_date", "game_id", "game_state",
@@ -12,7 +12,7 @@ def _schedule(path, *, start="2026-11-21T20:00:00Z", state="FUT", away="EDM"):
         ])
         writer.writeheader()
         writer.writerow({
-            "event_start_utc": start, "game_date": "2026-11-21",
+            "event_start_utc": start, "game_date": game_date,
             "game_id": "2026020001", "game_state": state, "schedule_state": "OK",
             "home_team_abbrev": "CAR", "away_team_abbrev": away,
         })
@@ -100,3 +100,21 @@ def test_unmatched_team_pair_is_reported_without_name_only_game_match(tmp_path):
     assert rows == []
     assert report["matched_games"] == 0
     assert report["unmatched_matchups"] == ["CAR/EDM"]
+
+
+def test_stale_article_date_cannot_match_a_future_rematch(tmp_path):
+    schedule = tmp_path / "schedule.csv"
+    output = tmp_path / "candidates.csv"
+    _schedule(schedule, start="2026-11-22T20:00:00Z", game_date="2026-11-22")
+    report = capture_projected_lineups(
+        schedule, output, tmp_path / "report.json", html_text=HTML,
+        captured_at_utc="2026-11-21T19:00:00Z",
+    )
+    with output.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows == []
+    assert report["status"] == "STALE_SOURCE_DATE"
+    assert report["source_date_matches_schedule"] is False
+    assert report["date_matched_future_games"] == 0
+    assert report["matched_games"] == 0
+    assert report["betting_status"] == "NO_BET"
