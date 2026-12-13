@@ -1,0 +1,79 @@
+{
+  "event_id": "2026020532",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "FLA",
+      "commonName": {
+        "default": "Panthers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+      "id": 13,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "placeName": {
+        "default": "Florida",
+        "fr": "Floride"
+      },
+      "placeNameWithPreposition": {
+        "default": "Florida",
+        "fr": "de la Floride"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-14",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "PHI",
+      "commonName": {
+        "default": "Flyers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+      "id": 4,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+      "placeName": {
+        "default": "Philadelphia",
+        "fr": "Philadelphie"
+      },
+      "placeNameWithPreposition": {
+        "default": "Philadelphia",
+        "fr": "de Philadelphie"
+      }
+    },
+    "id": 2026020532,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-15T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 322,
+        "market": "H",
+        "network": "NBCSP",
+        "sequenceNumber": 402
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "A",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Xfinity Mobile Arena"
+    },
+    "venueLocation": {
+      "default": "Philadelphia",
+      "fr": "Philadelphie"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "a7df7de8814030069e2099c2b201f7b99b2bca9da7a0d0e537973772d6afb822",
+  "retrieved_at": "2026-12-13T12:31:40.794417+00:00",
+  "snapshot_id": 7,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020532/boxscore",
+  "validation_status": "VALID"
+}
