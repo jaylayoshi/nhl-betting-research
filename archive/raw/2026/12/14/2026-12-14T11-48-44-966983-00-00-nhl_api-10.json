@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020540",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "TBL",
+      "commonName": {
+        "default": "Lightning"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+      "id": 14,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+      "placeName": {
+        "default": "Tampa Bay"
+      },
+      "placeNameWithPreposition": {
+        "default": "Tampa Bay",
+        "fr": "de Tampa Bay"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-15",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "PIT",
+      "commonName": {
+        "default": "Penguins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+      "id": 5,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "placeName": {
+        "default": "Pittsburgh"
+      },
+      "placeNameWithPreposition": {
+        "default": "Pittsburgh",
+        "fr": "de Pittsburgh"
+      }
+    },
+    "id": 2026020540,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-16T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 581,
+        "market": "A",
+        "network": "The Spot",
+        "sequenceNumber": 223
+      },
+      {
+        "countryCode": "US",
+        "id": 528,
+        "market": "H",
+        "network": "SN-PIT",
+        "sequenceNumber": 397
+      }
+    ],
+    "venue": {
+      "default": "PPG Paints Arena"
+    },
+    "venueLocation": {
+      "default": "Pittsburgh"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "b6f9c8cd54e105b84f5bf36f33860709c9549f26e6cc721abe1161854d8b585c",
+  "retrieved_at": "2026-12-14T11:48:44.966983+00:00",
+  "snapshot_id": 10,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020540/boxscore",
+  "validation_status": "VALID"
+}
