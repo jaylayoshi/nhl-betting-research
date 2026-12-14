@@ -1,0 +1,91 @@
+{
+  "event_id": "2026020536",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "FLA",
+      "commonName": {
+        "default": "Panthers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+      "id": 13,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "placeName": {
+        "default": "Florida",
+        "fr": "Floride"
+      },
+      "placeNameWithPreposition": {
+        "default": "Florida",
+        "fr": "de la Floride"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-15",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "BOS",
+      "commonName": {
+        "default": "Bruins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+      "id": 6,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+      "placeName": {
+        "default": "Boston"
+      },
+      "placeNameWithPreposition": {
+        "default": "Boston",
+        "fr": "de Boston"
+      }
+    },
+    "id": 2026020536,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-16T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 385,
+        "market": "N",
+        "network": "TNT",
+        "sequenceNumber": 11
+      },
+      {
+        "countryCode": "US",
+        "id": 578,
+        "market": "N",
+        "network": "HBO MAX",
+        "sequenceNumber": 19
+      },
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 21
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      }
+    ],
+    "venue": {
+      "default": "TD Garden"
+    },
+    "venueLocation": {
+      "default": "Boston"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "28157fcc01cd11f65069acd19bb68c927c312c1819682adfd52cf52e1e1be7ff",
+  "retrieved_at": "2026-12-14T21:33:30.420605+00:00",
+  "snapshot_id": 6,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020536/boxscore",
+  "validation_status": "VALID"
+}
