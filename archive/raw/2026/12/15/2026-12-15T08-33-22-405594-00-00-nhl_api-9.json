@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020543",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SEA",
+      "commonName": {
+        "default": "Kraken"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+      "id": 55,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+      "placeName": {
+        "default": "Seattle"
+      },
+      "placeNameWithPreposition": {
+        "default": "Seattle",
+        "fr": "de Seattle"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-15",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NSH",
+      "commonName": {
+        "default": "Predators"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+      "id": 18,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "placeName": {
+        "default": "Nashville"
+      },
+      "placeNameWithPreposition": {
+        "default": "Nashville",
+        "fr": "de Nashville"
+      }
+    },
+    "id": 2026020543,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-16T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "A",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 387,
+        "market": "A",
+        "network": "KING",
+        "sequenceNumber": 615
+      },
+      {
+        "countryCode": "US",
+        "id": 388,
+        "market": "A",
+        "network": "KONG",
+        "sequenceNumber": 654
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "H",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Bridgestone Arena"
+    },
+    "venueLocation": {
+      "default": "Nashville"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "c098cb514749bf2e51915a4b11c5454bc97d63dc2333f110f9a5d9a26f6c2bd9",
+  "retrieved_at": "2026-12-15T08:33:22.405594+00:00",
+  "snapshot_id": 9,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020543/boxscore",
+  "validation_status": "VALID"
+}
