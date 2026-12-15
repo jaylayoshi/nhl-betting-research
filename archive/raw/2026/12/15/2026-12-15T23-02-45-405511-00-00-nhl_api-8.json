@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020542",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "WPG",
+      "commonName": {
+        "default": "Jets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+      "id": 52,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+      "placeName": {
+        "default": "Winnipeg"
+      },
+      "placeNameWithPreposition": {
+        "default": "Winnipeg",
+        "fr": "de Winnipeg"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-15",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "STL",
+      "commonName": {
+        "default": "Blues"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+      "id": 19,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "placeName": {
+        "default": "St. Louis"
+      },
+      "placeNameWithPreposition": {
+        "default": "St. Louis",
+        "fr": "de St. Louis"
+      }
+    },
+    "id": 2026020542,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-16T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 292,
+        "market": "A",
+        "network": "TSN3",
+        "sequenceNumber": 134
+      },
+      {
+        "countryCode": "US",
+        "id": 650,
+        "market": "H",
+        "network": "BN+",
+        "sequenceNumber": 203
+      },
+      {
+        "countryCode": "US",
+        "id": 649,
+        "market": "H",
+        "network": "STLNHL",
+        "sequenceNumber": 437
+      }
+    ],
+    "venue": {
+      "default": "Enterprise Center"
+    },
+    "venueLocation": {
+      "default": "St. Louis"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "608b451d5d5d15a757e33e4167113ba6e0080170ed6a67c321645ed52b14417e",
+  "retrieved_at": "2026-12-15T23:02:45.405511+00:00",
+  "snapshot_id": 8,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020542/boxscore",
+  "validation_status": "VALID"
+}
