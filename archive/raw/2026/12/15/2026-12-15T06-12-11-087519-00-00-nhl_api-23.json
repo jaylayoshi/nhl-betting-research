@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020542",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "WPG",
+      "commonName": {
+        "default": "Jets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+      "id": 52,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+      "placeName": {
+        "default": "Winnipeg"
+      },
+      "placeNameWithPreposition": {
+        "default": "Winnipeg",
+        "fr": "de Winnipeg"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-15",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "STL",
+      "commonName": {
+        "default": "Blues"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+      "id": 19,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "placeName": {
+        "default": "St. Louis"
+      },
+      "placeNameWithPreposition": {
+        "default": "St. Louis",
+        "fr": "de St. Louis"
+      },
+      "score": 0
+    },
+    "id": 2026020542,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-16T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 292,
+        "market": "A",
+        "network": "TSN3",
+        "sequenceNumber": 134
+      },
+      {
+        "countryCode": "US",
+        "id": 650,
+        "market": "H",
+        "network": "BN+",
+        "sequenceNumber": 203
+      },
+      {
+        "countryCode": "US",
+        "id": 649,
+        "market": "H",
+        "network": "STLNHL",
+        "sequenceNumber": 437
+      }
+    ],
+    "venue": {
+      "default": "Enterprise Center"
+    },
+    "venueLocation": {
+      "default": "St. Louis"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "42a4616bb024378c30fcc9639a713b86673ece2acc9132c9513a15d7090334bc",
+  "retrieved_at": "2026-12-15T06:12:11.087519+00:00",
+  "snapshot_id": 23,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020542/play-by-play",
+  "validation_status": "VALID"
+}
