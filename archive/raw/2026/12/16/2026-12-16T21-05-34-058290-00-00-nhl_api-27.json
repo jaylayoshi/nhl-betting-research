@@ -1,0 +1,115 @@
+{
+  "event_id": "2026020560",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CHI",
+      "commonName": {
+        "default": "Blackhawks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+      "id": 16,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+      "placeName": {
+        "default": "Chicago"
+      },
+      "placeNameWithPreposition": {
+        "default": "Chicago",
+        "fr": "de Chicago"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-18",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "OTT",
+      "commonName": {
+        "default": "Senators",
+        "fr": "Sénateurs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+      "id": 9,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+      "placeName": {
+        "default": "Ottawa"
+      },
+      "placeNameWithPreposition": {
+        "default": "Ottawa",
+        "fr": "d'Ottawa"
+      },
+      "score": 0
+    },
+    "id": 2026020560,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "specialEvent": {
+      "lightLogoUrl": {
+        "default": "https://assets.nhle.com/special_event_season/20262027/svg/gs-ger-20262027-banner-en-light.svg",
+        "fr": "https://assets.nhle.com/special_event_season/20262027/svg/gs-ger-20262027-banner-fr-light.svg"
+      },
+      "name": {
+        "default": "2026 NHL Global Series"
+      },
+      "parentId": 36
+    },
+    "startTimeUTC": "2026-12-18T18:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 324,
+        "market": "N",
+        "network": "NHLN",
+        "sequenceNumber": 35
+      },
+      {
+        "countryCode": "CA",
+        "id": 294,
+        "market": "H",
+        "network": "TSN5",
+        "sequenceNumber": 135
+      },
+      {
+        "countryCode": "CA",
+        "id": 33,
+        "market": "H",
+        "network": "RDS",
+        "sequenceNumber": 145
+      },
+      {
+        "countryCode": "US",
+        "id": 551,
+        "market": "A",
+        "network": "CHSN",
+        "sequenceNumber": 267
+      }
+    ],
+    "venue": {
+      "default": "PSD Bank Dome"
+    },
+    "venueLocation": {
+      "default": "Düsseldorf"
+    },
+    "venueUTCOffset": "+01:00"
+  },
+  "payload_sha256": "46a0c8a606e254a7837319d09a05b66b824a9c131b31ee0ae7fa478c8f475645",
+  "retrieved_at": "2026-12-16T21:05:34.058290+00:00",
+  "snapshot_id": 27,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020560/play-by-play",
+  "validation_status": "VALID"
+}
