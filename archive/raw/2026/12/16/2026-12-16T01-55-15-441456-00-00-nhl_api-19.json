@@ -1,0 +1,111 @@
+{
+  "event_id": "2026020551",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "STL",
+      "commonName": {
+        "default": "Blues"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+      "id": 19,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "placeName": {
+        "default": "St. Louis"
+      },
+      "placeNameWithPreposition": {
+        "default": "St. Louis",
+        "fr": "de St. Louis"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-17",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "BOS",
+      "commonName": {
+        "default": "Bruins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+      "id": 6,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+      "placeName": {
+        "default": "Boston"
+      },
+      "placeNameWithPreposition": {
+        "default": "Boston",
+        "fr": "de Boston"
+      },
+      "score": 0
+    },
+    "id": 2026020551,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-18T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 785,
+        "market": "A",
+        "network": "ABC32",
+        "sequenceNumber": 201
+      },
+      {
+        "countryCode": "US",
+        "id": 650,
+        "market": "A",
+        "network": "BN+",
+        "sequenceNumber": 203
+      },
+      {
+        "countryCode": "US",
+        "id": 31,
+        "market": "H",
+        "network": "NESN",
+        "sequenceNumber": 418
+      },
+      {
+        "countryCode": "US",
+        "id": 649,
+        "market": "A",
+        "network": "STLNHL",
+        "sequenceNumber": 437
+      }
+    ],
+    "venue": {
+      "default": "TD Garden"
+    },
+    "venueLocation": {
+      "default": "Boston"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "b327e36cae0757acc56f7a3b30f4ffd506050474e87da4e7830344201c05832b",
+  "retrieved_at": "2026-12-16T01:55:15.441456+00:00",
+  "snapshot_id": 19,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020551/play-by-play",
+  "validation_status": "VALID"
+}
