@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020559",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "MTL",
+      "commonName": {
+        "default": "Canadiens"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+      "id": 8,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+      "placeName": {
+        "default": "Montréal"
+      },
+      "placeNameWithPreposition": {
+        "default": "Montréal",
+        "fr": "de Montréal"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-18",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "BUF",
+      "commonName": {
+        "default": "Sabres"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+      "id": 7,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+      "placeName": {
+        "default": "Buffalo"
+      },
+      "placeNameWithPreposition": {
+        "default": "Buffalo",
+        "fr": "de Buffalo"
+      }
+    },
+    "id": 2026020559,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-19T00:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 329,
+        "market": "N",
+        "network": "ESPN+",
+        "sequenceNumber": 16
+      },
+      {
+        "countryCode": "US",
+        "id": 391,
+        "market": "N",
+        "network": "HULU",
+        "sequenceNumber": 17
+      },
+      {
+        "countryCode": "US",
+        "id": 574,
+        "market": "N",
+        "network": "Disney+",
+        "sequenceNumber": 21
+      },
+      {
+        "countryCode": "CA",
+        "id": 131,
+        "market": "A",
+        "network": "TSN2",
+        "sequenceNumber": 112
+      },
+      {
+        "countryCode": "CA",
+        "id": 33,
+        "market": "A",
+        "network": "RDS",
+        "sequenceNumber": 145
+      }
+    ],
+    "venue": {
+      "default": "KeyBank Center"
+    },
+    "venueLocation": {
+      "default": "Buffalo"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "3eac261df7faee8a5016b8c6f1063167d4442c9a31295544c38210303ba5fd74",
+  "retrieved_at": "2026-12-17T06:08:35.401391+00:00",
+  "snapshot_id": 13,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020559/boxscore",
+  "validation_status": "VALID"
+}
