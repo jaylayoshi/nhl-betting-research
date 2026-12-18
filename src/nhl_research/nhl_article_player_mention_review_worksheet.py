@@ -59,7 +59,7 @@ REVIEW_FIELDS = (
     "matched_player_name", "matched_player_id", "matched_team_abbrev",
     "matched_position_code", "identity_match_status", *SCHEDULE_REVIEW_FIELDS,
     *PUBLICATION_REVIEW_FIELDS, "review_status", "reviewer_identity_status", "reviewer_game_status",
-    "reviewer_claim_support_status", "reviewer_notes",
+    "reviewer_claim_support_status", "reviewer_article_temporal_context", "reviewer_notes",
     "game_id", "game_identity_status", "participation_status",
 )
 PRIORITY = {
@@ -272,6 +272,7 @@ def build_article_player_mention_review_worksheet(
             "reviewer_identity_status": "",
             "reviewer_game_status": "",
             "reviewer_claim_support_status": "",
+            "reviewer_article_temporal_context": "",
             "reviewer_notes": "",
             "game_id": "",
             "game_identity_status": "NOT_ESTABLISHED",
