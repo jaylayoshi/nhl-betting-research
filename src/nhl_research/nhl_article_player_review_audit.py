@@ -17,6 +17,7 @@ from nhl_research.nhl_article_player_mention_review_worksheet import REVIEW_FIEL
 AUDIT_FIELDS = (*REVIEW_FIELDS, "audit_disposition", "audit_reason")
 REVIEW_STATUSES = {"UNREVIEWED", "REVIEWED", "REJECTED"}
 CHECK_VALUES = {"YES", "NO", "UNCLEAR"}
+ARTICLE_TEMPORAL_VALUES = {"CURRENT_CONTEXT", "HISTORICAL_CONTEXT", "UNCLEAR"}
 
 
 def audit_article_player_reviews(
@@ -58,28 +59,37 @@ def audit_article_player_reviews(
             row["reviewer_game_status"],
             row["reviewer_claim_support_status"],
         ]
+        temporal_context = row["reviewer_article_temporal_context"]
+        if temporal_context not in {"", *ARTICLE_TEMPORAL_VALUES}:
+            raise ValueError(f"Worksheet row {number}: invalid reviewer article temporal context.")
         if any(value not in {"", *CHECK_VALUES} for value in checks):
             raise ValueError(f"Worksheet row {number}: invalid reviewer checklist value.")
 
         if row["review_status"] == "UNREVIEWED":
-            if any(checks) or row["reviewer_notes"]:
+            if any(checks) or temporal_context or row["reviewer_notes"]:
                 raise ValueError(f"Worksheet row {number}: unreviewed row contains reviewer decisions.")
             disposition = "PENDING_HUMAN_REVIEW"
             reason = "No reviewer decision recorded."
         elif row["review_status"] == "REJECTED":
-            if not row["reviewer_notes"] or not all(checks):
-                raise ValueError(f"Worksheet row {number}: rejected row requires all checklist values and notes.")
+            if not row["reviewer_notes"] or not all(checks) or not temporal_context:
+                raise ValueError(f"Worksheet row {number}: rejected row requires all checklist values, temporal context, and notes.")
             disposition = "REJECTED_BY_REVIEWER"
             reason = "Reviewer rejected the article mention; no evidence promotion is permitted."
         else:
-            if not all(checks) or not row["reviewer_notes"]:
-                raise ValueError(f"Worksheet row {number}: reviewed row requires all checklist values and reviewer notes.")
+            if not all(checks) or not temporal_context or not row["reviewer_notes"]:
+                raise ValueError(f"Worksheet row {number}: reviewed row requires all checklist values, temporal context, and reviewer notes.")
             if row["identity_match_status"] == "AMBIGUOUS_CURRENT_ROSTER_MATCH" and row["reviewer_identity_status"] == "YES":
                 disposition = "HELD_AMBIGUOUS_IDENTITY"
                 reason = "Ambiguous roster identity cannot be resolved in this worksheet."
             elif any(value != "YES" for value in checks):
                 disposition = "HELD_REVIEW_CHECK_NOT_PASSED"
                 reason = "One or more reviewer checks are NO or UNCLEAR."
+            elif temporal_context == "HISTORICAL_CONTEXT":
+                disposition = "REVIEWED_HISTORICAL_CONTEXT_NOT_CURRENT"
+                reason = "Reviewer classified the passage as historical context; it is not a current-status source."
+            elif temporal_context == "UNCLEAR":
+                disposition = "HELD_TEMPORAL_CONTEXT_UNCLEAR"
+                reason = "Reviewer could not establish whether the passage is current or historical."
             else:
                 disposition = "REVIEWED_SOURCE_CONTEXT_ONLY_NOT_PROMOTABLE"
                 reason = "Article review is complete, but article text and schedule hints do not establish game participation."

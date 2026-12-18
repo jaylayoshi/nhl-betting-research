@@ -119,6 +119,7 @@ def test_builds_review_rows_without_assigning_games_or_participation(tmp_path):
     assert rows[0]["participation_status"] == "NOT_ESTABLISHED"
     assert rows[0]["review_status"] == "UNREVIEWED"
     assert rows[0]["reviewer_claim_support_status"] == ""
+    assert rows[0]["reviewer_article_temporal_context"] == ""
     assert report["game_ids_assigned"] == 0
     assert report["participation_claims_created"] == 0
     assert report["evidence_ledger_modified"] is False
