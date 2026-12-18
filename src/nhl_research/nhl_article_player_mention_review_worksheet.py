@@ -157,15 +157,43 @@ def _load_publication_metadata(path: str | Path, source_rows: list[dict[str, str
             raise ValueError(f"Publication audit row {number}: invalid publication status")
         if row["publication_age_bucket"] not in PUBLICATION_BUCKET_PRIORITY:
             raise ValueError(f"Publication audit row {number}: invalid publication age bucket")
-        if row["publication_age_minutes"]:
+        status = row["publication_time_status"]
+        bucket = row["publication_age_bucket"]
+        age_raw = row["publication_age_minutes"]
+        if status == "VERIFIED_OFFICIAL_PAGE_METADATA" and not row["publication_metadata_source"]:
+            raise ValueError(f"Publication audit row {number}: verified publication time is missing its metadata source")
+        if age_raw:
             try:
-                age = float(row["publication_age_minutes"])
+                age = float(age_raw)
             except ValueError as exc:
                 raise ValueError(f"Publication audit row {number}: invalid publication age") from exc
             if age < 0:
                 raise ValueError(f"Publication audit row {number}: negative publication age")
-        if row["publication_time_status"] != "VERIFIED_OFFICIAL_PAGE_METADATA" and row["publication_age_minutes"]:
-            raise ValueError(f"Publication audit row {number}: unverified publication time cannot have an age")
+            if status != "VERIFIED_OFFICIAL_PAGE_METADATA":
+                raise ValueError(f"Publication audit row {number}: unverified publication time cannot have an age")
+            compatible_buckets = set()
+            # The audit rounds ages to two decimals. Allow a 0.01-minute
+            # overlap at day boundaries so rounding cannot reject valid rows.
+            if age < 24 * 60 + 0.01:
+                compatible_buckets.add("AGE_UNDER_24_HOURS")
+            if 24 * 60 - 0.01 <= age < 7 * 24 * 60 + 0.01:
+                compatible_buckets.add("AGE_1_TO_7_DAYS")
+            if age >= 7 * 24 * 60 - 0.01:
+                compatible_buckets.add("AGE_OVER_7_DAYS")
+            if bucket not in compatible_buckets:
+                raise ValueError(f"Publication audit row {number}: publication age does not match its age bucket")
+        elif bucket not in {
+            "PUBLICATION_TIME_UNKNOWN",
+            "PUBLICATION_TIME_INVALID",
+            "PUBLICATION_TIMESTAMP_AFTER_CAPTURE_INVALID",
+        }:
+            raise ValueError(f"Publication audit row {number}: missing publication age for an age bucket")
+        if status == "PUBLICATION_TIME_INVALID" and bucket != "PUBLICATION_TIME_INVALID":
+            raise ValueError(f"Publication audit row {number}: invalid publication time has an inconsistent age bucket")
+        if status == "PUBLICATION_TIME_UNKNOWN" and bucket not in {
+            "PUBLICATION_TIME_UNKNOWN", "PUBLICATION_TIME_INVALID"
+        }:
+            raise ValueError(f"Publication audit row {number}: unknown publication time has an inconsistent age bucket")
         by_url[url] = row
     source_urls = {row["article_url"] for row in source_rows}
     missing = source_urls - set(by_url)

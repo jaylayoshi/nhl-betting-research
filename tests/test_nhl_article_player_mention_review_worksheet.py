@@ -282,6 +282,9 @@ def test_publication_audit_requires_every_mention_article_url(tmp_path):
     ({"review_status": "REVIEWED"}, "remain unreviewed"),
     ({"claim_currentness_status": "CURRENT"}, "remain unreviewed"),
     ({"publication_age_minutes": "-1"}, "negative publication age"),
+    ({"publication_age_bucket": "AGE_OVER_7_DAYS"}, "does not match its age bucket"),
+    ({"publication_age_minutes": "9000", "publication_age_bucket": "AGE_UNDER_24_HOURS"}, "does not match its age bucket"),
+    ({"publication_metadata_source": ""}, "missing its metadata source"),
 ])
 def test_rejects_unsafe_publication_audit_rows(tmp_path, updates, message):
     mention = _row()
