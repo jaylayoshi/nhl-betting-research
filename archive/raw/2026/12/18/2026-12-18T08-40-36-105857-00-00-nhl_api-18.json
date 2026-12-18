@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020575",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SJS",
+      "commonName": {
+        "default": "Sharks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+      "id": 28,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+      "placeName": {
+        "default": "San Jose"
+      },
+      "placeNameWithPreposition": {
+        "default": "San Jose",
+        "fr": "de San Jose"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-19",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "VAN",
+      "commonName": {
+        "default": "Canucks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+      "id": 23,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "placeName": {
+        "default": "Vancouver"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vancouver",
+        "fr": "de Vancouver"
+      }
+    },
+    "id": 2026020575,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-20T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      },
+      {
+        "countryCode": "US",
+        "id": 314,
+        "market": "A",
+        "network": "NBCSCA",
+        "sequenceNumber": 406
+      }
+    ],
+    "venue": {
+      "default": "Rogers Arena"
+    },
+    "venueLocation": {
+      "default": "Vancouver"
+    },
+    "venueUTCOffset": "-07:00"
+  },
+  "payload_sha256": "33b3ab11c927e8a4f0e4645310dcd2ce9a3708fac4173bc107a7ee4ecd3e6f37",
+  "retrieved_at": "2026-12-18T08:40:36.105857+00:00",
+  "snapshot_id": 18,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020575/boxscore",
+  "validation_status": "VALID"
+}
