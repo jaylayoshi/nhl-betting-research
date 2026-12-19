@@ -1,0 +1,76 @@
+{
+  "event_id": "2026020567",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "BOS",
+      "commonName": {
+        "default": "Bruins"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+      "id": 6,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+      "placeName": {
+        "default": "Boston"
+      },
+      "placeNameWithPreposition": {
+        "default": "Boston",
+        "fr": "de Boston"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-19",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "NJD",
+      "commonName": {
+        "default": "Devils"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+      "id": 1,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+      "placeName": {
+        "default": "New Jersey"
+      },
+      "placeNameWithPreposition": {
+        "default": "New Jersey",
+        "fr": "du New Jersey"
+      }
+    },
+    "id": 2026020567,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-19T17:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 31,
+        "market": "A",
+        "network": "NESN",
+        "sequenceNumber": 418
+      },
+      {
+        "countryCode": "US",
+        "id": 409,
+        "market": "H",
+        "network": "MSGSN",
+        "sequenceNumber": 424
+      }
+    ],
+    "venue": {
+      "default": "Prudential Center"
+    },
+    "venueLocation": {
+      "default": "Newark"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "b1e534db2cf5d6cd2639847c71c27258c0b18732bdc160f60c0083c50ee5c905",
+  "retrieved_at": "2026-12-19T01:04:16.438676+00:00",
+  "snapshot_id": 4,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020567/boxscore",
+  "validation_status": "VALID"
+}
