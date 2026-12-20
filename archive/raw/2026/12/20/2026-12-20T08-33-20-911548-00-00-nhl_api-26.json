@@ -1,0 +1,105 @@
+{
+  "event_id": "2026020586",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "STL",
+      "commonName": {
+        "default": "Blues"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+      "id": 19,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "placeName": {
+        "default": "St. Louis"
+      },
+      "placeNameWithPreposition": {
+        "default": "St. Louis",
+        "fr": "de St. Louis"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-21",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "FLA",
+      "commonName": {
+        "default": "Panthers"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+      "id": 13,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "placeName": {
+        "default": "Florida",
+        "fr": "Floride"
+      },
+      "placeNameWithPreposition": {
+        "default": "Florida",
+        "fr": "de la Floride"
+      },
+      "score": 0
+    },
+    "id": 2026020586,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-22T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      },
+      {
+        "countryCode": "US",
+        "id": 650,
+        "market": "A",
+        "network": "BN+",
+        "sequenceNumber": 203
+      },
+      {
+        "countryCode": "US",
+        "id": 649,
+        "market": "A",
+        "network": "STLNHL",
+        "sequenceNumber": 437
+      },
+      {
+        "countryCode": "US",
+        "id": 521,
+        "market": "H",
+        "network": "SCRIPPS",
+        "sequenceNumber": 657
+      }
+    ],
+    "venue": {
+      "default": "Amerant Bank Arena"
+    },
+    "venueLocation": {
+      "default": "Sunrise"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "2064a5bebbd70fc4f742292bcb96e6297cab207031ad27244708fe26e111bd32",
+  "retrieved_at": "2026-12-20T08:33:20.911548+00:00",
+  "snapshot_id": 26,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020586/play-by-play",
+  "validation_status": "VALID"
+}
