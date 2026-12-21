@@ -1,0 +1,97 @@
+{
+  "event_id": "2026020597",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CGY",
+      "commonName": {
+        "default": "Flames"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+      "id": 20,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "placeName": {
+        "default": "Calgary"
+      },
+      "placeNameWithPreposition": {
+        "default": "Calgary",
+        "fr": "de Calgary"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-22",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "DAL",
+      "commonName": {
+        "default": "Stars"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+      "id": 25,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+      "placeName": {
+        "default": "Dallas"
+      },
+      "placeNameWithPreposition": {
+        "default": "Dallas",
+        "fr": "de Dallas"
+      },
+      "score": 0
+    },
+    "id": 2026020597,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-23T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 289,
+        "market": "A",
+        "network": "SNW",
+        "sequenceNumber": 34
+      },
+      {
+        "countryCode": "US",
+        "id": 756,
+        "market": "H",
+        "network": "KDFW 4",
+        "sequenceNumber": 208
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "H",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      }
+    ],
+    "venue": {
+      "default": "American Airlines Center"
+    },
+    "venueLocation": {
+      "default": "Dallas"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "e546cf6b962541852d5b10430437746c5f147486d06b9600020c9359d8e3276c",
+  "retrieved_at": "2026-12-21T01:47:37.761168+00:00",
+  "snapshot_id": 28,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020597/play-by-play",
+  "validation_status": "VALID"
+}
