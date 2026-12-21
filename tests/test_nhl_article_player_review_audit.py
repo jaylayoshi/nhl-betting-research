@@ -58,6 +58,7 @@ def test_fully_reviewed_article_is_never_promotable(tmp_path):
         reviewer_identity_status="YES",
         reviewer_game_status="YES",
         reviewer_claim_support_status="YES",
+        reviewer_article_temporal_context="CURRENT_CONTEXT",
         reviewer_notes="Reviewed source passage and exact player name.",
     )
     report, rows, _ = _run(tmp_path, [row])
@@ -73,6 +74,7 @@ def test_ambiguous_identity_is_held_even_if_reviewer_marks_yes(tmp_path):
         reviewer_identity_status="YES",
         reviewer_game_status="YES",
         reviewer_claim_support_status="YES",
+        reviewer_article_temporal_context="CURRENT_CONTEXT",
         reviewer_notes="Reviewed.",
     )
     _, rows, _ = _run(tmp_path, [row])
@@ -85,6 +87,7 @@ def test_no_or_unclear_review_check_is_held(tmp_path):
         reviewer_identity_status="YES",
         reviewer_game_status="UNCLEAR",
         reviewer_claim_support_status="YES",
+        reviewer_article_temporal_context="CURRENT_CONTEXT",
         reviewer_notes="Game association unclear.",
     )
     _, rows, _ = _run(tmp_path, [row])
@@ -100,6 +103,32 @@ def test_no_or_unclear_review_check_is_held(tmp_path):
 def test_rejects_unsafe_or_incomplete_review_rows(tmp_path, updates, message):
     with pytest.raises(ValueError, match=message):
         _run(tmp_path, [_row(**updates)])
+
+
+def test_historical_article_context_is_not_treated_as_current(tmp_path):
+    row = _row(
+        review_status="REVIEWED",
+        reviewer_identity_status="YES",
+        reviewer_game_status="YES",
+        reviewer_claim_support_status="YES",
+        reviewer_article_temporal_context="HISTORICAL_CONTEXT",
+        reviewer_notes="Passage describes a prior season.",
+    )
+    _, rows, _ = _run(tmp_path, [row])
+    assert rows[0]["audit_disposition"] == "REVIEWED_HISTORICAL_CONTEXT_NOT_CURRENT"
+
+
+def test_unclear_article_temporal_context_is_held(tmp_path):
+    row = _row(
+        review_status="REVIEWED",
+        reviewer_identity_status="YES",
+        reviewer_game_status="YES",
+        reviewer_claim_support_status="YES",
+        reviewer_article_temporal_context="UNCLEAR",
+        reviewer_notes="Passage timing is not explicit.",
+    )
+    _, rows, _ = _run(tmp_path, [row])
+    assert rows[0]["audit_disposition"] == "HELD_TEMPORAL_CONTEXT_UNCLEAR"
 
 
 def test_rejects_duplicate_mentions(tmp_path):
