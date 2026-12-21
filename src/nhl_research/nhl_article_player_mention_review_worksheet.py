@@ -44,7 +44,7 @@ PUBLICATION_REVIEW_FIELDS = (
     "publication_age_bucket", "publication_review_status",
     "claim_currentness_status",
 )
-PUBLICATION_BUCKET_GROUPED_REVIEW_FIELDS = (
+GROUPED_REVIEW_FIELDS = (
     "review_group_id", "article_url", "article_title", "captured_at_utc",
     "section_heading", "source_record_id", "candidate_category", "trigger_phrase",
     "source_text", "matched_player_names", "matched_player_ids",
@@ -255,6 +255,7 @@ def build_article_player_mention_review_worksheet(
     report_json: str | Path,
     schedule_context_csv: str | Path | None = None,
     publication_audit_csv: str | Path | None = None,
+    grouped_output_csv: str | Path | None = None,
 ) -> dict[str, Any]:
     source_rows = _read_csv(input_csv, REQUIRED_FIELDS, "Player mention")
     publication_by_url = (
