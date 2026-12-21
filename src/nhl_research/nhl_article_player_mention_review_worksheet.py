@@ -51,7 +51,8 @@ GROUPED_REVIEW_FIELDS = (
     "identity_match_statuses", "mention_count", *SCHEDULE_REVIEW_FIELDS,
     *PUBLICATION_REVIEW_FIELDS[:-2],
 )
-\nPRIORITY = {
+
+PUBLICATION_BUCKET_PRIORITY = {
     "AGE_UNDER_24_HOURS": 0,
     "AGE_1_TO_7_DAYS": 1,
     "AGE_OVER_7_DAYS": 2,
