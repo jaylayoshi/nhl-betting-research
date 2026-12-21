@@ -179,6 +179,44 @@ def test_distinct_mentions_of_same_player_are_preserved(tmp_path):
     assert all(row["review_status"] == "UNREVIEWED" for row in rows)
 
 
+
+
+def test_grouped_queue_collapses_players_from_same_source_passage(tmp_path):
+    first = _row(
+        source_record_id="article-1:block-12",
+        source_text="Scratched: Example Player, Second Player",
+        candidate_category="SCRATCH_LIST_TEXT",
+        trigger_phrase="Scratched:",
+        matched_player_name="Example Player",
+    )
+    second = _row(
+        source_record_id="article-1:block-12",
+        source_text="Scratched: Example Player, Second Player",
+        candidate_category="SCRATCH_LIST_TEXT",
+        trigger_phrase="Scratched:",
+        matched_player_name="Second Player",
+        matched_player_id="8480002",
+    )
+    source = tmp_path / "mentions.csv"
+    with source.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows([first, second])
+    grouped_path = tmp_path / "grouped.csv"
+    report = build_article_player_mention_review_worksheet(
+        source, tmp_path / "review.csv", tmp_path / "report.json",
+        grouped_output_csv=grouped_path,
+    )
+    with grouped_path.open(newline="", encoding="utf-8") as handle:
+        grouped = list(csv.DictReader(handle))
+    assert report["worksheet_rows"] == 2
+    assert report["grouped_review_rows"] == 1
+    assert report["mentions_collapsed_in_grouped_queue"] == 1
+    assert grouped[0]["mention_count"] == "2"
+    assert grouped[0]["matched_player_names"] == "Example Player; Second Player"
+    assert grouped[0]["matched_player_ids"] == "8480001; 8480002"
+    assert grouped[0]["source_text"] == first["source_text"]
+
 def test_exact_duplicate_candidate_record_rejected(tmp_path):
     with pytest.raises(ValueError, match="duplicate candidate record"):
         _run(tmp_path, [_row(), _row()])
