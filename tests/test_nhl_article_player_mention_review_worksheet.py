@@ -331,3 +331,65 @@ def test_rejects_unsafe_publication_audit_rows(tmp_path, updates, message):
     publication.update(updates)
     with pytest.raises(ValueError, match=message):
         _run(tmp_path, [mention], publication_rows=[publication])
+
+
+def test_grouped_queue_handles_player_specific_schedule_context_and_prioritizes_upcoming_games(tmp_path):
+    first = _row(
+        source_record_id="article-1:block-12",
+        source_text="Scratched: Example Player, Second Player",
+        candidate_category="SCRATCH_LIST_TEXT",
+        trigger_phrase="Scratched:",
+        matched_player_name="Example Player",
+    )
+    second = _row(
+        source_record_id="article-1:block-12",
+        source_text="Scratched: Example Player, Second Player",
+        candidate_category="SCRATCH_LIST_TEXT",
+        trigger_phrase="Scratched:",
+        matched_player_name="Second Player",
+        matched_player_id="8480002",
+        matched_team_abbrev="TOR",
+    )
+    older = _row(
+        article_url="https://www.nhl.com/news/older-example",
+        article_title="Older injury update",
+        source_record_id="article-2:block-4",
+        candidate_category="INJURY_OR_UNAVAILABLE_TEXT",
+    )
+    context_first = _context(first)
+    context_second = _context(
+        second,
+        schedule_context_status="NO_UPCOMING_TEAM_GAME_IN_SCHEDULE",
+        candidate_team_game_count="0",
+        candidate_team_game_ids="",
+        nearest_candidate_team_game_start_utc="",
+    )
+    grouped_path = tmp_path / "grouped.csv"
+    source = tmp_path / "mentions.csv"
+    with source.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows([older, first, second])
+    context_path = tmp_path / "context.csv"
+    with context_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=CONTEXT_FIELDS)
+        writer.writeheader()
+        writer.writerows([
+            _context(older, schedule_context_status="NO_UPCOMING_TEAM_GAME_IN_SCHEDULE",
+                     candidate_team_game_count="0", candidate_team_game_ids="",
+                     nearest_candidate_team_game_start_utc=""),
+            context_first, context_second,
+        ])
+    report = build_article_player_mention_review_worksheet(
+        source, tmp_path / "review.csv", tmp_path / "report.json",
+        schedule_context_csv=context_path, grouped_output_csv=grouped_path,
+    )
+    with grouped_path.open(newline="", encoding="utf-8") as handle:
+        grouped = list(csv.DictReader(handle))
+    assert report["grouped_review_rows"] == 2
+    assert grouped[0]["review_queue_rank"] == "1"
+    assert grouped[0]["mention_count"] == "2"
+    assert grouped[0]["players_with_upcoming_team_games"] == "Example Player"
+    assert "Second Player: NO_UPCOMING_TEAM_GAME_IN_SCHEDULE" in grouped[0]["schedule_context_player_summaries"]
+    assert grouped[0]["review_queue_reason"].startswith("AT_LEAST_ONE_PLAYER_TEAM_HAS_UPCOMING_SCHEDULED_GAME")
+    assert grouped[1]["review_queue_rank"] == "2"

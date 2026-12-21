@@ -45,11 +45,12 @@ PUBLICATION_REVIEW_FIELDS = (
     "claim_currentness_status",
 )
 GROUPED_REVIEW_FIELDS = (
-    "review_group_id", "article_url", "article_title", "captured_at_utc",
-    "section_heading", "source_record_id", "candidate_category", "trigger_phrase",
-    "source_text", "matched_player_names", "matched_player_ids",
-    "identity_match_statuses", "mention_count", *SCHEDULE_REVIEW_FIELDS,
-    *PUBLICATION_REVIEW_FIELDS[:-2],
+    "review_queue_rank", "review_queue_reason", "review_group_id",
+    "article_url", "article_title", "captured_at_utc", "section_heading",
+    "source_record_id", "candidate_category", "trigger_phrase", "source_text",
+    "matched_player_names", "matched_player_ids", "identity_match_statuses",
+    "mention_count", "players_with_upcoming_team_games",
+    "schedule_context_player_summaries", *PUBLICATION_REVIEW_FIELDS[:-2],
 )
 
 PUBLICATION_BUCKET_PRIORITY = {
@@ -223,7 +224,7 @@ def _build_grouped_review_rows(rows: list[dict[str, str]]) -> list[dict[str, str
     shared_fields = (
         "article_url", "article_title", "captured_at_utc", "section_heading",
         "source_record_id", "candidate_category", "trigger_phrase", "source_text",
-        *SCHEDULE_REVIEW_FIELDS, *PUBLICATION_REVIEW_FIELDS[:-2],
+        *PUBLICATION_REVIEW_FIELDS[:-2],
     )
     for key, members in groups.items():
         first = members[0]
@@ -233,22 +234,57 @@ def _build_grouped_review_rows(rows: list[dict[str, str]]) -> list[dict[str, str
         names = sorted({row["matched_player_name"] for row in members if row["matched_player_name"]})
         player_ids = sorted({row["matched_player_id"] for row in members if row["matched_player_id"]})
         identity_statuses = sorted({row["identity_match_status"] for row in members})
+        upcoming_players = sorted({
+            row["matched_player_name"] for row in members
+            if row["schedule_context_status"] == "TEAM_HAS_UPCOMING_SCHEDULED_GAME"
+        })
+        schedule_summaries = sorted({
+            (
+                f'{row["matched_player_name"]}: {row["schedule_context_status"]}'
+                + (f' (candidate team game IDs: {row["candidate_team_game_ids"]})'
+                   if row["candidate_team_game_ids"] else "")
+            )
+            for row in members if row["schedule_context_status"]
+        })
         grouped.append({
+            "review_queue_rank": "",
+            "review_queue_reason": "",
             "review_group_id": f"{key[0]}::{key[1]}",
             **{field: first[field] for field in shared_fields},
             "matched_player_names": "; ".join(names),
             "matched_player_ids": "; ".join(player_ids),
             "identity_match_statuses": "; ".join(identity_statuses),
             "mention_count": str(len(members)),
+            "players_with_upcoming_team_games": "; ".join(upcoming_players),
+            "schedule_context_player_summaries": " | ".join(schedule_summaries),
         })
+
     grouped.sort(key=lambda row: (
+        0 if row["players_with_upcoming_team_games"] else 1,
         PUBLICATION_BUCKET_PRIORITY.get(row["publication_age_bucket"], 5),
         float(row["publication_age_minutes"]) if row["publication_age_minutes"] else float("inf"),
         int(PRIORITY.get(row["candidate_category"], 99)), row["article_title"],
         row["source_record_id"],
     ))
+    for rank, row in enumerate(grouped, start=1):
+        row["review_queue_rank"] = str(rank)
+        reasons = []
+        if row["players_with_upcoming_team_games"]:
+            reasons.append("AT_LEAST_ONE_PLAYER_TEAM_HAS_UPCOMING_SCHEDULED_GAME")
+        else:
+            reasons.append("NO_UPCOMING_TEAM_GAME_HINT")
+        bucket = row["publication_age_bucket"]
+        if bucket == "AGE_UNDER_24_HOURS":
+            reasons.append("VERIFIED_PUBLICATION_UNDER_24_HOURS")
+        elif bucket == "AGE_1_TO_7_DAYS":
+            reasons.append("VERIFIED_PUBLICATION_1_TO_7_DAYS")
+        elif bucket == "AGE_OVER_7_DAYS":
+            reasons.append("VERIFIED_PUBLICATION_OVER_7_DAYS")
+        else:
+            reasons.append("PUBLICATION_AGE_UNKNOWN_OR_INVALID")
+        reasons.append(f'CANDIDATE_CATEGORY_PRIORITY_{PRIORITY.get(row["candidate_category"], 99)}')
+        row["review_queue_reason"] = "; ".join(reasons)
     return grouped
-
 
 def build_article_player_mention_review_worksheet(
     input_csv: str | Path,
