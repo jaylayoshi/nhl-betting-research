@@ -397,12 +397,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build a review-only worksheet from official NHL article player mentions.")
     parser.add_argument("--input", required=True)
     parser.add_argument("--schedule-context", help="Optional team-level schedule-context CSV; never a game assignment.")
-    parser.add_argument("--publication-audit", help="Optional exact-URL publication audit CSV; age is a review-order hint only.")\n    parser.add_argument("--grouped-output", help="Optional source-passage queue that groups player mentions sharing the same article block.")
+    parser.add_argument("--publication-audit", help="Optional exact-URL publication audit CSV; age is a review-order hint only.")
+    parser.add_argument("--grouped-output", help="Optional source-passage queue that groups player mentions sharing the same article block.")
     parser.add_argument("--output", default="data/processed/nhl_article_player_mention_review_worksheet.csv")
     parser.add_argument("--report", default="data/processed/nhl_article_player_mention_review_worksheet_report.json")
     args = parser.parse_args()
     report = build_article_player_mention_review_worksheet(
-        args.input, args.output, args.report, args.schedule_context, args.publication_audit
+        args.input, args.output, args.report, args.schedule_context, args.publication_audit, args.grouped_output
     )
     for field in (
         "input_rows", "worksheet_rows", "grouped_review_rows", "mentions_collapsed_in_grouped_queue", "schedule_context_rows_joined",
