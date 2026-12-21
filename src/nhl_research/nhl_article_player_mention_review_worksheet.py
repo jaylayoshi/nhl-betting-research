@@ -44,6 +44,14 @@ PUBLICATION_REVIEW_FIELDS = (
     "publication_age_bucket", "publication_review_status",
     "claim_currentness_status",
 )
+GROUPED_REVIEW_FIELDS = (
+    "review_group_id", "article_url", "article_title", "captured_at_utc",
+    "section_heading", "source_record_id", "candidate_category", "trigger_phrase",
+    "source_text", "matched_player_names", "matched_player_ids",
+    "identity_match_statuses", "mention_count", *SCHEDULE_REVIEW_FIELDS,
+    *PUBLICATION_REVIEW_FIELDS[:-2],
+)
+
 PUBLICATION_BUCKET_PRIORITY = {
     "AGE_UNDER_24_HOURS": 0,
     "AGE_1_TO_7_DAYS": 1,
@@ -204,12 +212,51 @@ def _load_publication_metadata(path: str | Path, source_rows: list[dict[str, str
     return by_url
 
 
+def _build_grouped_review_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    groups: dict[tuple[str, ...], list[dict[str, str]]] = {}
+    key_fields = ("article_url", "source_record_id", "candidate_category", "trigger_phrase", "source_text")
+    for row in rows:
+        key = tuple(row[field] for field in key_fields)
+        groups.setdefault(key, []).append(row)
+
+    grouped: list[dict[str, str]] = []
+    shared_fields = (
+        "article_url", "article_title", "captured_at_utc", "section_heading",
+        "source_record_id", "candidate_category", "trigger_phrase", "source_text",
+        *SCHEDULE_REVIEW_FIELDS, *PUBLICATION_REVIEW_FIELDS[:-2],
+    )
+    for key, members in groups.items():
+        first = members[0]
+        for field in shared_fields:
+            if any(member[field] != first[field] for member in members[1:]):
+                raise ValueError(f"Grouped review source has inconsistent shared field: {field}")
+        names = sorted({row["matched_player_name"] for row in members if row["matched_player_name"]})
+        player_ids = sorted({row["matched_player_id"] for row in members if row["matched_player_id"]})
+        identity_statuses = sorted({row["identity_match_status"] for row in members})
+        grouped.append({
+            "review_group_id": f"{key[0]}::{key[1]}",
+            **{field: first[field] for field in shared_fields},
+            "matched_player_names": "; ".join(names),
+            "matched_player_ids": "; ".join(player_ids),
+            "identity_match_statuses": "; ".join(identity_statuses),
+            "mention_count": str(len(members)),
+        })
+    grouped.sort(key=lambda row: (
+        PUBLICATION_BUCKET_PRIORITY.get(row["publication_age_bucket"], 5),
+        float(row["publication_age_minutes"]) if row["publication_age_minutes"] else float("inf"),
+        int(PRIORITY.get(row["candidate_category"], 99)), row["article_title"],
+        row["source_record_id"],
+    ))
+    return grouped
+
+
 def build_article_player_mention_review_worksheet(
     input_csv: str | Path,
     output_csv: str | Path,
     report_json: str | Path,
     schedule_context_csv: str | Path | None = None,
     publication_audit_csv: str | Path | None = None,
+    grouped_output_csv: str | Path | None = None,
 ) -> dict[str, Any]:
     source_rows = _read_csv(input_csv, REQUIRED_FIELDS, "Player mention")
     publication_by_url = (
@@ -294,6 +341,15 @@ def build_article_player_mention_review_worksheet(
         writer.writeheader()
         writer.writerows(output)
 
+    grouped_rows = _build_grouped_review_rows(output)
+    if grouped_output_csv is not None:
+        grouped_target = Path(grouped_output_csv)
+        grouped_target.parent.mkdir(parents=True, exist_ok=True)
+        with grouped_target.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=GROUPED_REVIEW_FIELDS)
+            writer.writeheader()
+            writer.writerows(grouped_rows)
+
     categories = Counter(row["candidate_category"] for row in source_rows)
     identities = Counter(row["identity_match_status"] for row in source_rows)
     context_statuses = Counter(row["schedule_context_status"] for row in output if row["schedule_context_status"])
@@ -301,6 +357,8 @@ def build_article_player_mention_review_worksheet(
     report: dict[str, Any] = {
         "input_rows": len(source_rows),
         "worksheet_rows": len(output),
+        "grouped_review_rows": len(grouped_rows),
+        "mentions_collapsed_in_grouped_queue": len(output) - len(grouped_rows),
         "schedule_context_rows_joined": len(context_by_key),
         "schedule_context_status_counts": dict(sorted(context_statuses.items())),
         "publication_age_bucket_counts": dict(sorted(publication_statuses.items())),
@@ -340,14 +398,15 @@ def main() -> int:
     parser.add_argument("--input", required=True)
     parser.add_argument("--schedule-context", help="Optional team-level schedule-context CSV; never a game assignment.")
     parser.add_argument("--publication-audit", help="Optional exact-URL publication audit CSV; age is a review-order hint only.")
+    parser.add_argument("--grouped-output", help="Optional source-passage queue that groups player mentions sharing the same article block.")
     parser.add_argument("--output", default="data/processed/nhl_article_player_mention_review_worksheet.csv")
     parser.add_argument("--report", default="data/processed/nhl_article_player_mention_review_worksheet_report.json")
     args = parser.parse_args()
     report = build_article_player_mention_review_worksheet(
-        args.input, args.output, args.report, args.schedule_context, args.publication_audit
+        args.input, args.output, args.report, args.schedule_context, args.publication_audit, args.grouped_output
     )
     for field in (
-        "input_rows", "worksheet_rows", "schedule_context_rows_joined",
+        "input_rows", "worksheet_rows", "grouped_review_rows", "mentions_collapsed_in_grouped_queue", "schedule_context_rows_joined",
         "schedule_context_status_counts", "publication_age_bucket_counts",
         "publication_audit_articles_joined", "identity_match_status_counts",
         "game_ids_assigned", "participation_claims_created",
