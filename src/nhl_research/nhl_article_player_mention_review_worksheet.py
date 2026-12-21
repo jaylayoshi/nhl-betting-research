@@ -356,7 +356,9 @@ def build_article_player_mention_review_worksheet(
     publication_statuses = Counter(row["publication_age_bucket"] for row in output if row["publication_age_bucket"])
     report: dict[str, Any] = {
         "input_rows": len(source_rows),
-        "worksheet_rows": len(output),\n        "grouped_review_rows": len(grouped_rows),\n        "mentions_collapsed_in_grouped_queue": len(output) - len(grouped_rows),
+        "worksheet_rows": len(output),
+        "grouped_review_rows": len(grouped_rows),
+        "mentions_collapsed_in_grouped_queue": len(output) - len(grouped_rows),
         "schedule_context_rows_joined": len(context_by_key),
         "schedule_context_status_counts": dict(sorted(context_statuses.items())),
         "publication_age_bucket_counts": dict(sorted(publication_statuses.items())),
