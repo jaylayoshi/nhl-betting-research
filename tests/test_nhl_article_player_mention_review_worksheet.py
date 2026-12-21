@@ -374,7 +374,7 @@ def test_grouped_queue_handles_player_specific_schedule_context_and_prioritizes_
     with context_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=CONTEXT_FIELDS)
         writer.writeheader()
-        writer.writerows([_context(older), context_first, context_second])
+        writer.writerows([\n            _context(older, schedule_context_status="NO_UPCOMING_TEAM_GAME_IN_SCHEDULE",\n                     candidate_team_game_count="0", candidate_team_game_ids="",\n                     nearest_candidate_team_game_start_utc=""),\n            context_first, context_second,\n        ])
     report = build_article_player_mention_review_worksheet(
         source, tmp_path / "review.csv", tmp_path / "report.json",
         schedule_context_csv=context_path, grouped_output_csv=grouped_path,
