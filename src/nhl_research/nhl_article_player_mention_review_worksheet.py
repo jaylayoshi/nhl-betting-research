@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import hashlib
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -44,6 +45,13 @@ PUBLICATION_REVIEW_FIELDS = (
     "publication_age_bucket", "publication_review_status",
     "claim_currentness_status",
 )
+DUPLICATE_SOURCE_REVIEW_FIELDS = (
+    "duplicate_group_id", "duplicate_status", "review_status",
+    "article_title", "section_heading", "candidate_category", "trigger_phrase",
+    "source_text", "article_urls", "source_record_ids", "matched_player_names",
+    "mention_count", "distinct_article_url_count",
+)
+
 GROUPED_REVIEW_FIELDS = (
     "review_queue_rank", "review_queue_reason", "review_group_id",
     "article_url", "article_title", "captured_at_utc", "section_heading",
@@ -286,6 +294,41 @@ def _build_grouped_review_rows(rows: list[dict[str, str]]) -> list[dict[str, str
         row["review_queue_reason"] = "; ".join(reasons)
     return grouped
 
+def _build_duplicate_source_review_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Flag exact repeated source passages found under multiple article URLs."""
+    key_fields = ("article_title", "section_heading", "candidate_category", "trigger_phrase", "source_text")
+    groups: dict[tuple[str, ...], list[dict[str, str]]] = {}
+    for row in rows:
+        key = tuple(row[field] for field in key_fields)
+        groups.setdefault(key, []).append(row)
+
+    output: list[dict[str, str]] = []
+    for key, members in groups.items():
+        urls = sorted({row["article_url"] for row in members})
+        if len(urls) < 2:
+            continue
+        record_ids = sorted({row["source_record_id"] for row in members})
+        names = sorted({row["matched_player_name"] for row in members if row["matched_player_name"]})
+        digest = hashlib.sha256("\x1f".join(key).encode("utf-8")).hexdigest()[:16]
+        output.append({
+            "duplicate_group_id": f"passage-{digest}",
+            "duplicate_status": "POTENTIAL_DUPLICATE_SOURCE_PASSAGE",
+            "review_status": "UNREVIEWED",
+            "article_title": key[0],
+            "section_heading": key[1],
+            "candidate_category": key[2],
+            "trigger_phrase": key[3],
+            "source_text": key[4],
+            "article_urls": "; ".join(urls),
+            "source_record_ids": "; ".join(record_ids),
+            "matched_player_names": "; ".join(names),
+            "mention_count": str(len(members)),
+            "distinct_article_url_count": str(len(urls)),
+        })
+    output.sort(key=lambda row: (-int(row["distinct_article_url_count"]), row["article_title"], row["duplicate_group_id"]))
+    return output
+
+
 def build_article_player_mention_review_worksheet(
     input_csv: str | Path,
     output_csv: str | Path,
@@ -293,6 +336,7 @@ def build_article_player_mention_review_worksheet(
     schedule_context_csv: str | Path | None = None,
     publication_audit_csv: str | Path | None = None,
     grouped_output_csv: str | Path | None = None,
+    duplicate_source_output_csv: str | Path | None = None,
 ) -> dict[str, Any]:
     source_rows = _read_csv(input_csv, REQUIRED_FIELDS, "Player mention")
     publication_by_url = (
@@ -378,6 +422,7 @@ def build_article_player_mention_review_worksheet(
         writer.writerows(output)
 
     grouped_rows = _build_grouped_review_rows(output)
+    duplicate_source_rows = _build_duplicate_source_review_rows(output)
     if grouped_output_csv is not None:
         grouped_target = Path(grouped_output_csv)
         grouped_target.parent.mkdir(parents=True, exist_ok=True)
@@ -385,6 +430,14 @@ def build_article_player_mention_review_worksheet(
             writer = csv.DictWriter(handle, fieldnames=GROUPED_REVIEW_FIELDS)
             writer.writeheader()
             writer.writerows(grouped_rows)
+
+    if duplicate_source_output_csv is not None:
+        duplicate_target = Path(duplicate_source_output_csv)
+        duplicate_target.parent.mkdir(parents=True, exist_ok=True)
+        with duplicate_target.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=DUPLICATE_SOURCE_REVIEW_FIELDS)
+            writer.writeheader()
+            writer.writerows(duplicate_source_rows)
 
     categories = Counter(row["candidate_category"] for row in source_rows)
     identities = Counter(row["identity_match_status"] for row in source_rows)
@@ -395,6 +448,9 @@ def build_article_player_mention_review_worksheet(
         "worksheet_rows": len(output),
         "grouped_review_rows": len(grouped_rows),
         "mentions_collapsed_in_grouped_queue": len(output) - len(grouped_rows),
+        "potential_duplicate_source_passage_groups": len(duplicate_source_rows),
+        "potential_duplicate_source_mentions": sum(int(row["mention_count"]) for row in duplicate_source_rows),
+        "duplicate_source_records_merged": 0,
         "schedule_context_rows_joined": len(context_by_key),
         "schedule_context_status_counts": dict(sorted(context_statuses.items())),
         "publication_age_bucket_counts": dict(sorted(publication_statuses.items())),
@@ -435,14 +491,15 @@ def main() -> int:
     parser.add_argument("--schedule-context", help="Optional team-level schedule-context CSV; never a game assignment.")
     parser.add_argument("--publication-audit", help="Optional exact-URL publication audit CSV; age is a review-order hint only.")
     parser.add_argument("--grouped-output", help="Optional source-passage queue that groups player mentions sharing the same article block.")
+    parser.add_argument("--duplicate-source-output", help="Optional review-only report of exact source passages repeated under multiple article URLs; no records are merged.")
     parser.add_argument("--output", default="data/processed/nhl_article_player_mention_review_worksheet.csv")
     parser.add_argument("--report", default="data/processed/nhl_article_player_mention_review_worksheet_report.json")
     args = parser.parse_args()
     report = build_article_player_mention_review_worksheet(
-        args.input, args.output, args.report, args.schedule_context, args.publication_audit, args.grouped_output
+        args.input, args.output, args.report, args.schedule_context, args.publication_audit, args.grouped_output, args.duplicate_source_output
     )
     for field in (
-        "input_rows", "worksheet_rows", "grouped_review_rows", "mentions_collapsed_in_grouped_queue", "schedule_context_rows_joined",
+        "input_rows", "worksheet_rows", "grouped_review_rows", "mentions_collapsed_in_grouped_queue", "potential_duplicate_source_passage_groups", "potential_duplicate_source_mentions", "duplicate_source_records_merged", "schedule_context_rows_joined",
         "schedule_context_status_counts", "publication_age_bucket_counts",
         "publication_audit_articles_joined", "identity_match_status_counts",
         "game_ids_assigned", "participation_claims_created",
