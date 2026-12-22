@@ -49,7 +49,7 @@ DUPLICATE_SOURCE_REVIEW_FIELDS = (
     "duplicate_group_id", "duplicate_status", "review_status",
     "article_title", "section_heading", "candidate_category", "trigger_phrase",
     "source_text", "article_urls", "source_record_ids", "matched_player_names",
-    "matched_player_ids", "identity_match_statuses",
+    "matched_player_ids", "matched_player_identity_details", "identity_match_statuses",
     "mention_count", "distinct_article_url_count",
 )
 
@@ -57,7 +57,7 @@ GROUPED_REVIEW_FIELDS = (
     "review_queue_rank", "review_queue_reason", "review_group_id",
     "article_url", "article_title", "captured_at_utc", "section_heading",
     "source_record_id", "candidate_category", "trigger_phrase", "source_text",
-    "matched_player_names", "matched_player_ids", "identity_match_statuses",
+    "matched_player_names", "matched_player_ids", "matched_player_identity_details", "identity_match_statuses",
     "mention_count", "players_with_upcoming_team_games",
     "schedule_context_player_summaries", *PUBLICATION_REVIEW_FIELDS[:-2],
 )
@@ -243,6 +243,10 @@ def _build_grouped_review_rows(rows: list[dict[str, str]]) -> list[dict[str, str
         names = sorted({row["matched_player_name"] for row in members if row["matched_player_name"]})
         player_ids = sorted({row["matched_player_id"] for row in members if row["matched_player_id"]})
         identity_statuses = sorted({row["identity_match_status"] for row in members})
+        identity_details = sorted({
+            f'{row["matched_player_name"]} [ID: {row["matched_player_id"] or "UNAVAILABLE"}] ({row["identity_match_status"]})'
+            for row in members
+        })
         upcoming_players = sorted({
             row["matched_player_name"] for row in members
             if row["schedule_context_status"] == "TEAM_HAS_UPCOMING_SCHEDULED_GAME"
@@ -262,6 +266,7 @@ def _build_grouped_review_rows(rows: list[dict[str, str]]) -> list[dict[str, str
             **{field: first[field] for field in shared_fields},
             "matched_player_names": "; ".join(names),
             "matched_player_ids": "; ".join(player_ids),
+            "matched_player_identity_details": " | ".join(identity_details),
             "identity_match_statuses": "; ".join(identity_statuses),
             "mention_count": str(len(members)),
             "players_with_upcoming_team_games": "; ".join(upcoming_players),
@@ -312,6 +317,10 @@ def _build_duplicate_source_review_rows(rows: list[dict[str, str]]) -> list[dict
         names = sorted({row["matched_player_name"] for row in members if row["matched_player_name"]})
         player_ids = sorted({row["matched_player_id"] for row in members if row["matched_player_id"]})
         identity_statuses = sorted({row["identity_match_status"] for row in members})
+        identity_details = sorted({
+            f'{row["matched_player_name"]} [ID: {row["matched_player_id"] or "UNAVAILABLE"}] ({row["identity_match_status"]})'
+            for row in members
+        })
         digest = hashlib.sha256("\x1f".join(key).encode("utf-8")).hexdigest()[:16]
         output.append({
             "duplicate_group_id": f"passage-{digest}",
@@ -326,6 +335,7 @@ def _build_duplicate_source_review_rows(rows: list[dict[str, str]]) -> list[dict
             "source_record_ids": "; ".join(record_ids),
             "matched_player_names": "; ".join(names),
             "matched_player_ids": "; ".join(player_ids),
+            "matched_player_identity_details": " | ".join(identity_details),
             "identity_match_statuses": "; ".join(identity_statuses),
             "mention_count": str(len(members)),
             "distinct_article_url_count": str(len(urls)),

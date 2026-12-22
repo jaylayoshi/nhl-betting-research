@@ -215,6 +215,10 @@ def test_grouped_queue_collapses_players_from_same_source_passage(tmp_path):
     assert grouped[0]["mention_count"] == "2"
     assert grouped[0]["matched_player_names"] == "Example Player; Second Player"
     assert grouped[0]["matched_player_ids"] == "8480001; 8480002"
+    assert grouped[0]["matched_player_identity_details"] == (
+        "Example Player [ID: 8480001] (EXACT_NAME_MATCH) | "
+        "Second Player [ID: 8480002] (EXACT_NAME_MATCH)"
+    )
     assert grouped[0]["source_text"] == first["source_text"]
 
 def test_exact_duplicate_candidate_record_rejected(tmp_path):
@@ -427,6 +431,10 @@ def test_duplicate_source_passage_audit_flags_cross_url_exact_repeats_without_me
     assert duplicates[0]["distinct_article_url_count"] == "2"
     assert duplicates[0]["matched_player_names"] == "Example Player; Second Player"
     assert duplicates[0]["matched_player_ids"] == "8480001; 8480002"
+    assert duplicates[0]["matched_player_identity_details"] == (
+        "Example Player [ID: 8480001] (EXACT_NAME_MATCH) | "
+        "Second Player [ID: 8480002] (EXACT_NAME_MATCH)"
+    )
     assert duplicates[0]["identity_match_statuses"] == "EXACT_NAME_MATCH"
     assert duplicates[0]["review_status"] == "UNREVIEWED"
     assert duplicates[0]["duplicate_status"] == "POTENTIAL_DUPLICATE_SOURCE_PASSAGE"
