@@ -393,3 +393,35 @@ def test_grouped_queue_handles_player_specific_schedule_context_and_prioritizes_
     assert "Second Player: NO_UPCOMING_TEAM_GAME_IN_SCHEDULE" in grouped[0]["schedule_context_player_summaries"]
     assert grouped[0]["review_queue_reason"].startswith("AT_LEAST_ONE_PLAYER_TEAM_HAS_UPCOMING_SCHEDULED_GAME")
     assert grouped[1]["review_queue_rank"] == "2"
+
+
+
+def test_duplicate_source_passage_audit_flags_cross_url_exact_repeats_without_merging(tmp_path):
+    from nhl_research.nhl_article_player_mention_review_worksheet import (
+        DUPLICATE_SOURCE_REVIEW_FIELDS,
+    )
+
+    first = _row()
+    second = _row(
+        article_url="https://www.nhl.com/news/example?source=alternate",
+        source_record_id="article-alias:block-4",
+    )
+    source = tmp_path / "mentions.csv"
+    with source.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows([first, second])
+    duplicate_path = tmp_path / "duplicates.csv"
+    report = build_article_player_mention_review_worksheet(
+        source, tmp_path / "review.csv", tmp_path / "report.json",
+        duplicate_source_output_csv=duplicate_path,
+    )
+    with duplicate_path.open(newline="", encoding="utf-8") as handle:
+        duplicates = list(csv.DictReader(handle))
+    assert tuple(duplicates[0]) == DUPLICATE_SOURCE_REVIEW_FIELDS
+    assert report["potential_duplicate_source_passage_groups"] == 1
+    assert report["potential_duplicate_source_mentions"] == 2
+    assert report["duplicate_source_records_merged"] == 0
+    assert duplicates[0]["distinct_article_url_count"] == "2"
+    assert duplicates[0]["review_status"] == "UNREVIEWED"
+    assert duplicates[0]["duplicate_status"] == "POTENTIAL_DUPLICATE_SOURCE_PASSAGE"
