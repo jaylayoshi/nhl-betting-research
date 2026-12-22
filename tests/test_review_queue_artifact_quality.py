@@ -48,9 +48,9 @@ def test_validates_paired_player_identity_details(tmp_path):
 
 def test_rejects_missing_identity_pairing_column(tmp_path):
     path = tmp_path / "queue.csv"
-    _write_queue(path, [_row()], fields=sorted(REQUIRED_FIELDS - {
-        "matched_player_identity_details"
-    }))
+    fields = sorted(REQUIRED_FIELDS - {"matched_player_identity_details"})
+    row = {key: value for key, value in _row().items() if key in fields}
+    _write_queue(path, [row], fields=fields)
     with pytest.raises(ValueError, match="matched_player_identity_details"):
         validate_review_queue(path)
 
