@@ -405,6 +405,8 @@ def test_duplicate_source_passage_audit_flags_cross_url_exact_repeats_without_me
     second = _row(
         article_url="https://www.nhl.com/news/example?source=alternate",
         source_record_id="article-alias:block-4",
+        matched_player_name="Second Player",
+        matched_player_id="8480002",
     )
     source = tmp_path / "mentions.csv"
     with source.open("w", newline="", encoding="utf-8") as handle:
@@ -423,5 +425,8 @@ def test_duplicate_source_passage_audit_flags_cross_url_exact_repeats_without_me
     assert report["potential_duplicate_source_mentions"] == 2
     assert report["duplicate_source_records_merged"] == 0
     assert duplicates[0]["distinct_article_url_count"] == "2"
+    assert duplicates[0]["matched_player_names"] == "Example Player; Second Player"
+    assert duplicates[0]["matched_player_ids"] == "8480001; 8480002"
+    assert duplicates[0]["identity_match_statuses"] == "EXACT_NAME_MATCH"
     assert duplicates[0]["review_status"] == "UNREVIEWED"
     assert duplicates[0]["duplicate_status"] == "POTENTIAL_DUPLICATE_SOURCE_PASSAGE"
