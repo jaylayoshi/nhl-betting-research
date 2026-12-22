@@ -8,16 +8,17 @@ import json
 from pathlib import Path
 
 
-REQUIRED_FIELDS = {
+IDENTITY_FIELDS = {
     "matched_player_names",
     "matched_player_ids",
     "matched_player_identity_details",
     "identity_match_statuses",
-    "review_status",
 }
 
 
-def validate_review_queue(path: str | Path) -> dict[str, int | str]:
+def validate_review_queue(
+    path: str | Path, *, require_unreviewed_status: bool = True
+) -> dict[str, int | str]:
     artifact = Path(path)
     if not artifact.is_file():
         raise ValueError(f"Missing review queue artifact: {artifact}")
@@ -25,12 +26,13 @@ def validate_review_queue(path: str | Path) -> dict[str, int | str]:
     with artifact.open("r", newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         fields = set(reader.fieldnames or [])
-        missing = sorted(REQUIRED_FIELDS - fields)
+        missing = sorted(IDENTITY_FIELDS - fields)
         if missing:
             raise ValueError(
                 f"{artifact} is missing required columns: {', '.join(missing)}"
             )
-
+        if require_unreviewed_status and "review_status" not in fields:
+            raise ValueError(f"{artifact} is missing required column: review_status")
         rows = list(reader)
 
     missing_identity_details = [
@@ -45,18 +47,24 @@ def validate_review_queue(path: str | Path) -> dict[str, int | str]:
             f"on CSV line(s): {', '.join(missing_identity_details)}"
         )
 
-    non_unreviewed = [
-        str(index)
-        for index, row in enumerate(rows, start=2)
-        if row.get("review_status", "").strip() != "UNREVIEWED"
-    ]
-    if non_unreviewed:
-        raise ValueError(
-            f"{artifact} contains rows not marked UNREVIEWED on CSV line(s): "
-            f"{', '.join(non_unreviewed)}"
-        )
+    if "review_status" in fields:
+        non_unreviewed = [
+            str(index)
+            for index, row in enumerate(rows, start=2)
+            if row.get("review_status", "").strip() != "UNREVIEWED"
+        ]
+        if non_unreviewed:
+            raise ValueError(
+                f"{artifact} contains rows not marked UNREVIEWED on CSV line(s): "
+                f"{', '.join(non_unreviewed)}"
+            )
 
-    return {"path": str(artifact), "rows": len(rows), "status": "PASS"}
+    return {
+        "path": str(artifact),
+        "rows": len(rows),
+        "status": "PASS",
+        "review_status_column": "PRESENT" if "review_status" in fields else "IMPLICIT_QUEUE",
+    }
 
 
 def main() -> int:
@@ -66,9 +74,11 @@ def main() -> int:
     parser.add_argument("--report", required=True)
     args = parser.parse_args()
 
+    # The grouped queue is intentionally a ranked worklist with no decision
+    # column. The duplicate-source queue has an explicit UNREVIEWED status.
     results = [
-        validate_review_queue(args.grouped),
-        validate_review_queue(args.duplicate_source),
+        validate_review_queue(args.grouped, require_unreviewed_status=False),
+        validate_review_queue(args.duplicate_source, require_unreviewed_status=True),
     ]
     report = {
         "status": "PASS",
@@ -85,7 +95,11 @@ def main() -> int:
     )
     print(
         "Review queue artifact quality PASSED; "
-        + ", ".join(f"{item['path']} rows={item['rows']}" for item in results)
+        + ", ".join(
+            f"{item['path']} rows={item['rows']} "
+            f"review_status={item['review_status_column']}"
+            for item in results
+        )
     )
     return 0
 
