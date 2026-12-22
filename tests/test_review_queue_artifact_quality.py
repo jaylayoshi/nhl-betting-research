@@ -13,7 +13,7 @@ from nhl_research.review_queue_artifact_quality import (
 def _write_queue(path, rows, fields=None):
     fields = fields or sorted(IDENTITY_FIELDS | {"review_status"})
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(path=handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
 
