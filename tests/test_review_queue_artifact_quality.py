@@ -79,7 +79,9 @@ def test_rejects_reviewed_rows_in_unreviewed_queue(tmp_path):
 
 def test_rejects_missing_review_status_for_duplicate_queue(tmp_path):
     path = tmp_path / "queue.csv"
-    _write_queue(path, [_row()], fields=sorted(IDENTITY_FIELDS))
+    fields = sorted(IDENTITY_FIELDS)
+    row = {key: value for key, value in _row().items() if key in fields}
+    _write_queue(path, [row], fields=fields)
     with pytest.raises(ValueError, match="review_status"):
         validate_review_queue(path, require_unreviewed_status=True)
 
