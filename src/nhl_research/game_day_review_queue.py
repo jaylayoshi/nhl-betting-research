@@ -184,12 +184,12 @@ def build_game_day_review_queue(
             if minutes_until <= 0:
                 team_priority, team_action = "CLOSED", "NO_PREGAME_REVIEW"
                 team_reason = "Scheduled event has started; pregame review is closed"
-            elif minutes_until <= priority_window_hours * 60 and not team_evidence:
-                team_priority, team_action = "REVIEW_NOW", "CHECK_OFFICIAL_TEAM_LINEUP_SOURCE"
-                team_reason = "No approved player evidence is recorded for this team/game"
             elif capture_failed:
                 team_priority, team_action = "CHECK_SOURCE_COVERAGE", "RETRY_FAILED_ROSTER_CAPTURE"
                 team_reason = "Latest roster capture attempt failed: " + (coverage["latest_capture_error_type"] or "unknown error") + (": " + coverage["latest_capture_error_message"] if coverage["latest_capture_error_message"] else "")
+            elif minutes_until <= priority_window_hours * 60 and not team_evidence:
+                team_priority, team_action = "REVIEW_NOW", "CHECK_OFFICIAL_TEAM_LINEUP_SOURCE"
+                team_reason = "No approved player evidence is recorded for this team/game"
             elif team_evidence and stale_count:
                 team_priority, team_action = "REVIEW_BEFORE_GAME", "RECHECK_STALE_PLAYER_EVIDENCE"
                 team_reason = "One or more approved player observations are stale"
