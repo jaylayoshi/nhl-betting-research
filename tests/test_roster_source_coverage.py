@@ -56,8 +56,8 @@ def test_distinguishes_no_capture_missing_empty_and_populated(tmp_path):
     ]
     report = _run(tmp_path, history)
     assert report["source_coverage_status_counts"] == {
-        "POPULATED": 1, "EMPTY_ONLY": 1, "FIELD_NOT_AVAILABLE": 0, "NO_CAPTURE": 0,
-        "OUTSIDE_MONITOR_WINDOW": 0
+        "POPULATED": 1, "EMPTY_ONLY": 1, "FIELD_NOT_AVAILABLE": 0, "CAPTURE_FAILED": 0,
+        "NO_CAPTURE": 0, "OUTSIDE_MONITOR_WINDOW": 0
     }
     assert report["freshness_status_counts"]["FRESH"] == 2
     with (tmp_path / "coverage.csv").open(newline="", encoding="utf-8") as handle:
@@ -117,6 +117,41 @@ def test_latest_explicit_empty_roster_preserves_zero_counts(tmp_path):
     assert van["latest_listed_goalie_count"] == "0"
     assert edm["latest_listed_player_count"] == ""
 
+
+
+
+def test_latest_capture_failure_is_exposed_in_coverage(tmp_path):
+    schedule, history = _fixtures(tmp_path, [])
+    capture = tmp_path / "capture.csv"
+    _write(capture, ["game_id", "capture_status", "error_type", "error_message"], [{
+        "game_id": "2026020301", "capture_status": "CAPTURE_FAILED",
+        "error_type": "TimeoutError", "error_message": "NHL endpoint timed out",
+    }])
+    report = audit_roster_source_coverage(
+        schedule, history, tmp_path / "coverage.csv", tmp_path / "report.json",
+        now_utc=datetime(2026, 11, 21, 18, tzinfo=timezone.utc), capture_csv=capture,
+    )
+    assert report["capture_failure_count"] == 1
+    assert report["source_coverage_status_counts"]["CAPTURE_FAILED"] == 2
+    with (tmp_path / "coverage.csv").open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert all(r["latest_capture_attempt_status"] == "CAPTURE_FAILED" for r in rows)
+    assert all(r["latest_capture_error_type"] == "TimeoutError" for r in rows)
+    assert report["betting_status"] == "NO_BET"
+
+
+def test_successful_capture_is_not_a_capture_failure(tmp_path):
+    schedule, history = _fixtures(tmp_path, [])
+    capture = tmp_path / "capture.csv"
+    _write(capture, ["game_id", "capture_status", "error_type", "error_message"], [{
+        "game_id": "2026020301", "capture_status": "CAPTURED", "error_type": "", "error_message": "",
+    }])
+    report = audit_roster_source_coverage(
+        schedule, history, tmp_path / "coverage.csv", tmp_path / "report.json",
+        now_utc=datetime(2026, 11, 21, 18, tzinfo=timezone.utc), capture_csv=capture,
+    )
+    assert report["capture_failure_count"] == 0
+    assert report["source_coverage_status_counts"]["CAPTURE_FAILED"] == 0
 
 
 def test_unselected_game_beyond_capture_window_is_not_a_capture_failure(tmp_path):

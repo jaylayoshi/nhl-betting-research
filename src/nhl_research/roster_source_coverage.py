@@ -17,6 +17,8 @@ OUTPUT_FIELDS = (
     "latest_listed_player_count", "latest_listed_goalie_count",
     "minutes_since_latest_capture", "minutes_until_event",
     "source_coverage_status", "freshness_status", "team_source_list_change_count",
+    "capture_attempt_count", "capture_failure_count", "latest_capture_attempt_status",
+    "latest_capture_error_type", "latest_capture_error_message",
 )
 
 
@@ -47,6 +49,7 @@ def audit_roster_source_coverage(
     now_utc: datetime | None = None,
     stale_after_minutes: int = 60,
     monitor_window_hours: int = 12,
+    capture_csv: str | Path | None = None,
 ) -> dict[str, Any]:
     now = now_utc or datetime.now(timezone.utc)
     if now.tzinfo is None or now.utcoffset() is None or now.utcoffset().total_seconds() != 0:
@@ -72,6 +75,20 @@ def audit_roster_source_coverage(
             raise ValueError(f"Schedule row {n}: invalid home/away team identity")
         if row["game_state"].upper() == "FUT" and row["schedule_state"].upper() == "OK":
             games[gid] = row
+
+    capture_by_game: dict[str, list[dict[str, str]]] = {}
+    if capture_csv is not None:
+        capture_rows = _read(capture_csv)
+        required_capture = {"game_id", "capture_status", "error_type", "error_message"}
+        if capture_rows and not required_capture.issubset(capture_rows[0]):
+            raise ValueError("Roster capture CSV is missing required fields")
+        for number, row in enumerate(capture_rows, start=2):
+            gid = row["game_id"]
+            if gid not in games:
+                continue
+            if row["capture_status"] not in {"CAPTURED", "CAPTURE_FAILED"}:
+                raise ValueError(f"Capture row {number}: unsupported capture status")
+            capture_by_game.setdefault(gid, []).append(row)
 
     history = _read(history_csv)
     required_history = {"captured_at_utc", "game_id", "team_abbrev", "opponent_abbrev",
@@ -119,6 +136,10 @@ def audit_roster_source_coverage(
                     raise ValueError("Invalid roster player/goalie counts")
                 (populated if count > 0 else empty).append(row)
             latest = rows[-1] if rows else None
+            attempts = capture_by_game.get(gid, [])
+            failures = [r for r in attempts if r["capture_status"] == "CAPTURE_FAILED"]
+            latest_attempt = attempts[-1] if attempts else None
+            latest_attempt_status = latest_attempt["capture_status"] if latest_attempt else "NO_ATTEMPT_RECORDED"
             latest_status = (
                 "NOT_YET_AVAILABLE" if latest and latest["roster_spots_status"] == "NOT_YET_AVAILABLE"
                 else "AVAILABLE_NONEMPTY" if latest and int(latest["listed_player_count"]) > 0
@@ -133,12 +154,14 @@ def audit_roster_source_coverage(
                 coverage = "EMPTY_ONLY"
             elif missing:
                 coverage = "FIELD_NOT_AVAILABLE"
+            elif latest_attempt_status == "CAPTURE_FAILED":
+                coverage = "CAPTURE_FAILED"
             elif outside_capture_window:
                 coverage = "OUTSIDE_MONITOR_WINDOW"
             else:
                 coverage = "NO_CAPTURE"
             age = (now - _utc(latest["captured_at_utc"], "latest capture")).total_seconds() / 60 if latest else None
-            freshness = ("NOT_IN_WINDOW" if outside_capture_window else "NO_CAPTURE") if age is None else "STALE" if age > stale_after_minutes else "FRESH"
+            freshness = ("NOT_IN_WINDOW" if outside_capture_window else "CAPTURE_FAILED" if latest_attempt_status == "CAPTURE_FAILED" else "NO_CAPTURE") if age is None else "STALE" if age > stale_after_minutes else "FRESH"
             if latest and latest["roster_spots_status"] == "AVAILABLE":
                 latest_count = latest["listed_player_count"]
                 latest_goalies = latest["listed_goalie_count"]
@@ -161,6 +184,11 @@ def audit_roster_source_coverage(
                 "minutes_until_event": round(minutes_until, 2),
                 "source_coverage_status": coverage, "freshness_status": freshness,
                 "team_source_list_change_count": changes,
+                "capture_attempt_count": len(attempts),
+                "capture_failure_count": len(failures),
+                "latest_capture_attempt_status": latest_attempt_status,
+                "latest_capture_error_type": latest_attempt["error_type"] if latest_attempt_status == "CAPTURE_FAILED" else "",
+                "latest_capture_error_message": latest_attempt["error_message"] if latest_attempt_status == "CAPTURE_FAILED" else "",
             })
 
     target = Path(output_csv)
@@ -170,15 +198,17 @@ def audit_roster_source_coverage(
         writer.writeheader()
         writer.writerows(output)
     counts = {status: sum(r["source_coverage_status"] == status for r in output)
-              for status in ("POPULATED", "EMPTY_ONLY", "FIELD_NOT_AVAILABLE", "NO_CAPTURE", "OUTSIDE_MONITOR_WINDOW")}
+              for status in ("POPULATED", "EMPTY_ONLY", "FIELD_NOT_AVAILABLE", "CAPTURE_FAILED", "NO_CAPTURE", "OUTSIDE_MONITOR_WINDOW")}
     fresh_counts = {status: sum(r["freshness_status"] == status for r in output)
-                    for status in ("FRESH", "STALE", "NO_CAPTURE", "NOT_IN_WINDOW")}
+                    for status in ("FRESH", "STALE", "NO_CAPTURE", "CAPTURE_FAILED", "NOT_IN_WINDOW")}
     report = {
         "scheduled_games": len(games), "scheduled_team_game_rows": len(output),
         "stale_after_minutes": stale_after_minutes,
         "source_coverage_status_counts": counts,
         "freshness_status_counts": fresh_counts,
         "monitor_window_hours": monitor_window_hours,
+        "games_with_capture_failures": sum(any(r["capture_status"] == "CAPTURE_FAILED" for r in capture_by_game.get(gid, [])) for gid in games),
+        "capture_failure_count": sum(1 for attempts in capture_by_game.values() for r in attempts if r["capture_status"] == "CAPTURE_FAILED"),
         "games_with_any_populated_team_roster": sum(
             any(r["game_id"] == gid and r["source_coverage_status"] == "POPULATED" for r in output)
             for gid in games
@@ -211,10 +241,12 @@ def main() -> int:
     parser.add_argument("--report", default="data/processed/roster_source_coverage_report.json")
     parser.add_argument("--stale-after-minutes", type=int, default=60)
     parser.add_argument("--monitor-window-hours", type=int, default=12)
+    parser.add_argument("--capture", default=None, help="Current-run roster spot capture CSV, including failed attempts")
     args = parser.parse_args()
     report = audit_roster_source_coverage(args.schedule, args.history, args.output, args.report,
                                           stale_after_minutes=args.stale_after_minutes,
-                                          monitor_window_hours=args.monitor_window_hours)
+                                          monitor_window_hours=args.monitor_window_hours,
+                                          capture_csv=args.capture)
     print("NHL roster source coverage and freshness audit complete.")
     for key in ("scheduled_games", "scheduled_team_game_rows", "source_coverage_status_counts",
                 "freshness_status_counts", "monitor_window_hours", "games_with_any_populated_team_roster",

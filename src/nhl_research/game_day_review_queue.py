@@ -24,7 +24,9 @@ OUTPUT_FIELDS = (
     "roster_source_coverage_status", "roster_source_freshness_status",
     "latest_roster_spots_status", "latest_listed_player_count",
     "latest_listed_goalie_count", "latest_roster_capture_at_utc",
-    "team_source_list_change_count", "review_reason",
+    "team_source_list_change_count", "capture_attempt_count", "capture_failure_count",
+    "latest_capture_attempt_status", "latest_capture_error_type", "latest_capture_error_message",
+    "review_reason",
 )
 
 SCHEDULE_FIELDS = {
@@ -41,7 +43,8 @@ COVERAGE_FIELDS = {
     "minutes_until_event", "source_coverage_status", "freshness_status",
     "latest_roster_spots_status", "latest_listed_player_count",
     "latest_listed_goalie_count", "latest_capture_at_utc",
-    "team_source_list_change_count",
+    "team_source_list_change_count", "capture_attempt_count", "capture_failure_count",
+    "latest_capture_attempt_status", "latest_capture_error_type", "latest_capture_error_message",
 }
 PRIORITY_ORDER = {
     "REVIEW_NOW": 1,
@@ -176,10 +179,14 @@ def build_game_day_review_queue(
             }
             stale_count = sum(row["freshness_status"] == "STALE" for row in team_evidence)
             source_status = coverage["source_coverage_status"]
+            capture_failed = coverage["latest_capture_attempt_status"] == "CAPTURE_FAILED"
 
             if minutes_until <= 0:
                 team_priority, team_action = "CLOSED", "NO_PREGAME_REVIEW"
                 team_reason = "Scheduled event has started; pregame review is closed"
+            elif capture_failed:
+                team_priority, team_action = "CHECK_SOURCE_COVERAGE", "RETRY_FAILED_ROSTER_CAPTURE"
+                team_reason = "Latest roster capture attempt failed: " + (coverage["latest_capture_error_type"] or "unknown error") + (": " + coverage["latest_capture_error_message"] if coverage["latest_capture_error_message"] else "")
             elif minutes_until <= priority_window_hours * 60 and not team_evidence:
                 team_priority, team_action = "REVIEW_NOW", "CHECK_OFFICIAL_TEAM_LINEUP_SOURCE"
                 team_reason = "No approved player evidence is recorded for this team/game"
@@ -215,6 +222,11 @@ def build_game_day_review_queue(
                 "latest_listed_goalie_count": coverage["latest_listed_goalie_count"],
                 "latest_roster_capture_at_utc": coverage["latest_capture_at_utc"],
                 "team_source_list_change_count": coverage["team_source_list_change_count"],
+                "capture_attempt_count": coverage["capture_attempt_count"],
+                "capture_failure_count": coverage["capture_failure_count"],
+                "latest_capture_attempt_status": coverage["latest_capture_attempt_status"],
+                "latest_capture_error_type": coverage["latest_capture_error_type"],
+                "latest_capture_error_message": coverage["latest_capture_error_message"],
                 "queue_priority": team_priority, "review_action": team_action,
                 "review_reason": team_reason,
             }
@@ -273,6 +285,7 @@ def build_game_day_review_queue(
         "teams_without_approved_player_evidence": sum(row["approved_player_evidence_count"] == 0 for row in team_rows),
         "teams_with_stale_player_evidence": sum(row["stale_player_evidence_count"] > 0 for row in team_rows),
         "teams_requiring_immediate_human_review": sum(row["queue_priority"] == "REVIEW_NOW" for row in team_rows),
+        "teams_with_latest_roster_capture_failure": sum(row["latest_capture_attempt_status"] == "CAPTURE_FAILED" for row in team_rows),
         "status": "GAME_DAY_REVIEW_QUEUE_BUILT" if output else "NO_FUTURE_GAMES_TO_REVIEW",
         "betting_status": "NO_BET",
         "limitations": [

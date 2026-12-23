@@ -20,7 +20,8 @@ COVERAGE_FIELDS = [
     "minutes_until_event", "source_coverage_status", "freshness_status",
     "latest_roster_spots_status", "latest_listed_player_count",
     "latest_listed_goalie_count", "latest_capture_at_utc",
-    "team_source_list_change_count",
+    "team_source_list_change_count", "capture_attempt_count", "capture_failure_count",
+    "latest_capture_attempt_status", "latest_capture_error_type", "latest_capture_error_message",
 ]
 
 
@@ -48,7 +49,9 @@ def _coverage(team, opponent, status="POPULATED", freshness="FRESH", listed="20"
         "freshness_status": freshness, "latest_roster_spots_status": "AVAILABLE_NONEMPTY",
         "latest_listed_player_count": listed, "latest_listed_goalie_count": "2",
         "latest_capture_at_utc": "2026-11-21T17:00:00Z",
-        "team_source_list_change_count": "0",
+        "team_source_list_change_count": "0", "capture_attempt_count": "1",
+        "capture_failure_count": "0", "latest_capture_attempt_status": "CAPTURED",
+        "latest_capture_error_type": "", "latest_capture_error_message": "",
     }
 
 
@@ -143,6 +146,29 @@ def test_outside_monitor_window_is_not_misclassified_as_capture_failure(tmp_path
     team = next(row for row in rows if row["row_type"] == "TEAM")
     assert team["queue_priority"] == "MONITOR"
     assert team["roster_source_coverage_status"] == "OUTSIDE_MONITOR_WINDOW"
+
+
+
+def test_capture_failure_is_given_retry_action_and_reason(tmp_path):
+    failed = _coverage("VAN", "EDM")
+    failed.update({
+        "capture_attempt_count": "1", "capture_failure_count": "1",
+        "latest_capture_attempt_status": "CAPTURE_FAILED",
+        "latest_capture_error_type": "TimeoutError",
+        "latest_capture_error_message": "NHL endpoint timed out",
+    })
+    other = _coverage("EDM", "VAN")
+    other.update({
+        "capture_attempt_count": "1", "capture_failure_count": "0",
+        "latest_capture_attempt_status": "CAPTURED",
+        "latest_capture_error_type": "", "latest_capture_error_message": "",
+    })
+    _, rows = _run(tmp_path, [], [failed, other])
+    team = next(r for r in rows if r["row_type"] == "TEAM" and r["team_abbrev"] == "VAN")
+    assert team["review_action"] == "RETRY_FAILED_ROSTER_CAPTURE"
+    assert team["queue_priority"] == "CHECK_SOURCE_COVERAGE"
+    assert "TimeoutError" in team["review_reason"]
+    assert "NHL endpoint timed out" in team["review_reason"]
 
 
 def test_duplicate_game_player_evidence_is_rejected(tmp_path):
