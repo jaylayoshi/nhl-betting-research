@@ -180,3 +180,19 @@ def test_does_not_accept_non_american_non_integer_or_zero_prices():
 
     assert rows == []
     assert report["invalid_price_rows"] == 2
+
+
+@pytest.mark.parametrize("book_key", ["betrivers", "ballybet", "betparx", "caesars", "circa"])
+def test_accepts_documented_conventional_sportsbook_keys(book_key):
+    payload = _payload()
+    payload[0]["bookmakers"][0]["key"] = book_key
+
+    rows, report = collect_observations(
+        payload, SCHEDULE, captured_at="2026-11-21T18:05:00Z"
+    )
+
+    assert len(rows) == 2
+    assert {row["sportsbook"] for row in rows} == {book_key}
+    assert report["conventional_books_seen"] == [book_key]
+    assert report["excluded_book_quote_rows"] == 1
+    assert report["excluded_book_keys"] == ["prizepicks"]

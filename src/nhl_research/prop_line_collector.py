@@ -27,8 +27,12 @@ MARKETS = {"player_shots_on_goal": "player_sog", "goalie_saves": "player_saves"}
 # Explicit allowlist: exclude pick'em/DFS products and exchanges from American-odds
 # comparisons. A book not on this list is reported as excluded, not guessed.
 CONVENTIONAL_BOOKS = {
-    "bet365", "betmgm", "bovada", "draftkings", "fanatics", "fanduel",
-    "hardrock", "pinnacle", "thescorebet", "tonybet", "unibet",
+    # NHL player-prop books documented by PropLine. Caesars, bet365, and Circa
+    # are retained when returned by an entitled API plan; the collector does
+    # not assume that any particular subscription tier includes them.
+    "ballybet", "bet365", "betmgm", "betparx", "bovada", "caesars",
+    "circa", "draftkings", "fanatics", "fanduel", "hardrock",
+    "pinnacle", "betrivers", "thescorebet", "tonybet", "unibet",
 }
 TIMEOUT_SECONDS = 30
 OUTPUT_FIELDS = [
