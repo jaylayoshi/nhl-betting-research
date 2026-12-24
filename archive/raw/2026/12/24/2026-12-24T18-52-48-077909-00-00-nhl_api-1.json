@@ -1,0 +1,3400 @@
+{
+  "event_id": null,
+  "payload": {
+    "gameWeek": [
+      {
+        "date": "2026-12-24",
+        "datePromo": [],
+        "dayAbbrev": "THU",
+        "games": [],
+        "numberOfGames": 0
+      },
+      {
+        "date": "2026-12-25",
+        "datePromo": [],
+        "dayAbbrev": "FRI",
+        "games": [],
+        "numberOfGames": 0
+      },
+      {
+        "date": "2026-12-26",
+        "datePromo": [],
+        "dayAbbrev": "SAT",
+        "games": [
+          {
+            "awayTeam": {
+              "abbrev": "TBL",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Lightning"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+              "id": 14,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+              "placeName": {
+                "default": "Tampa Bay"
+              },
+              "placeNameWithPreposition": {
+                "default": "Tampa Bay",
+                "fr": "de Tampa Bay"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/TBL/20262027/TBL-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/tbl-vs-fla/2026/12/26/2026020601",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "FLA",
+              "commonName": {
+                "default": "Panthers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+              "homeSplitSquad": false,
+              "id": 13,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+              "placeName": {
+                "default": "Florida",
+                "fr": "Floride"
+              },
+              "placeNameWithPreposition": {
+                "default": "Florida",
+                "fr": "de la Floride"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/FLA/20262027/FLA-radio.m3u8"
+            },
+            "id": 2026020601,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-26T23:00:00Z",
+            "ticketsLink": "https://seatgeek.com/florida-panthers-tickets/12-26-2026-sunrise-florida-amerant-bank-arena/nhl/18362741?aid=15999&pid=web&rid=80426&utm_medium=partnership&utm_source=panthers_ticketing&utm_campaign=web",
+            "ticketsLinkFr": "https://seatgeek.com/florida-panthers-tickets/12-26-2026-sunrise-florida-amerant-bank-arena/nhl/18362741?aid=15999&pid=web&rid=80426&utm_medium=partnership&utm_source=panthers_ticketing&utm_campaign=web",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 581,
+                "market": "A",
+                "network": "The Spot",
+                "sequenceNumber": 223
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "H",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "Amerant Bank Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "NYI",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Islanders"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+              "id": 2,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+              "placeName": {
+                "default": "New York"
+              },
+              "placeNameWithPreposition": {
+                "default": "New York",
+                "fr": "de New York"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NYI/20262027/NYI-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/nyi-vs-bos/2026/12/26/2026020602",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "BOS",
+              "commonName": {
+                "default": "Bruins"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+              "homeSplitSquad": false,
+              "id": 6,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+              "placeName": {
+                "default": "Boston"
+              },
+              "placeNameWithPreposition": {
+                "default": "Boston",
+                "fr": "de Boston"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/BOS/20262027/BOS-radio.m3u8"
+            },
+            "id": 2026020602,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/010064EDC5547BDA?brand=nhl&wt.mc_id=NHL_LEAGUE_BOS_SCHED_PG_GM23&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BOS&utm_content=SCHED_PG_GM23",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/010064EDC5547BDA?brand=nhl&wt.mc_id=NHL_LEAGUE_BOS_SCHED_PG_GM23&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BOS&utm_content=SCHED_PG_GM23",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 31,
+                "market": "H",
+                "network": "NESN",
+                "sequenceNumber": 418
+              },
+              {
+                "countryCode": "US",
+                "id": 409,
+                "market": "A",
+                "network": "MSGSN",
+                "sequenceNumber": 424
+              }
+            ],
+            "venue": {
+              "default": "TD Garden"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "NJD",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Devils"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+              "id": 1,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+              "placeName": {
+                "default": "New Jersey"
+              },
+              "placeNameWithPreposition": {
+                "default": "New Jersey",
+                "fr": "du New Jersey"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NJD/20262027/NJD-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/njd-vs-buf/2026/12/26/2026020603",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "BUF",
+              "commonName": {
+                "default": "Sabres"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+              "homeSplitSquad": false,
+              "id": 7,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+              "placeName": {
+                "default": "Buffalo"
+              },
+              "placeNameWithPreposition": {
+                "default": "Buffalo",
+                "fr": "de Buffalo"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/BUF/20262027/BUF-radio.m3u8"
+            },
+            "id": 2026020603,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/000064EFCB5E80E1?brand=nhl&wt.mc_id=NHL_LEAGUE_BUF_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BUF&utm_content=SCHED_PG_GM18",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/000064EFCB5E80E1?brand=nhl&wt.mc_id=NHL_LEAGUE_BUF_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BUF&utm_content=SCHED_PG_GM18",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 28,
+                "market": "H",
+                "network": "MSG-B",
+                "sequenceNumber": 405
+              },
+              {
+                "countryCode": "US",
+                "id": 27,
+                "market": "A",
+                "network": "MSG",
+                "sequenceNumber": 430
+              }
+            ],
+            "venue": {
+              "default": "KeyBank Center"
+            },
+            "venueTimezone": "America/New_York",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "TOR",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Maple Leafs"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+              "id": 10,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+              "placeName": {
+                "default": "Toronto"
+              },
+              "placeNameWithPreposition": {
+                "default": "Toronto",
+                "fr": "de Toronto"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/TOR/20262027/TOR-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/tor-vs-mtl/2026/12/26/2026020604",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "MTL",
+              "commonName": {
+                "default": "Canadiens"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+              "homeSplitSquad": false,
+              "id": 8,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+              "placeName": {
+                "default": "Montréal"
+              },
+              "placeNameWithPreposition": {
+                "default": "Montréal",
+                "fr": "de Montréal"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/MTL/20262027/MTL-radio.m3u8"
+            },
+            "id": 2026020604,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/310064FACAFA87E1?lang=en-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCHED_PG_GM20&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCHED_PG_GM20",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/310064FACAFA87E1?lang=fr-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCHED_PG_GM20&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCHED_PG_GM20",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 282,
+                "market": "N",
+                "network": "SN",
+                "sequenceNumber": 21
+              },
+              {
+                "countryCode": "CA",
+                "id": 281,
+                "market": "N",
+                "network": "TVAS",
+                "sequenceNumber": 120
+              }
+            ],
+            "venue": {
+              "default": "Centre Bell"
+            },
+            "venueTimezone": "America/Montreal",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "PIT",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Penguins"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+              "id": 5,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+              "placeName": {
+                "default": "Pittsburgh"
+              },
+              "placeNameWithPreposition": {
+                "default": "Pittsburgh",
+                "fr": "de Pittsburgh"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/PIT/20262027/PIT-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/pit-vs-car/2026/12/26/2026020606",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "CAR",
+              "commonName": {
+                "default": "Hurricanes"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+              "homeSplitSquad": false,
+              "id": 12,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+              "placeName": {
+                "default": "Carolina",
+                "fr": "Caroline"
+              },
+              "placeNameWithPreposition": {
+                "default": "Carolina",
+                "fr": "de la Caroline"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CAR/20262027/CAR-radio.m3u8"
+            },
+            "id": 2026020606,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/2D0064F4BD91D242?brand=nhl&wt.mc_id=NHL_LEAGUE_CAR_SCHED_PG_GM17&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CAR&utm_content=SCHED_PG_GM17",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/2D0064F4BD91D242?brand=nhl&wt.mc_id=NHL_LEAGUE_CAR_SCHED_PG_GM17&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CAR&utm_content=SCHED_PG_GM17",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 754,
+                "market": "H",
+                "network": "HHN",
+                "sequenceNumber": 207
+              },
+              {
+                "countryCode": "US",
+                "id": 784,
+                "market": "H",
+                "network": "WRAL",
+                "sequenceNumber": 212
+              },
+              {
+                "countryCode": "US",
+                "id": 528,
+                "market": "A",
+                "network": "SN-PIT",
+                "sequenceNumber": 397
+              },
+              {
+                "countryCode": "US",
+                "id": 646,
+                "market": "H",
+                "network": "CARNHL",
+                "sequenceNumber": 434
+              }
+            ],
+            "venue": {
+              "default": "Lenovo Center"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "DET",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Red Wings"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+              "id": 17,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+              "placeName": {
+                "default": "Detroit"
+              },
+              "placeNameWithPreposition": {
+                "default": "Detroit",
+                "fr": "de Detroit"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/DET/20262027/DET-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/det-vs-nsh/2026/12/26/2026020607",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "NSH",
+              "commonName": {
+                "default": "Predators"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+              "homeSplitSquad": false,
+              "id": 18,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+              "placeName": {
+                "default": "Nashville"
+              },
+              "placeNameWithPreposition": {
+                "default": "Nashville",
+                "fr": "de Nashville"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NSH/20262027/NSH-radio.m3u8"
+            },
+            "id": 2026020607,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/1B006507F04AE51E?brand=nhl&wt.mc_id=NHL_LEAGUE_NSH_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_NSH&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/1B006507F04AE51E?brand=nhl&wt.mc_id=NHL_LEAGUE_NSH_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_NSH&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 645,
+                "market": "A",
+                "network": "DSN",
+                "sequenceNumber": 204
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "H",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "Bridgestone Arena"
+            },
+            "venueTimezone": "US/Central",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "WPG",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Jets"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+              "id": 52,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+              "placeName": {
+                "default": "Winnipeg"
+              },
+              "placeNameWithPreposition": {
+                "default": "Winnipeg",
+                "fr": "de Winnipeg"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/WPG/20262027/WPG-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/wpg-vs-min/2026/12/26/2026020608",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "MIN",
+              "commonName": {
+                "default": "Wild"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+              "homeSplitSquad": false,
+              "id": 30,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+              "placeName": {
+                "default": "Minnesota"
+              },
+              "placeNameWithPreposition": {
+                "default": "Minnesota",
+                "fr": "du Minnesota"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/MIN/20262027/MIN-radio.m3u8"
+            },
+            "id": 2026020608,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T00:00:00Z",
+            "ticketsLink": "https://mnwild.co/gwi7xido",
+            "ticketsLinkFr": "https://mnwild.co/gwi7xido",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 289,
+                "market": "N",
+                "network": "SNW",
+                "sequenceNumber": 34
+              },
+              {
+                "countryCode": "US",
+                "id": 758,
+                "market": "H",
+                "network": "Wild+",
+                "sequenceNumber": 211
+              },
+              {
+                "countryCode": "US",
+                "id": 648,
+                "market": "H",
+                "network": "MINNHL",
+                "sequenceNumber": 436
+              }
+            ],
+            "venue": {
+              "default": "Grand Casino Arena"
+            },
+            "venueTimezone": "US/Central",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "CBJ",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Blue Jackets"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+              "id": 29,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+              "placeName": {
+                "default": "Columbus"
+              },
+              "placeNameWithPreposition": {
+                "default": "Columbus",
+                "fr": "de Columbus"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CBJ/20262027/CBJ-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/cbj-vs-wsh/2026/12/26/2026020605",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "WSH",
+              "commonName": {
+                "default": "Capitals"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_dark.svg",
+              "homeSplitSquad": false,
+              "id": 15,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+              "placeName": {
+                "default": "Washington"
+              },
+              "placeNameWithPreposition": {
+                "default": "Washington",
+                "fr": "de Washington"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/WSH/20262027/WSH-radio.m3u8"
+            },
+            "id": 2026020605,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T01:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/150064F03616E616?brand=nhl&wt.mc_id=NHL_LEAGUE_WSH_SCHED_PG_GM19&utm_source=league_schedulepage&utm_medium=web_organic&utm_campaign=2627sgb_ca1226cj",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/150064F03616E616?brand=nhl&wt.mc_id=NHL_LEAGUE_WSH_SCHED_PG_GM19&utm_source=league_schedulepage&utm_medium=web_organic&utm_campaign=2627sgb_ca1226cj",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 755,
+                "market": "A",
+                "network": "CBJHN",
+                "sequenceNumber": 229
+              },
+              {
+                "countryCode": "US",
+                "id": 517,
+                "market": "H",
+                "network": "MNMT",
+                "sequenceNumber": 409
+              },
+              {
+                "countryCode": "US",
+                "id": 647,
+                "market": "A",
+                "network": "CBJNHL",
+                "sequenceNumber": 435
+              }
+            ],
+            "venue": {
+              "default": "Capital One Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "VAN",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Canucks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+              "id": 23,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+              "placeName": {
+                "default": "Vancouver"
+              },
+              "placeNameWithPreposition": {
+                "default": "Vancouver",
+                "fr": "de Vancouver"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/VAN/20262027/VAN-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/van-vs-cgy/2026/12/26/2026020609",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "CGY",
+              "commonName": {
+                "default": "Flames"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+              "homeSplitSquad": false,
+              "id": 20,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+              "placeName": {
+                "default": "Calgary"
+              },
+              "placeNameWithPreposition": {
+                "default": "Calgary",
+                "fr": "de Calgary"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CGY/20262027/CGY-radio.m3u8"
+            },
+            "id": 2026020609,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T03:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/110064FCB28065A6?brand=nhl&wt.mc_id=NHL_LEAGUE_CGY_SCHED_PG_GM17&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_CGY&utm_content=SCHED_PG_GM17",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/110064FCB28065A6?brand=nhl&wt.mc_id=NHL_LEAGUE_CGY_SCHED_PG_GM17&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_CGY&utm_content=SCHED_PG_GM17",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 282,
+                "market": "N",
+                "network": "SN",
+                "sequenceNumber": 107
+              }
+            ],
+            "venue": {
+              "default": "Scotiabank Saddledome"
+            },
+            "venueTimezone": "America/Edmonton",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "UTA",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Mammoth"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+              "id": 68,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+              "placeName": {
+                "default": "Utah"
+              },
+              "placeNameWithPreposition": {
+                "default": "Utah",
+                "fr": "de l'Utah"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/UTA/20262027/UTA-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/uta-vs-lak/2026/12/26/2026020610",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "LAK",
+              "commonName": {
+                "default": "Kings"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+              "homeSplitSquad": false,
+              "id": 26,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+              "placeName": {
+                "default": "Los Angeles"
+              },
+              "placeNameWithPreposition": {
+                "default": "Los Angeles",
+                "fr": "de Los Angeles"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/LAK/20262027/LAK-radio.m3u8"
+            },
+            "id": 2026020610,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T03:00:00Z",
+            "ticketsLink": "https://www.axs.com/events/1457753/la-kings-vs-utah-mammoth-tickets?skin=lakings&cpch=LAKSCHEDNHL&cpdn=website&cpdate=LAK261226&cpsrc=single-game&utm_source=LAKSCHEDNHL&utm_medium=NHLwebsite&utm_campaign=single-game&utm_content=LAK261226&tags=LAKWEB",
+            "ticketsLinkFr": "https://www.axs.com/events/1457753/la-kings-vs-utah-mammoth-tickets?skin=lakings&cpch=LAKSCHEDNHL&cpdn=website&cpdate=LAK261226&cpsrc=single-game&utm_source=LAKSCHEDNHL&utm_medium=NHLwebsite&utm_campaign=single-game&utm_content=LAK261226&tags=LAKWEB",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 651,
+                "market": "H",
+                "network": "ABTV ",
+                "sequenceNumber": 202
+              },
+              {
+                "countryCode": "US",
+                "id": 783,
+                "market": "A",
+                "network": "Mammoth+",
+                "sequenceNumber": 210
+              },
+              {
+                "countryCode": "US",
+                "id": 558,
+                "market": "A",
+                "network": "Utah16",
+                "sequenceNumber": 394
+              }
+            ],
+            "venue": {
+              "default": "Crypto.com Arena"
+            },
+            "venueTimezone": "America/Los_Angeles",
+            "venueUTCOffset": "-08:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "VGK",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Golden Knights"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+              "id": 54,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+              "placeName": {
+                "default": "Vegas"
+              },
+              "placeNameWithPreposition": {
+                "default": "Vegas",
+                "fr": "de Vegas"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/VGK/20262027/VGK-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/vgk-vs-sjs/2026/12/26/2026020611",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "SJS",
+              "commonName": {
+                "default": "Sharks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+              "homeSplitSquad": false,
+              "id": 28,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+              "placeName": {
+                "default": "San Jose"
+              },
+              "placeNameWithPreposition": {
+                "default": "San Jose",
+                "fr": "de San Jose"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/SJS/20262027/SJS-radio.m3u8"
+            },
+            "id": 2026020611,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T03:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/1C0064E79B1C9C4D?brand=nhl&wt.mc_id=NHL_LEAGUE_SJS_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_SJS&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/1C0064E79B1C9C4D?brand=nhl&wt.mc_id=NHL_LEAGUE_SJS_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_SJS&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 291,
+                "market": "N",
+                "network": "TVAS2",
+                "sequenceNumber": 121
+              },
+              {
+                "countryCode": "US",
+                "id": 314,
+                "market": "H",
+                "network": "NBCSCA",
+                "sequenceNumber": 406
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "A",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "SAP Center at San Jose",
+              "es": "SAP Center en San Jose",
+              "fr": "SAP Center de San Jose"
+            },
+            "venueTimezone": "US/Pacific",
+            "venueUTCOffset": "-08:00"
+          }
+        ],
+        "numberOfGames": 11
+      },
+      {
+        "date": "2026-12-27",
+        "datePromo": [],
+        "dayAbbrev": "SUN",
+        "games": [
+          {
+            "awayTeam": {
+              "abbrev": "PHI",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Flyers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+              "id": 4,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+              "placeName": {
+                "default": "Philadelphia",
+                "fr": "Philadelphie"
+              },
+              "placeNameWithPreposition": {
+                "default": "Philadelphia",
+                "fr": "de Philadelphie"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/PHI/20262027/PHI-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/phi-vs-chi/2026/12/27/2026020612",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "CHI",
+              "commonName": {
+                "default": "Blackhawks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+              "homeSplitSquad": false,
+              "id": 16,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+              "placeName": {
+                "default": "Chicago"
+              },
+              "placeNameWithPreposition": {
+                "default": "Chicago",
+                "fr": "de Chicago"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CHI/20262027/CHI-radio.m3u8"
+            },
+            "id": 2026020612,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T20:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/040064F0908378C9?brand=nhl&wt.mc_id=NHL_LEAGUE_CHI_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CHI&utm_content=SCHED_PG_GM18",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/040064F0908378C9?brand=nhl&wt.mc_id=NHL_LEAGUE_CHI_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CHI&utm_content=SCHED_PG_GM18",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 282,
+                "market": "N",
+                "network": "SN",
+                "sequenceNumber": 107
+              },
+              {
+                "countryCode": "CA",
+                "id": 281,
+                "market": "N",
+                "network": "TVAS",
+                "sequenceNumber": 120
+              },
+              {
+                "countryCode": "US",
+                "id": 551,
+                "market": "H",
+                "network": "CHSN",
+                "sequenceNumber": 267
+              },
+              {
+                "countryCode": "US",
+                "id": 322,
+                "market": "A",
+                "network": "NBCSP",
+                "sequenceNumber": 402
+              }
+            ],
+            "venue": {
+              "default": "United Center"
+            },
+            "venueTimezone": "America/Chicago",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "NYR",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Rangers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+              "id": 3,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+              "placeName": {
+                "default": "New York"
+              },
+              "placeNameWithPreposition": {
+                "default": "New York",
+                "fr": "de New York"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NYR/20262027/NYR-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/nyr-vs-stl/2026/12/27/2026020614",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "STL",
+              "commonName": {
+                "default": "Blues"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+              "homeSplitSquad": false,
+              "id": 19,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+              "placeName": {
+                "default": "St. Louis"
+              },
+              "placeNameWithPreposition": {
+                "default": "St. Louis",
+                "fr": "de St. Louis"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/STL/20262027/STL-radio.m3u8"
+            },
+            "id": 2026020614,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T22:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/060064EECE591C18?brand=nhl&wt.mc_id=NHL_LEAGUE_STL_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_STL&utm_content=SCHED_PG_GM21",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/060064EECE591C18?brand=nhl&wt.mc_id=NHL_LEAGUE_STL_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_STL&utm_content=SCHED_PG_GM21",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 549,
+                "market": "N",
+                "network": "SN+",
+                "sequenceNumber": 117
+              },
+              {
+                "countryCode": "US",
+                "id": 650,
+                "market": "H",
+                "network": "BN+",
+                "sequenceNumber": 203
+              },
+              {
+                "countryCode": "US",
+                "id": 55,
+                "market": "A",
+                "network": "MSG 2",
+                "sequenceNumber": 429
+              },
+              {
+                "countryCode": "US",
+                "id": 649,
+                "market": "H",
+                "network": "STLNHL",
+                "sequenceNumber": 437
+              }
+            ],
+            "venue": {
+              "default": "Enterprise Center"
+            },
+            "venueTimezone": "US/Central",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "EDM",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Oilers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+              "id": 22,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+              "placeName": {
+                "default": "Edmonton"
+              },
+              "placeNameWithPreposition": {
+                "default": "Edmonton",
+                "fr": "d'Edmonton"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/EDM/20262027/EDM-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/edm-vs-cbj/2026/12/27/2026020613",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "CBJ",
+              "commonName": {
+                "default": "Blue Jackets"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+              "homeSplitSquad": false,
+              "id": 29,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+              "placeName": {
+                "default": "Columbus"
+              },
+              "placeNameWithPreposition": {
+                "default": "Columbus",
+                "fr": "de Columbus"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CBJ/20262027/CBJ-radio.m3u8"
+            },
+            "id": 2026020613,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-27T23:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/050064EDDC7CD7CF?brand=nhl&wt.mc_id=NHL_LEAGUE_CBJ_SCHED_PG_GM21&utm_source=web_schedule&utm_medium=NHL.com&utm_campaign=NHL_LEAGUE_CBJ&utm_content=SCHED_PG_GM21",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/050064EDDC7CD7CF?brand=nhl&wt.mc_id=NHL_LEAGUE_CBJ_SCHED_PG_GM21&utm_source=web_schedule&utm_medium=NHL.com&utm_campaign=NHL_LEAGUE_CBJ&utm_content=SCHED_PG_GM21",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 282,
+                "market": "N",
+                "network": "SN",
+                "sequenceNumber": 107
+              },
+              {
+                "countryCode": "US",
+                "id": 755,
+                "market": "H",
+                "network": "CBJHN",
+                "sequenceNumber": 229
+              },
+              {
+                "countryCode": "US",
+                "id": 647,
+                "market": "H",
+                "network": "CBJNHL",
+                "sequenceNumber": 435
+              }
+            ],
+            "venue": {
+              "default": "Nationwide Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "DAL",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Stars"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+              "id": 25,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+              "placeName": {
+                "default": "Dallas"
+              },
+              "placeNameWithPreposition": {
+                "default": "Dallas",
+                "fr": "de Dallas"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/DAL/20262027/DAL-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/dal-vs-mtl/2026/12/27/2026020615",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "MTL",
+              "commonName": {
+                "default": "Canadiens"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+              "homeSplitSquad": false,
+              "id": 8,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+              "placeName": {
+                "default": "Montréal"
+              },
+              "placeNameWithPreposition": {
+                "default": "Montréal",
+                "fr": "de Montréal"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/MTL/20262027/MTL-radio.m3u8"
+            },
+            "id": 2026020615,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-28T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/310064FACB0087EC?lang=en-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCHED_PG_GM21",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/310064FACB0087EC?lang=fr-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCHED_PG_GM21",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 131,
+                "market": "H",
+                "network": "TSN2",
+                "sequenceNumber": 112
+              },
+              {
+                "countryCode": "CA",
+                "id": 33,
+                "market": "H",
+                "network": "RDS",
+                "sequenceNumber": 145
+              },
+              {
+                "countryCode": "US",
+                "id": 652,
+                "market": "A",
+                "network": "Prime Video",
+                "sequenceNumber": 331
+              }
+            ],
+            "venue": {
+              "default": "Centre Bell"
+            },
+            "venueTimezone": "America/Montreal",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "BOS",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Bruins"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+              "id": 6,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+              "placeName": {
+                "default": "Boston"
+              },
+              "placeNameWithPreposition": {
+                "default": "Boston",
+                "fr": "de Boston"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/BOS/20262027/BOS-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/bos-vs-njd/2026/12/27/2026020616",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "NJD",
+              "commonName": {
+                "default": "Devils"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+              "homeSplitSquad": false,
+              "id": 1,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+              "placeName": {
+                "default": "New Jersey"
+              },
+              "placeNameWithPreposition": {
+                "default": "New Jersey",
+                "fr": "du New Jersey"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NJD/20262027/NJD-radio.m3u8"
+            },
+            "id": 2026020616,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-28T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/020064F091FB9D6C?brand=nhl&wt.mc_id=NHL_LEAGUE_NJD_SCHED_PG_GM22&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_NJD&utm_content=SCHED_PG_GM22",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/020064F091FB9D6C?brand=nhl&wt.mc_id=NHL_LEAGUE_NJD_SCHED_PG_GM22&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_NJD&utm_content=SCHED_PG_GM22",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 31,
+                "market": "A",
+                "network": "NESN",
+                "sequenceNumber": 418
+              },
+              {
+                "countryCode": "US",
+                "id": 409,
+                "market": "H",
+                "network": "MSGSN",
+                "sequenceNumber": 424
+              }
+            ],
+            "venue": {
+              "default": "Prudential Center"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "OTT",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Senators",
+                "fr": "Sénateurs"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+              "id": 9,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+              "placeName": {
+                "default": "Ottawa"
+              },
+              "placeNameWithPreposition": {
+                "default": "Ottawa",
+                "fr": "d'Ottawa"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/OTT/20262027/OTT-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/ott-vs-nyi/2026/12/27/2026020617",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "NYI",
+              "commonName": {
+                "default": "Islanders"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+              "homeSplitSquad": false,
+              "id": 2,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+              "placeName": {
+                "default": "New York"
+              },
+              "placeNameWithPreposition": {
+                "default": "New York",
+                "fr": "de New York"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NYI/20262027/NYI-radio.m3u8"
+            },
+            "id": 2026020617,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-28T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/300064E2D2AC6232?brand=nhl&wt.mc_id=NHL_LEAGUE_NYI_SCHED_PG_GM20&utm_source=nhl_website&utm_medium=leagueschedule&utm_campaign=NHL_LEAGUE_NYI&utm_content=SCHED_PG_GM20",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/300064E2D2AC6232?brand=nhl&wt.mc_id=NHL_LEAGUE_NYI_SCHED_PG_GM20&utm_source=nhl_website&utm_medium=leagueschedule&utm_campaign=NHL_LEAGUE_NYI&utm_content=SCHED_PG_GM20",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 294,
+                "market": "A",
+                "network": "TSN5",
+                "sequenceNumber": 135
+              },
+              {
+                "countryCode": "US",
+                "id": 410,
+                "market": "H",
+                "network": "MSGSN2",
+                "sequenceNumber": 419
+              }
+            ],
+            "venue": {
+              "default": "UBS Arena"
+            },
+            "venueTimezone": "America/New_York",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "COL",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Avalanche"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+              "id": 21,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+              "placeName": {
+                "default": "Colorado"
+              },
+              "placeNameWithPreposition": {
+                "default": "Colorado",
+                "fr": "du Colorado"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/COL/20262027/COL-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/col-vs-ana/2026/12/27/2026020618",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "ANA",
+              "commonName": {
+                "default": "Ducks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+              "homeSplitSquad": false,
+              "id": 24,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+              "placeName": {
+                "default": "Anaheim"
+              },
+              "placeNameWithPreposition": {
+                "default": "Anaheim",
+                "fr": "d'Anaheim"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/ANA/20262027/ANA-radio.m3u8"
+            },
+            "id": 2026020618,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-28T01:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/090064EA32668D61?brand=nhl&wt.mc_id=NHL_LEAGUE_ANA_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_ANA&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/090064EA32668D61?brand=nhl&wt.mc_id=NHL_LEAGUE_ANA_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_ANA&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 284,
+                "market": "N",
+                "network": "SN1",
+                "sequenceNumber": 113
+              },
+              {
+                "countryCode": "US",
+                "id": 652,
+                "market": "H",
+                "network": "Prime Video",
+                "sequenceNumber": 331
+              },
+              {
+                "countryCode": "US",
+                "id": 557,
+                "market": "H",
+                "network": "KTTV",
+                "sequenceNumber": 364
+              },
+              {
+                "countryCode": "US",
+                "id": 47,
+                "market": "A",
+                "network": "ALT2",
+                "sequenceNumber": 421
+              }
+            ],
+            "venue": {
+              "default": "Honda Center"
+            },
+            "venueTimezone": "America/Los_Angeles",
+            "venueUTCOffset": "-08:00"
+          }
+        ],
+        "numberOfGames": 7
+      },
+      {
+        "date": "2026-12-28",
+        "datePromo": [],
+        "dayAbbrev": "MON",
+        "games": [
+          {
+            "awayTeam": {
+              "abbrev": "VGK",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Golden Knights"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+              "id": 54,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+              "placeName": {
+                "default": "Vegas"
+              },
+              "placeNameWithPreposition": {
+                "default": "Vegas",
+                "fr": "de Vegas"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/VGK/20262027/VGK-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/vgk-vs-min/2026/12/28/2026020619",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "MIN",
+              "commonName": {
+                "default": "Wild"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+              "homeSplitSquad": false,
+              "id": 30,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+              "placeName": {
+                "default": "Minnesota"
+              },
+              "placeNameWithPreposition": {
+                "default": "Minnesota",
+                "fr": "du Minnesota"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/MIN/20262027/MIN-radio.m3u8"
+            },
+            "id": 2026020619,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-28T19:00:00Z",
+            "ticketsLink": "https://mnwild.co/7qwbi3xb",
+            "ticketsLinkFr": "https://mnwild.co/7qwbi3xb",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 329,
+                "market": "N",
+                "network": "ESPN+",
+                "sequenceNumber": 16
+              },
+              {
+                "countryCode": "CA",
+                "id": 282,
+                "market": "N",
+                "network": "SN",
+                "sequenceNumber": 107
+              },
+              {
+                "countryCode": "CA",
+                "id": 281,
+                "market": "N",
+                "network": "TVAS",
+                "sequenceNumber": 120
+              },
+              {
+                "countryCode": "US",
+                "id": 758,
+                "market": "H",
+                "network": "Wild+",
+                "sequenceNumber": 211
+              },
+              {
+                "countryCode": "US",
+                "id": 648,
+                "market": "H",
+                "network": "MINNHL",
+                "sequenceNumber": 436
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "A",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "Grand Casino Arena"
+            },
+            "venueTimezone": "US/Central",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "DET",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Red Wings"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+              "id": 17,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+              "placeName": {
+                "default": "Detroit"
+              },
+              "placeNameWithPreposition": {
+                "default": "Detroit",
+                "fr": "de Detroit"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/DET/20262027/DET-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/det-vs-buf/2026/12/28/2026020620",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "BUF",
+              "commonName": {
+                "default": "Sabres"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+              "homeSplitSquad": false,
+              "id": 7,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+              "placeName": {
+                "default": "Buffalo"
+              },
+              "placeNameWithPreposition": {
+                "default": "Buffalo",
+                "fr": "de Buffalo"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/BUF/20262027/BUF-radio.m3u8"
+            },
+            "id": 2026020620,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-29T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/000064EFCB6380FB?brand=nhl&wt.mc_id=NHL_LEAGUE_BUF_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BUF&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/000064EFCB6380FB?brand=nhl&wt.mc_id=NHL_LEAGUE_BUF_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BUF&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 645,
+                "market": "A",
+                "network": "DSN",
+                "sequenceNumber": 204
+              },
+              {
+                "countryCode": "US",
+                "id": 28,
+                "market": "H",
+                "network": "MSG-B",
+                "sequenceNumber": 405
+              }
+            ],
+            "venue": {
+              "default": "KeyBank Center"
+            },
+            "venueTimezone": "America/New_York",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "NSH",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Predators"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+              "id": 18,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+              "placeName": {
+                "default": "Nashville"
+              },
+              "placeNameWithPreposition": {
+                "default": "Nashville",
+                "fr": "de Nashville"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NSH/20262027/NSH-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/nsh-vs-fla/2026/12/28/2026020621",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "FLA",
+              "commonName": {
+                "default": "Panthers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+              "homeSplitSquad": false,
+              "id": 13,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+              "placeName": {
+                "default": "Florida",
+                "fr": "Floride"
+              },
+              "placeNameWithPreposition": {
+                "default": "Florida",
+                "fr": "de la Floride"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/FLA/20262027/FLA-radio.m3u8"
+            },
+            "id": 2026020621,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-29T00:00:00Z",
+            "ticketsLink": "https://seatgeek.com/florida-panthers-tickets/12-28-2026-sunrise-florida-amerant-bank-arena/nhl/18362742?aid=15999&pid=web&rid=80426&utm_medium=partnership&utm_source=panthers_ticketing&utm_campaign=web",
+            "ticketsLinkFr": "https://seatgeek.com/florida-panthers-tickets/12-28-2026-sunrise-florida-amerant-bank-arena/nhl/18362742?aid=15999&pid=web&rid=80426&utm_medium=partnership&utm_source=panthers_ticketing&utm_campaign=web",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "A",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "H",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "Amerant Bank Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "EDM",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Oilers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+              "id": 22,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+              "placeName": {
+                "default": "Edmonton"
+              },
+              "placeNameWithPreposition": {
+                "default": "Edmonton",
+                "fr": "d'Edmonton"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/EDM/20262027/EDM-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/edm-vs-wsh/2026/12/28/2026020622",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "WSH",
+              "commonName": {
+                "default": "Capitals"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_dark.svg",
+              "homeSplitSquad": false,
+              "id": 15,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+              "placeName": {
+                "default": "Washington"
+              },
+              "placeNameWithPreposition": {
+                "default": "Washington",
+                "fr": "de Washington"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/WSH/20262027/WSH-radio.m3u8"
+            },
+            "id": 2026020622,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-29T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/150064F0361AE621?brand=nhl&wt.mc_id=NHL_LEAGUE_WSH_SCHED_PG_GM20&utm_source=league_schedulepage&utm_medium=web_organic&utm_campaign=2627sgb_ca1228eo",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/150064F0361AE621?brand=nhl&wt.mc_id=NHL_LEAGUE_WSH_SCHED_PG_GM20&utm_source=league_schedulepage&utm_medium=web_organic&utm_campaign=2627sgb_ca1228eo",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 549,
+                "market": "N",
+                "network": "SN+",
+                "sequenceNumber": 117
+              },
+              {
+                "countryCode": "CA",
+                "id": 281,
+                "market": "N",
+                "network": "TVAS",
+                "sequenceNumber": 120
+              },
+              {
+                "countryCode": "US",
+                "id": 517,
+                "market": "H",
+                "network": "MNMT",
+                "sequenceNumber": 409
+              }
+            ],
+            "venue": {
+              "default": "Capital One Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "TBL",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Lightning"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+              "id": 14,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+              "placeName": {
+                "default": "Tampa Bay"
+              },
+              "placeNameWithPreposition": {
+                "default": "Tampa Bay",
+                "fr": "de Tampa Bay"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/TBL/20262027/TBL-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/tbl-vs-car/2026/12/28/2026020623",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "CAR",
+              "commonName": {
+                "default": "Hurricanes"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+              "homeSplitSquad": false,
+              "id": 12,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+              "placeName": {
+                "default": "Carolina",
+                "fr": "Caroline"
+              },
+              "placeNameWithPreposition": {
+                "default": "Carolina",
+                "fr": "de la Caroline"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CAR/20262027/CAR-radio.m3u8"
+            },
+            "id": 2026020623,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-29T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/2D0064F4BD95D250?brand=nhl&wt.mc_id=NHL_LEAGUE_CAR_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CAR&utm_content=SCHED_PG_GM18",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/2D0064F4BD95D250?brand=nhl&wt.mc_id=NHL_LEAGUE_CAR_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CAR&utm_content=SCHED_PG_GM18",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 754,
+                "market": "H",
+                "network": "HHN",
+                "sequenceNumber": 207
+              },
+              {
+                "countryCode": "US",
+                "id": 581,
+                "market": "A",
+                "network": "The Spot",
+                "sequenceNumber": 223
+              },
+              {
+                "countryCode": "US",
+                "id": 646,
+                "market": "H",
+                "network": "CARNHL",
+                "sequenceNumber": 434
+              }
+            ],
+            "venue": {
+              "default": "Lenovo Center"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "SJS",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Sharks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+              "id": 28,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+              "placeName": {
+                "default": "San Jose"
+              },
+              "placeNameWithPreposition": {
+                "default": "San Jose",
+                "fr": "de San Jose"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/SJS/20262027/SJS-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/sjs-vs-wpg/2026/12/28/2026020624",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "WPG",
+              "commonName": {
+                "default": "Jets"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+              "homeSplitSquad": false,
+              "id": 52,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+              "placeName": {
+                "default": "Winnipeg"
+              },
+              "placeNameWithPreposition": {
+                "default": "Winnipeg",
+                "fr": "de Winnipeg"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/WPG/20262027/WPG-radio.m3u8"
+            },
+            "id": 2026020624,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-29T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/11006505C57FA21D?brand=nhl&wt.mc_id=NHL_LEAGUE_WPG_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_WPG&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/11006505C57FA21D?brand=nhl&wt.mc_id=NHL_LEAGUE_WPG_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_WPG&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 549,
+                "market": "N",
+                "network": "SN+",
+                "sequenceNumber": 117
+              },
+              {
+                "countryCode": "US",
+                "id": 314,
+                "market": "A",
+                "network": "NBCSCA",
+                "sequenceNumber": 406
+              }
+            ],
+            "venue": {
+              "default": "Canada Life Centre"
+            },
+            "venueTimezone": "America/Winnipeg",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "LAK",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Kings"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+              "id": 26,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+              "placeName": {
+                "default": "Los Angeles"
+              },
+              "placeNameWithPreposition": {
+                "default": "Los Angeles",
+                "fr": "de Los Angeles"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/LAK/20262027/LAK-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/lak-vs-van/2026/12/28/2026020625",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "VAN",
+              "commonName": {
+                "default": "Canucks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+              "homeSplitSquad": false,
+              "id": 23,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+              "placeName": {
+                "default": "Vancouver"
+              },
+              "placeNameWithPreposition": {
+                "default": "Vancouver",
+                "fr": "de Vancouver"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/VAN/20262027/VAN-radio.m3u8"
+            },
+            "id": 2026020625,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-29T02:30:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/11006503F0E0BBF7?brand=nhl&wt.mc_id=NHL_LEAGUE_VAN_SCHED_PG_GM19&utm_medium=Web&utm_source=Web&utm_campaign=26.27-VAN-LEAGUE-WEB",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/11006503F0E0BBF7?brand=nhl&wt.mc_id=NHL_LEAGUE_VAN_SCHED_PG_GM19&utm_medium=Web&utm_source=Web&utm_campaign=26.27-VAN-LEAGUE-WEB",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 549,
+                "market": "N",
+                "network": "SN+",
+                "sequenceNumber": 117
+              },
+              {
+                "countryCode": "US",
+                "id": 651,
+                "market": "A",
+                "network": "ABTV ",
+                "sequenceNumber": 202
+              }
+            ],
+            "venue": {
+              "default": "Rogers Arena"
+            },
+            "venueTimezone": "America/Vancouver",
+            "venueUTCOffset": "-07:00"
+          }
+        ],
+        "numberOfGames": 7
+      },
+      {
+        "date": "2026-12-29",
+        "datePromo": [],
+        "dayAbbrev": "TUE",
+        "games": [
+          {
+            "awayTeam": {
+              "abbrev": "CBJ",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Blue Jackets"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+              "id": 29,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+              "placeName": {
+                "default": "Columbus"
+              },
+              "placeNameWithPreposition": {
+                "default": "Columbus",
+                "fr": "de Columbus"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CBJ/20262027/CBJ-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/cbj-vs-mtl/2026/12/29/2026020626",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "MTL",
+              "commonName": {
+                "default": "Canadiens"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+              "homeSplitSquad": false,
+              "id": 8,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+              "placeName": {
+                "default": "Montréal"
+              },
+              "placeNameWithPreposition": {
+                "default": "Montréal",
+                "fr": "de Montréal"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/MTL/20262027/MTL-radio.m3u8"
+            },
+            "id": 2026020626,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/310064FACB0487FC?lang=en-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCHED_PG_GM22&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCHED_PG_GM22",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/310064FACB0487FC?lang=fr-ca&brand=nhl&wt.mc_id=NHL_LEAGUE_MTL_SCHED_PG_GM22&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_MTL&utm_content=SCHED_PG_GM22",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 131,
+                "market": "H",
+                "network": "TSN2",
+                "sequenceNumber": 112
+              },
+              {
+                "countryCode": "CA",
+                "id": 33,
+                "market": "H",
+                "network": "RDS",
+                "sequenceNumber": 145
+              },
+              {
+                "countryCode": "US",
+                "id": 755,
+                "market": "A",
+                "network": "CBJHN",
+                "sequenceNumber": 229
+              },
+              {
+                "countryCode": "US",
+                "id": 647,
+                "market": "A",
+                "network": "CBJNHL",
+                "sequenceNumber": 435
+              }
+            ],
+            "venue": {
+              "default": "Centre Bell"
+            },
+            "venueTimezone": "America/Montreal",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "DAL",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Stars"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+              "id": 25,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+              "placeName": {
+                "default": "Dallas"
+              },
+              "placeNameWithPreposition": {
+                "default": "Dallas",
+                "fr": "de Dallas"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/DAL/20262027/DAL-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/dal-vs-ott/2026/12/29/2026020627",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "OTT",
+              "commonName": {
+                "default": "Senators",
+                "fr": "Sénateurs"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+              "homeSplitSquad": false,
+              "id": 9,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+              "placeName": {
+                "default": "Ottawa"
+              },
+              "placeNameWithPreposition": {
+                "default": "Ottawa",
+                "fr": "d'Ottawa"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/OTT/20262027/OTT-radio.m3u8"
+            },
+            "id": 2026020627,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/31006507E42E1F03?brand=ottawasenators&artistid=805997&landing=s&wt.mc_id=NHL_TEAM_OTT_SGT_PG_GM20&",
+            "ticketsLinkFr": "https://www.nhl.com/fr/senators/tickets/",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 294,
+                "market": "H",
+                "network": "TSN5",
+                "sequenceNumber": 135
+              },
+              {
+                "countryCode": "CA",
+                "id": 242,
+                "market": "H",
+                "network": "RDSI",
+                "sequenceNumber": 147
+              },
+              {
+                "countryCode": "US",
+                "id": 652,
+                "market": "A",
+                "network": "Prime Video",
+                "sequenceNumber": 331
+              }
+            ],
+            "venue": {
+              "default": "Canadian Tire Centre",
+              "fr": "Centre Canadian Tire"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "NSH",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Predators"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+              "id": 18,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+              "placeName": {
+                "default": "Nashville"
+              },
+              "placeNameWithPreposition": {
+                "default": "Nashville",
+                "fr": "de Nashville"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NSH/20262027/NSH-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/nsh-vs-tbl/2026/12/29/2026020628",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "TBL",
+              "commonName": {
+                "default": "Lightning"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+              "homeSplitSquad": false,
+              "id": 14,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+              "placeName": {
+                "default": "Tampa Bay"
+              },
+              "placeNameWithPreposition": {
+                "default": "Tampa Bay",
+                "fr": "de Tampa Bay"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/TBL/20262027/TBL-radio.m3u8"
+            },
+            "id": 2026020628,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/0D0064F8CF969E3A?brand=nhl&wt.mc_id=NHL_LEAGUE_TBL_SCHED_PG_GM20&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_TBL&utm_content=SCHED_PG_GM20",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/0D0064F8CF969E3A?brand=nhl&wt.mc_id=NHL_LEAGUE_TBL_SCHED_PG_GM20&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_TBL&utm_content=SCHED_PG_GM20",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 549,
+                "market": "N",
+                "network": "SN+",
+                "sequenceNumber": 117
+              },
+              {
+                "countryCode": "US",
+                "id": 581,
+                "market": "H",
+                "network": "The Spot",
+                "sequenceNumber": 223
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "A",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "Benchmark International Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "DET",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Red Wings"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+              "id": 17,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+              "placeName": {
+                "default": "Detroit"
+              },
+              "placeNameWithPreposition": {
+                "default": "Detroit",
+                "fr": "de Detroit"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/DET/20262027/DET-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/det-vs-nyr/2026/12/29/2026020629",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "NYR",
+              "commonName": {
+                "default": "Rangers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+              "homeSplitSquad": false,
+              "id": 3,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+              "placeName": {
+                "default": "New York"
+              },
+              "placeNameWithPreposition": {
+                "default": "New York",
+                "fr": "de New York"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NYR/20262027/NYR-radio.m3u8"
+            },
+            "id": 2026020629,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/3B0064F1B1E24472?brand=nhl&wt.mc_id=NHL_LEAGUE_NYR_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_NYR&utm_content=SCHED_PG_GM21&CAMEFROM=CFC_RANGERS_WEB_NHL_SCHED_260803",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/3B0064F1B1E24472?brand=nhl&wt.mc_id=NHL_LEAGUE_NYR_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_NYR&utm_content=SCHED_PG_GM21&CAMEFROM=CFC_RANGERS_WEB_NHL_SCHED_260803",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 645,
+                "market": "A",
+                "network": "DSN",
+                "sequenceNumber": 204
+              },
+              {
+                "countryCode": "US",
+                "id": 27,
+                "market": "H",
+                "network": "MSG",
+                "sequenceNumber": 430
+              }
+            ],
+            "venue": {
+              "default": "Madison Square Garden"
+            },
+            "venueTimezone": "America/New_York",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "CAR",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Hurricanes"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+              "id": 12,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+              "placeName": {
+                "default": "Carolina",
+                "fr": "Caroline"
+              },
+              "placeNameWithPreposition": {
+                "default": "Carolina",
+                "fr": "de la Caroline"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CAR/20262027/CAR-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/car-vs-pit/2026/12/29/2026020630",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "PIT",
+              "commonName": {
+                "default": "Penguins"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+              "homeSplitSquad": false,
+              "id": 5,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+              "placeName": {
+                "default": "Pittsburgh"
+              },
+              "placeNameWithPreposition": {
+                "default": "Pittsburgh",
+                "fr": "de Pittsburgh"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/PIT/20262027/PIT-radio.m3u8"
+            },
+            "id": 2026020630,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T00:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/160064EAF5C8B934?brand=nhl&wt.mc_id=NHL_LEAGUE_PIT_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_PIT&utm_content=SCHED_PG_GM21&camefrom=NHLPENGUINS_WEB_NHL_SCHEDULE_PG",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/160064EAF5C8B934?brand=nhl&wt.mc_id=NHL_LEAGUE_PIT_SCHED_PG_GM21&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_PIT&utm_content=SCHED_PG_GM21&camefrom=NHLPENGUINS_WEB_NHL_SCHEDULE_PG",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 282,
+                "market": "N",
+                "network": "SN",
+                "sequenceNumber": 21
+              },
+              {
+                "countryCode": "US",
+                "id": 754,
+                "market": "A",
+                "network": "HHN",
+                "sequenceNumber": 207
+              },
+              {
+                "countryCode": "US",
+                "id": 528,
+                "market": "H",
+                "network": "SN-PIT",
+                "sequenceNumber": 397
+              },
+              {
+                "countryCode": "US",
+                "id": 646,
+                "market": "A",
+                "network": "CARNHL",
+                "sequenceNumber": 434
+              }
+            ],
+            "venue": {
+              "default": "PPG Paints Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "VGK",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Golden Knights"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+              "id": 54,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+              "placeName": {
+                "default": "Vegas"
+              },
+              "placeNameWithPreposition": {
+                "default": "Vegas",
+                "fr": "de Vegas"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/VGK/20262027/VGK-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/vgk-vs-chi/2026/12/29/2026020631",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "CHI",
+              "commonName": {
+                "default": "Blackhawks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+              "homeSplitSquad": false,
+              "id": 16,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+              "placeName": {
+                "default": "Chicago"
+              },
+              "placeNameWithPreposition": {
+                "default": "Chicago",
+                "fr": "de Chicago"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CHI/20262027/CHI-radio.m3u8"
+            },
+            "id": 2026020631,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T01:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/040064F0908878D4?brand=nhl&wt.mc_id=NHL_LEAGUE_CHI_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CHI&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/040064F0908878D4?brand=nhl&wt.mc_id=NHL_LEAGUE_CHI_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_CHI&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 551,
+                "market": "H",
+                "network": "CHSN",
+                "sequenceNumber": 267
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "A",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "United Center"
+            },
+            "venueTimezone": "America/Chicago",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "SJS",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Sharks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+              "id": 28,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+              "placeName": {
+                "default": "San Jose"
+              },
+              "placeNameWithPreposition": {
+                "default": "San Jose",
+                "fr": "de San Jose"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/SJS/20262027/SJS-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/sjs-vs-cgy/2026/12/29/2026020632",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "CGY",
+              "commonName": {
+                "default": "Flames"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+              "homeSplitSquad": false,
+              "id": 20,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+              "placeName": {
+                "default": "Calgary"
+              },
+              "placeNameWithPreposition": {
+                "default": "Calgary",
+                "fr": "de Calgary"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CGY/20262027/CGY-radio.m3u8"
+            },
+            "id": 2026020632,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T01:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/110064FCB28865AE?brand=nhl&wt.mc_id=NHL_LEAGUE_CGY_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_CGY&utm_content=SCHED_PG_GM18",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/110064FCB28865AE?brand=nhl&wt.mc_id=NHL_LEAGUE_CGY_SCHED_PG_GM18&utm_source=NHL.com&utm_medium=client_PM&utm_campaign=NHL_LEAGUE_CGY&utm_content=SCHED_PG_GM18",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 289,
+                "market": "N",
+                "network": "SNW",
+                "sequenceNumber": 34
+              },
+              {
+                "countryCode": "US",
+                "id": 314,
+                "market": "A",
+                "network": "NBCSCA",
+                "sequenceNumber": 406
+              }
+            ],
+            "venue": {
+              "default": "Scotiabank Saddledome"
+            },
+            "venueTimezone": "America/Edmonton",
+            "venueUTCOffset": "-06:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "STL",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Blues"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+              "id": 19,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+              "placeName": {
+                "default": "St. Louis"
+              },
+              "placeNameWithPreposition": {
+                "default": "St. Louis",
+                "fr": "de St. Louis"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/STL/20262027/STL-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/stl-vs-col/2026/12/29/2026020633",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "COL",
+              "commonName": {
+                "default": "Avalanche"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+              "homeSplitSquad": false,
+              "id": 21,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+              "placeName": {
+                "default": "Colorado"
+              },
+              "placeNameWithPreposition": {
+                "default": "Colorado",
+                "fr": "du Colorado"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/COL/20262027/COL-radio.m3u8"
+            },
+            "id": 2026020633,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T02:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/1E0064EEB2F09F7E?brand=nhl&wt.mc_id=NHL_LEAGUE_COL_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_COL&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/1E0064EEB2F09F7E?brand=nhl&wt.mc_id=NHL_LEAGUE_COL_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_COL&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 650,
+                "market": "A",
+                "network": "BN+",
+                "sequenceNumber": 203
+              },
+              {
+                "countryCode": "US",
+                "id": 2,
+                "market": "H",
+                "network": "ALT",
+                "sequenceNumber": 398
+              },
+              {
+                "countryCode": "US",
+                "id": 649,
+                "market": "A",
+                "network": "STLNHL",
+                "sequenceNumber": 437
+              },
+              {
+                "countryCode": "US",
+                "id": 336,
+                "market": "H",
+                "network": "KTVD",
+                "sequenceNumber": 623
+              }
+            ],
+            "venue": {
+              "default": "Ball Arena"
+            },
+            "venueTimezone": "America/Denver",
+            "venueUTCOffset": "-07:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "NJD",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Devils"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+              "id": 1,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+              "placeName": {
+                "default": "New Jersey"
+              },
+              "placeNameWithPreposition": {
+                "default": "New Jersey",
+                "fr": "du New Jersey"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NJD/20262027/NJD-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/njd-vs-uta/2026/12/29/2026020634",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "UTA",
+              "commonName": {
+                "default": "Mammoth"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+              "homeSplitSquad": false,
+              "id": 68,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+              "placeName": {
+                "default": "Utah"
+              },
+              "placeNameWithPreposition": {
+                "default": "Utah",
+                "fr": "de l'Utah"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/UTA/20262027/UTA-radio.m3u8"
+            },
+            "id": 2026020634,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T02:00:00Z",
+            "ticketsLink": "https://www.nhl.com/utah/tickets/",
+            "ticketsLinkFr": "https://www.nhl.com/utah/tickets/",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 783,
+                "market": "H",
+                "network": "Mammoth+",
+                "sequenceNumber": 210
+              },
+              {
+                "countryCode": "US",
+                "id": 558,
+                "market": "H",
+                "network": "Utah16",
+                "sequenceNumber": 394
+              },
+              {
+                "countryCode": "US",
+                "id": 409,
+                "market": "A",
+                "network": "MSGSN",
+                "sequenceNumber": 424
+              }
+            ],
+            "venue": {
+              "default": "Delta Center"
+            },
+            "venueTimezone": "America/Denver",
+            "venueUTCOffset": "-07:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "PHI",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Flyers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+              "id": 4,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+              "placeName": {
+                "default": "Philadelphia",
+                "fr": "Philadelphie"
+              },
+              "placeNameWithPreposition": {
+                "default": "Philadelphia",
+                "fr": "de Philadelphie"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/PHI/20262027/PHI-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/phi-vs-sea/2026/12/29/2026020635",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "SEA",
+              "commonName": {
+                "default": "Kraken"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+              "homeSplitSquad": false,
+              "id": 55,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+              "placeName": {
+                "default": "Seattle"
+              },
+              "placeNameWithPreposition": {
+                "default": "Seattle",
+                "fr": "de Seattle"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/SEA/20262027/SEA-radio.m3u8"
+            },
+            "id": 2026020635,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T02:40:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/0F0064C4A09FA2FA?brand=nhl&wt.mc_id=NHL_LEAGUE_SEA_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_SEA&utm_content=SCHED_PG_GM19",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/0F0064C4A09FA2FA?brand=nhl&wt.mc_id=NHL_LEAGUE_SEA_SCHED_PG_GM19&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_SEA&utm_content=SCHED_PG_GM19",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 652,
+                "market": "H",
+                "network": "Prime Video",
+                "sequenceNumber": 331
+              },
+              {
+                "countryCode": "US",
+                "id": 322,
+                "market": "A",
+                "network": "NBCSP",
+                "sequenceNumber": 402
+              },
+              {
+                "countryCode": "US",
+                "id": 388,
+                "market": "H",
+                "network": "KONG",
+                "sequenceNumber": 654
+              }
+            ],
+            "venue": {
+              "default": "Climate Pledge Arena"
+            },
+            "venueTimezone": "US/Pacific",
+            "venueUTCOffset": "-08:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "TOR",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Maple Leafs"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+              "id": 10,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+              "placeName": {
+                "default": "Toronto"
+              },
+              "placeNameWithPreposition": {
+                "default": "Toronto",
+                "fr": "de Toronto"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/TOR/20262027/TOR-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/tor-vs-ana/2026/12/29/2026020636",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "ANA",
+              "commonName": {
+                "default": "Ducks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+              "homeSplitSquad": false,
+              "id": 24,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+              "placeName": {
+                "default": "Anaheim"
+              },
+              "placeNameWithPreposition": {
+                "default": "Anaheim",
+                "fr": "d'Anaheim"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/ANA/20262027/ANA-radio.m3u8"
+            },
+            "id": 2026020636,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T03:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/090064EA32AB8DBA?brand=nhl&wt.mc_id=NHL_LEAGUE_ANA_SCHED_PG_GM20&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_ANA&utm_content=SCHED_PG_GM20",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/090064EA32AB8DBA?brand=nhl&wt.mc_id=NHL_LEAGUE_ANA_SCHED_PG_GM20&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_ANA&utm_content=SCHED_PG_GM20",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 282,
+                "market": "N",
+                "network": "SN",
+                "sequenceNumber": 21
+              },
+              {
+                "countryCode": "CA",
+                "id": 281,
+                "market": "N",
+                "network": "TVAS",
+                "sequenceNumber": 120
+              },
+              {
+                "countryCode": "US",
+                "id": 786,
+                "market": "H",
+                "network": "FOXLA+",
+                "sequenceNumber": 206
+              },
+              {
+                "countryCode": "US",
+                "id": 652,
+                "market": "H",
+                "network": "Prime Video",
+                "sequenceNumber": 331
+              }
+            ],
+            "venue": {
+              "default": "Honda Center"
+            },
+            "venueTimezone": "America/Los_Angeles",
+            "venueUTCOffset": "-08:00"
+          }
+        ],
+        "numberOfGames": 11
+      },
+      {
+        "date": "2026-12-30",
+        "datePromo": [],
+        "dayAbbrev": "WED",
+        "games": [
+          {
+            "awayTeam": {
+              "abbrev": "WSH",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Capitals"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_dark.svg",
+              "id": 15,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+              "placeName": {
+                "default": "Washington"
+              },
+              "placeNameWithPreposition": {
+                "default": "Washington",
+                "fr": "de Washington"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/WSH/20262027/WSH-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/wsh-vs-nyi/2026/12/30/2026020637",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "NYI",
+              "commonName": {
+                "default": "Islanders"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+              "homeSplitSquad": false,
+              "id": 2,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+              "placeName": {
+                "default": "New York"
+              },
+              "placeNameWithPreposition": {
+                "default": "New York",
+                "fr": "de New York"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/NYI/20262027/NYI-radio.m3u8"
+            },
+            "id": 2026020637,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-30T21:00:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/300064E2D2B26236?brand=nhl&wt.mc_id=NHL_LEAGUE_NYI_SCHED_PG_GM21&utm_source=nhl_website&utm_medium=leagueschedule&utm_campaign=NHL_LEAGUE_NYI&utm_content=SCHED_PG_GM21",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/300064E2D2B26236?brand=nhl&wt.mc_id=NHL_LEAGUE_NYI_SCHED_PG_GM21&utm_source=nhl_website&utm_medium=leagueschedule&utm_campaign=NHL_LEAGUE_NYI&utm_content=SCHED_PG_GM21",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 549,
+                "market": "N",
+                "network": "SN+",
+                "sequenceNumber": 117
+              },
+              {
+                "countryCode": "US",
+                "id": 517,
+                "market": "A",
+                "network": "MNMT",
+                "sequenceNumber": 409
+              },
+              {
+                "countryCode": "US",
+                "id": 409,
+                "market": "H",
+                "network": "MSGSN",
+                "sequenceNumber": 424
+              }
+            ],
+            "venue": {
+              "default": "UBS Arena"
+            },
+            "venueTimezone": "America/New_York",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "BUF",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Sabres"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+              "id": 7,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+              "placeName": {
+                "default": "Buffalo"
+              },
+              "placeNameWithPreposition": {
+                "default": "Buffalo",
+                "fr": "de Buffalo"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/BUF/20262027/BUF-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/buf-vs-fla/2026/12/30/2026020638",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "FLA",
+              "commonName": {
+                "default": "Panthers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+              "homeSplitSquad": false,
+              "id": 13,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+              "placeName": {
+                "default": "Florida",
+                "fr": "Floride"
+              },
+              "placeNameWithPreposition": {
+                "default": "Florida",
+                "fr": "de la Floride"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/FLA/20262027/FLA-radio.m3u8"
+            },
+            "id": 2026020638,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-31T00:00:00Z",
+            "ticketsLink": "https://seatgeek.com/florida-panthers-tickets/12-30-2026-sunrise-florida-amerant-bank-arena/nhl/18362743?aid=15999&pid=web&rid=80426&utm_medium=partnership&utm_source=panthers_ticketing&utm_campaign=web",
+            "ticketsLinkFr": "https://seatgeek.com/florida-panthers-tickets/12-30-2026-sunrise-florida-amerant-bank-arena/nhl/18362743?aid=15999&pid=web&rid=80426&utm_medium=partnership&utm_source=panthers_ticketing&utm_campaign=web",
+            "tvBroadcasts": [
+              {
+                "countryCode": "US",
+                "id": 28,
+                "market": "A",
+                "network": "MSG-B",
+                "sequenceNumber": 405
+              },
+              {
+                "countryCode": "US",
+                "id": 521,
+                "market": "H",
+                "network": "SCRIPPS",
+                "sequenceNumber": 657
+              }
+            ],
+            "venue": {
+              "default": "Amerant Bank Arena"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "EDM",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Oilers"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+              "id": 22,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+              "placeName": {
+                "default": "Edmonton"
+              },
+              "placeNameWithPreposition": {
+                "default": "Edmonton",
+                "fr": "d'Edmonton"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/EDM/20262027/EDM-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/edm-vs-bos/2026/12/30/2026020639",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "BOS",
+              "commonName": {
+                "default": "Bruins"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+              "homeSplitSquad": false,
+              "id": 6,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+              "placeName": {
+                "default": "Boston"
+              },
+              "placeNameWithPreposition": {
+                "default": "Boston",
+                "fr": "de Boston"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/BOS/20262027/BOS-radio.m3u8"
+            },
+            "id": 2026020639,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-31T00:30:00Z",
+            "ticketsLink": "https://www.ticketmaster.com/event/010064EDC5597BFB?brand=nhl&wt.mc_id=NHL_LEAGUE_BOS_SCHED_PG_GM24&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BOS&utm_content=SCHED_PG_GM24",
+            "ticketsLinkFr": "https://www.ticketmaster.com/event/010064EDC5597BFB?brand=nhl&wt.mc_id=NHL_LEAGUE_BOS_SCHED_PG_GM24&utm_source=NHL.com&utm_medium=client&utm_campaign=NHL_LEAGUE_BOS&utm_content=SCHED_PG_GM24",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 548,
+                "market": "N",
+                "network": "Prime",
+                "sequenceNumber": 116
+              },
+              {
+                "countryCode": "US",
+                "id": 31,
+                "market": "H",
+                "network": "NESN",
+                "sequenceNumber": 418
+              }
+            ],
+            "venue": {
+              "default": "TD Garden"
+            },
+            "venueTimezone": "US/Eastern",
+            "venueUTCOffset": "-05:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "SEA",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Kraken"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+              "id": 55,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+              "placeName": {
+                "default": "Seattle"
+              },
+              "placeNameWithPreposition": {
+                "default": "Seattle",
+                "fr": "de Seattle"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/SEA/20262027/SEA-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/sea-vs-van/2026/12/30/2026020640",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "VAN",
+              "commonName": {
+                "default": "Canucks"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+              "homeSplitSquad": false,
+              "id": 23,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+              "placeName": {
+                "default": "Vancouver"
+              },
+              "placeNameWithPreposition": {
+                "default": "Vancouver",
+                "fr": "de Vancouver"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/VAN/20262027/VAN-radio.m3u8"
+            },
+            "id": 2026020640,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-31T02:30:00Z",
+            "ticketsLink": "https://www.ticketmaster.ca/event/11006503F0E6BBFF?brand=nhl&wt.mc_id=NHL_LEAGUE_VAN_SCHED_PG_GM20&utm_medium=Web&utm_source=Web&utm_campaign=26.27-VAN-LEAGUE-WEB",
+            "ticketsLinkFr": "https://www.ticketmaster.ca/event/11006503F0E6BBFF?brand=nhl&wt.mc_id=NHL_LEAGUE_VAN_SCHED_PG_GM20&utm_medium=Web&utm_source=Web&utm_campaign=26.27-VAN-LEAGUE-WEB",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 290,
+                "market": "H",
+                "network": "SNP",
+                "sequenceNumber": 33
+              },
+              {
+                "countryCode": "US",
+                "id": 652,
+                "market": "A",
+                "network": "Prime Video",
+                "sequenceNumber": 331
+              },
+              {
+                "countryCode": "US",
+                "id": 387,
+                "market": "A",
+                "network": "KING",
+                "sequenceNumber": 615
+              },
+              {
+                "countryCode": "US",
+                "id": 388,
+                "market": "A",
+                "network": "KONG",
+                "sequenceNumber": 654
+              }
+            ],
+            "venue": {
+              "default": "Rogers Arena"
+            },
+            "venueTimezone": "America/Vancouver",
+            "venueUTCOffset": "-07:00"
+          },
+          {
+            "awayTeam": {
+              "abbrev": "TOR",
+              "awaySplitSquad": false,
+              "commonName": {
+                "default": "Maple Leafs"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+              "id": 10,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+              "placeName": {
+                "default": "Toronto"
+              },
+              "placeNameWithPreposition": {
+                "default": "Toronto",
+                "fr": "de Toronto"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/TOR/20262027/TOR-radio.m3u8"
+            },
+            "easternUTCOffset": "-05:00",
+            "gameCenterLink": "/gamecenter/tor-vs-lak/2026/12/30/2026020641",
+            "gameScheduleState": "OK",
+            "gameState": "FUT",
+            "gameType": 2,
+            "homeTeam": {
+              "abbrev": "LAK",
+              "commonName": {
+                "default": "Kings"
+              },
+              "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+              "homeSplitSquad": false,
+              "id": 26,
+              "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+              "placeName": {
+                "default": "Los Angeles"
+              },
+              "placeNameWithPreposition": {
+                "default": "Los Angeles",
+                "fr": "de Los Angeles"
+              },
+              "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/LAK/20262027/LAK-radio.m3u8"
+            },
+            "id": 2026020641,
+            "neutralSite": false,
+            "periodDescriptor": {
+              "maxRegulationPeriods": 3,
+              "number": 1,
+              "periodType": "REG"
+            },
+            "season": 20262027,
+            "startTimeUTC": "2026-12-31T03:00:00Z",
+            "ticketsLink": "https://www.axs.com/events/1457754/la-kings-vs-toronto-maple-leafs-tickets?skin=lakings&cpch=LAKSCHEDNHL&cpdn=website&cpdate=LAK261230&cpsrc=single-game&utm_source=LAKSCHEDNHL&utm_medium=NHLwebsite&utm_campaign=single-game&utm_content=LAK261230&tags=LAKWEB",
+            "ticketsLinkFr": "https://www.axs.com/events/1457754/la-kings-vs-toronto-maple-leafs-tickets?skin=lakings&cpch=LAKSCHEDNHL&cpdn=website&cpdate=LAK261230&cpsrc=single-game&utm_source=LAKSCHEDNHL&utm_medium=NHLwebsite&utm_campaign=single-game&utm_content=LAK261230&tags=LAKWEB",
+            "tvBroadcasts": [
+              {
+                "countryCode": "CA",
+                "id": 288,
+                "market": "A",
+                "network": "SNO",
+                "sequenceNumber": 31
+              },
+              {
+                "countryCode": "US",
+                "id": 651,
+                "market": "H",
+                "network": "ABTV ",
+                "sequenceNumber": 202
+              }
+            ],
+            "venue": {
+              "default": "Crypto.com Arena"
+            },
+            "venueTimezone": "America/Los_Angeles",
+            "venueUTCOffset": "-08:00"
+          }
+        ],
+        "numberOfGames": 5
+      }
+    ],
+    "nextStartDate": "2026-12-31",
+    "numberOfGames": 41,
+    "playoffEndDate": "2027-06-10",
+    "preSeasonStartDate": "2026-09-19",
+    "previousStartDate": "2026-12-17",
+    "regularSeasonEndDate": "2027-04-10",
+    "regularSeasonStartDate": "2026-09-29"
+  },
+  "payload_sha256": "fd4cf9e36157126fd62ebe3631f7c60a573bd9c3649801948899ceca6e622aea",
+  "retrieved_at": "2026-12-24T18:52:48.077909+00:00",
+  "snapshot_id": 1,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/schedule/now",
+  "validation_status": "VALID"
+}
