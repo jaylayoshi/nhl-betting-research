@@ -1,0 +1,69 @@
+{
+  "event_id": "2026020609",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "VAN",
+      "commonName": {
+        "default": "Canucks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+      "id": 23,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "placeName": {
+        "default": "Vancouver"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vancouver",
+        "fr": "de Vancouver"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-26",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "CGY",
+      "commonName": {
+        "default": "Flames"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+      "id": 20,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "placeName": {
+        "default": "Calgary"
+      },
+      "placeNameWithPreposition": {
+        "default": "Calgary",
+        "fr": "de Calgary"
+      }
+    },
+    "id": 2026020609,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-27T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      }
+    ],
+    "venue": {
+      "default": "Scotiabank Saddledome"
+    },
+    "venueLocation": {
+      "default": "Calgary"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "afeabbba0b67aa049449b38941fff0e4dad67d7ac0cc6a13a5128bf922d9e4cf",
+  "retrieved_at": "2026-12-25T07:52:53.461952+00:00",
+  "snapshot_id": 10,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020609/boxscore",
+  "validation_status": "VALID"
+}
