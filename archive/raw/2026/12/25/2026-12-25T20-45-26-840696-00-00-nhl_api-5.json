@@ -1,0 +1,77 @@
+{
+  "event_id": "2026020604",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "TOR",
+      "commonName": {
+        "default": "Maple Leafs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+      "id": 10,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+      "placeName": {
+        "default": "Toronto"
+      },
+      "placeNameWithPreposition": {
+        "default": "Toronto",
+        "fr": "de Toronto"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-26",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "MTL",
+      "commonName": {
+        "default": "Canadiens"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+      "id": 8,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+      "placeName": {
+        "default": "Montréal"
+      },
+      "placeNameWithPreposition": {
+        "default": "Montréal",
+        "fr": "de Montréal"
+      }
+    },
+    "id": 2026020604,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-27T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 21
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      }
+    ],
+    "venue": {
+      "default": "Centre Bell"
+    },
+    "venueLocation": {
+      "default": "Montreal",
+      "fr": "Montréal"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "8dfd8ae5ef1aac97ee128301d13040500eb6f40e8eeb5f605f51f99187dee702",
+  "retrieved_at": "2026-12-25T20:45:26.840696+00:00",
+  "snapshot_id": 5,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020604/boxscore",
+  "validation_status": "VALID"
+}
