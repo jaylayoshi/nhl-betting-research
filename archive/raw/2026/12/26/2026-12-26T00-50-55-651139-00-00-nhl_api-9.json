@@ -1,0 +1,83 @@
+{
+  "event_id": "2026020605",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CBJ",
+      "commonName": {
+        "default": "Blue Jackets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+      "id": 29,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+      "placeName": {
+        "default": "Columbus"
+      },
+      "placeNameWithPreposition": {
+        "default": "Columbus",
+        "fr": "de Columbus"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-26",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "WSH",
+      "commonName": {
+        "default": "Capitals"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_dark.svg",
+      "id": 15,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+      "placeName": {
+        "default": "Washington"
+      },
+      "placeNameWithPreposition": {
+        "default": "Washington",
+        "fr": "de Washington"
+      }
+    },
+    "id": 2026020605,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-27T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 755,
+        "market": "A",
+        "network": "CBJHN",
+        "sequenceNumber": 229
+      },
+      {
+        "countryCode": "US",
+        "id": 517,
+        "market": "H",
+        "network": "MNMT",
+        "sequenceNumber": 409
+      },
+      {
+        "countryCode": "US",
+        "id": 647,
+        "market": "A",
+        "network": "CBJNHL",
+        "sequenceNumber": 435
+      }
+    ],
+    "venue": {
+      "default": "Capital One Arena"
+    },
+    "venueLocation": {
+      "default": "Washington"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "196c39dbb7326639903411914c5398688227e0743caa27b1b5c1a0953715617b",
+  "retrieved_at": "2026-12-26T00:50:55.651139+00:00",
+  "snapshot_id": 9,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020605/boxscore",
+  "validation_status": "VALID"
+}

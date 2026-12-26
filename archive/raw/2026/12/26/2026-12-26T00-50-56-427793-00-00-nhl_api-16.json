@@ -1,0 +1,84 @@
+{
+  "event_id": "2026020615",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "DAL",
+      "commonName": {
+        "default": "Stars"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+      "id": 25,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+      "placeName": {
+        "default": "Dallas"
+      },
+      "placeNameWithPreposition": {
+        "default": "Dallas",
+        "fr": "de Dallas"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-27",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "MTL",
+      "commonName": {
+        "default": "Canadiens"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+      "id": 8,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+      "placeName": {
+        "default": "Montréal"
+      },
+      "placeNameWithPreposition": {
+        "default": "Montréal",
+        "fr": "de Montréal"
+      }
+    },
+    "id": 2026020615,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-28T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 131,
+        "market": "H",
+        "network": "TSN2",
+        "sequenceNumber": 112
+      },
+      {
+        "countryCode": "CA",
+        "id": 33,
+        "market": "H",
+        "network": "RDS",
+        "sequenceNumber": 145
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "A",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      }
+    ],
+    "venue": {
+      "default": "Centre Bell"
+    },
+    "venueLocation": {
+      "default": "Montreal",
+      "fr": "Montréal"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "5f18532a727bffd0acbe294deacb0e7bbf6cb3ac3184bdc13035692b7ad07d9f",
+  "retrieved_at": "2026-12-26T00:50:56.427793+00:00",
+  "snapshot_id": 16,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020615/boxscore",
+  "validation_status": "VALID"
+}
