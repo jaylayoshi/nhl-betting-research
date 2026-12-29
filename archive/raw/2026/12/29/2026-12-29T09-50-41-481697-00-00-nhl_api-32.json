@@ -1,0 +1,104 @@
+{
+  "event_id": "2026020640",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "SEA",
+      "commonName": {
+        "default": "Kraken"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+      "id": 55,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+      "placeName": {
+        "default": "Seattle"
+      },
+      "placeNameWithPreposition": {
+        "default": "Seattle",
+        "fr": "de Seattle"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-30",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "VAN",
+      "commonName": {
+        "default": "Canucks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+      "id": 23,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "placeName": {
+        "default": "Vancouver"
+      },
+      "placeNameWithPreposition": {
+        "default": "Vancouver",
+        "fr": "de Vancouver"
+      },
+      "score": 0
+    },
+    "id": 2026020640,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-31T02:30:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 290,
+        "market": "H",
+        "network": "SNP",
+        "sequenceNumber": 33
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "A",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      },
+      {
+        "countryCode": "US",
+        "id": 387,
+        "market": "A",
+        "network": "KING",
+        "sequenceNumber": 615
+      },
+      {
+        "countryCode": "US",
+        "id": 388,
+        "market": "A",
+        "network": "KONG",
+        "sequenceNumber": 654
+      }
+    ],
+    "venue": {
+      "default": "Rogers Arena"
+    },
+    "venueLocation": {
+      "default": "Vancouver"
+    },
+    "venueUTCOffset": "-07:00"
+  },
+  "payload_sha256": "022154f0cb468d126174f3f64de96783cbaf32a4b6a308bf0158dbf0ba41a7c1",
+  "retrieved_at": "2026-12-29T09:50:41.481697+00:00",
+  "snapshot_id": 32,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020640/play-by-play",
+  "validation_status": "VALID"
+}
