@@ -1,0 +1,84 @@
+{
+  "event_id": "2026020627",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "DAL",
+      "commonName": {
+        "default": "Stars"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+      "id": 25,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+      "placeName": {
+        "default": "Dallas"
+      },
+      "placeNameWithPreposition": {
+        "default": "Dallas",
+        "fr": "de Dallas"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-29",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "OTT",
+      "commonName": {
+        "default": "Senators",
+        "fr": "Sénateurs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+      "id": 9,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+      "placeName": {
+        "default": "Ottawa"
+      },
+      "placeNameWithPreposition": {
+        "default": "Ottawa",
+        "fr": "d'Ottawa"
+      }
+    },
+    "id": 2026020627,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "startTimeUTC": "2026-12-30T00:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 294,
+        "market": "H",
+        "network": "TSN5",
+        "sequenceNumber": 135
+      },
+      {
+        "countryCode": "CA",
+        "id": 242,
+        "market": "H",
+        "network": "RDSI",
+        "sequenceNumber": 147
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "A",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      }
+    ],
+    "venue": {
+      "default": "Canadian Tire Centre"
+    },
+    "venueLocation": {
+      "default": "Ottawa"
+    },
+    "venueUTCOffset": "-05:00"
+  },
+  "payload_sha256": "4dfa8cfb134f978ef837443e129b78d02299e0fb79557e2278e5945412d83a75",
+  "retrieved_at": "2026-12-29T17:40:30.533228+00:00",
+  "snapshot_id": 3,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020627/boxscore",
+  "validation_status": "VALID"
+}
