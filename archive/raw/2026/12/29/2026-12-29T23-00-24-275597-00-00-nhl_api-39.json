@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020641",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "TOR",
+      "commonName": {
+        "default": "Maple Leafs"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+      "id": 10,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+      "placeName": {
+        "default": "Toronto"
+      },
+      "placeNameWithPreposition": {
+        "default": "Toronto",
+        "fr": "de Toronto"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-30",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "LAK",
+      "commonName": {
+        "default": "Kings"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+      "id": 26,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+      "placeName": {
+        "default": "Los Angeles"
+      },
+      "placeNameWithPreposition": {
+        "default": "Los Angeles",
+        "fr": "de Los Angeles"
+      },
+      "score": 0
+    },
+    "id": 2026020641,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2026-12-31T03:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 288,
+        "market": "A",
+        "network": "SNO",
+        "sequenceNumber": 31
+      },
+      {
+        "countryCode": "US",
+        "id": 651,
+        "market": "H",
+        "network": "ABTV ",
+        "sequenceNumber": 202
+      }
+    ],
+    "venue": {
+      "default": "Crypto.com Arena"
+    },
+    "venueLocation": {
+      "default": "Los Angeles"
+    },
+    "venueUTCOffset": "-08:00"
+  },
+  "payload_sha256": "1462dbb3349357aa5067f1d25cbdb0212a27131aa9baeabaf3cf9a12d572225b",
+  "retrieved_at": "2026-12-29T23:00:24.275597+00:00",
+  "snapshot_id": 39,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020641/play-by-play",
+  "validation_status": "VALID"
+}
