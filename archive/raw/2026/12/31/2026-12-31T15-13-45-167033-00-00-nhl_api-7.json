@@ -1,0 +1,108 @@
+{
+  "event_id": "2026020647",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "COL",
+      "commonName": {
+        "default": "Avalanche"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+      "id": 21,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+      "placeName": {
+        "default": "Colorado"
+      },
+      "placeNameWithPreposition": {
+        "default": "Colorado",
+        "fr": "du Colorado"
+      }
+    },
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-31",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "UTA",
+      "commonName": {
+        "default": "Mammoth"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+      "id": 68,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+      "placeName": {
+        "default": "Utah"
+      },
+      "placeNameWithPreposition": {
+        "default": "Utah",
+        "fr": "de l'Utah"
+      }
+    },
+    "id": 2026020647,
+    "limitedScoring": false,
+    "regPeriods": 3,
+    "season": 20262027,
+    "specialEvent": {
+      "lightLogoUrl": {
+        "default": "https://assets.nhle.com/special_event_season/20262027/svg/wc-20262027-wordmark-en-light.svg",
+        "fr": "https://assets.nhle.com/special_event_season/20262027/svg/wc-20262027-wordmark-fr-light.svg"
+      },
+      "name": {
+        "default": "Discover NHL Winter Classic",
+        "fr": "Classique d'hiver NHL"
+      },
+      "parentId": 3
+    },
+    "startTimeUTC": "2026-12-31T23:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 385,
+        "market": "N",
+        "network": "TNT",
+        "sequenceNumber": 11
+      },
+      {
+        "countryCode": "US",
+        "id": 501,
+        "market": "N",
+        "network": "truTV",
+        "sequenceNumber": 14
+      },
+      {
+        "countryCode": "US",
+        "id": 578,
+        "market": "N",
+        "network": "HBO MAX",
+        "sequenceNumber": 19
+      },
+      {
+        "countryCode": "CA",
+        "id": 282,
+        "market": "N",
+        "network": "SN",
+        "sequenceNumber": 107
+      },
+      {
+        "countryCode": "CA",
+        "id": 281,
+        "market": "N",
+        "network": "TVAS",
+        "sequenceNumber": 120
+      }
+    ],
+    "venue": {
+      "default": "Rice-Eccles Stadium"
+    },
+    "venueLocation": {
+      "default": "Salt Lake City"
+    },
+    "venueUTCOffset": "-07:00"
+  },
+  "payload_sha256": "4444a746ee1bc38f9ddd551c482790f41a68bd2dbce5364f4067ab1f1995effb",
+  "retrieved_at": "2026-12-31T15:13:45.167033+00:00",
+  "snapshot_id": 7,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020647/boxscore",
+  "validation_status": "VALID"
+}
