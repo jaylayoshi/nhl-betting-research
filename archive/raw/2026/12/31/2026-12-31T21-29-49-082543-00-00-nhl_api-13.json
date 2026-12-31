@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020648",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "WPG",
+      "commonName": {
+        "default": "Jets"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+      "id": 52,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+      "placeName": {
+        "default": "Winnipeg"
+      },
+      "placeNameWithPreposition": {
+        "default": "Winnipeg",
+        "fr": "de Winnipeg"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2026-12-31",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "CGY",
+      "commonName": {
+        "default": "Flames"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+      "id": 20,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "placeName": {
+        "default": "Calgary"
+      },
+      "placeNameWithPreposition": {
+        "default": "Calgary",
+        "fr": "de Calgary"
+      },
+      "score": 0
+    },
+    "id": 2026020648,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2027-01-01T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "CA",
+        "id": 289,
+        "market": "H",
+        "network": "SNW",
+        "sequenceNumber": 34
+      },
+      {
+        "countryCode": "CA",
+        "id": 292,
+        "market": "A",
+        "network": "TSN3",
+        "sequenceNumber": 134
+      }
+    ],
+    "venue": {
+      "default": "Scotiabank Saddledome"
+    },
+    "venueLocation": {
+      "default": "Calgary"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "85e1a661d72a6f9e01dbd9383cd71a710da1c22bf3bead7bcf46ddd92b7b023f",
+  "retrieved_at": "2026-12-31T21:29:49.082543+00:00",
+  "snapshot_id": 13,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020648/play-by-play",
+  "validation_status": "VALID"
+}
