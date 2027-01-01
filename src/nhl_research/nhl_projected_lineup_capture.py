@@ -153,6 +153,10 @@ def capture_projected_lineups(
         game for game in future_games
         if source_date is not None and game["game_date"] == source_date.isoformat()
     ]
+    source_date_schedule_games = [
+        game for game in schedule
+        if source_date is not None and game["game_date"] == source_date.isoformat()
+    ]
     source_date_matches_schedule = bool(date_matched_games)
 
     matchup_re = re.compile(r"^(.+?)\s+\([^)]+\)\s+at\s+(.+?)\s+\([^)]+\)$", re.I)
@@ -234,6 +238,7 @@ def capture_projected_lineups(
         "future_schedule_games_considered": len(future_games),
         "source_date_matches_schedule": source_date_matches_schedule,
         "date_matched_future_games": len(date_matched_games),
+        "source_date_schedule_games": len(source_date_schedule_games),
         "team_lineup_text_rows": len(team_lines),
         "matched_games": len(matched_games),
         "unmatched_matchups": sorted(set(unmatched_matchups + unmatched_pairs)),
@@ -241,6 +246,7 @@ def capture_projected_lineups(
         "unique_game_player_team_keys": len(seen),
         "confirmed_rows": 0, "permanent_ledger_modified": False,
         "status": ("CAPTURED" if output else
+                   "NO_FUTURE_GAMES_ON_SOURCE_DATE" if source_date_schedule_games and not date_matched_games else
                    "STALE_SOURCE_DATE" if team_lines and future_games and not source_date_matches_schedule else
                    "NO_MATCHED_PROJECTED_PLAYERS" if team_lines else "NO_PROJECTIONS_PARSED"),
         "betting_status": "NO_BET",
