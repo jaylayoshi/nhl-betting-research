@@ -82,7 +82,9 @@ def test_capture_does_not_match_a_started_game(tmp_path):
         rows = list(csv.DictReader(handle))
     assert rows == []
     assert report["matched_games"] == 0
-    assert report["status"] == "NO_MATCHED_PROJECTED_PLAYERS"
+    assert report["status"] == "NO_FUTURE_GAMES_ON_SOURCE_DATE"
+    assert report["source_date_schedule_games"] == 1
+    assert report["date_matched_future_games"] == 0
     assert report["betting_status"] == "NO_BET"
 
 
