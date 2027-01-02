@@ -1,0 +1,90 @@
+{
+  "event_id": "2026020664",
+  "payload": {
+    "awayTeam": {
+      "abbrev": "CHI",
+      "commonName": {
+        "default": "Blackhawks"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+      "id": 16,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+      "placeName": {
+        "default": "Chicago"
+      },
+      "placeNameWithPreposition": {
+        "default": "Chicago",
+        "fr": "de Chicago"
+      },
+      "score": 0
+    },
+    "clock": {
+      "inIntermission": false,
+      "running": false,
+      "secondsRemaining": 1200,
+      "timeRemaining": "20:00"
+    },
+    "displayPeriod": 1,
+    "easternUTCOffset": "-05:00",
+    "gameDate": "2027-01-02",
+    "gameScheduleState": "OK",
+    "gameState": "FUT",
+    "gameType": 2,
+    "homeTeam": {
+      "abbrev": "DAL",
+      "commonName": {
+        "default": "Stars"
+      },
+      "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+      "id": 25,
+      "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+      "placeName": {
+        "default": "Dallas"
+      },
+      "placeNameWithPreposition": {
+        "default": "Dallas",
+        "fr": "de Dallas"
+      },
+      "score": 0
+    },
+    "id": 2026020664,
+    "limitedScoring": false,
+    "maxPeriods": 5,
+    "otInUse": true,
+    "plays": [],
+    "regPeriods": 3,
+    "rosterSpots": [],
+    "season": 20262027,
+    "shootoutInUse": true,
+    "startTimeUTC": "2027-01-03T01:00:00Z",
+    "tvBroadcasts": [
+      {
+        "countryCode": "US",
+        "id": 551,
+        "market": "A",
+        "network": "CHSN",
+        "sequenceNumber": 267
+      },
+      {
+        "countryCode": "US",
+        "id": 652,
+        "market": "H",
+        "network": "Prime Video",
+        "sequenceNumber": 331
+      }
+    ],
+    "venue": {
+      "default": "American Airlines Center"
+    },
+    "venueLocation": {
+      "default": "Dallas"
+    },
+    "venueUTCOffset": "-06:00"
+  },
+  "payload_sha256": "6a6d86264cef5ab244434638fcbc750c586ce5b799396437aa2b9d239d208a7d",
+  "retrieved_at": "2027-01-02T11:55:41.700402+00:00",
+  "snapshot_id": 30,
+  "source": "nhl_api",
+  "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020664/play-by-play",
+  "validation_status": "VALID"
+}
